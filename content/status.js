@@ -9,7 +9,7 @@
    updated     date shown as "Updated ..." in the top bar
    ===================================================================== */
 HB.status = {
-  sxs: "downtime",
+  sxs: "live",
   asOf: "2026-11-26",
   thread: "https://community.outlier.ai/t/daily-issues-thread-november-26-2026/2985220",
   threadDate: "2026-11-26",
