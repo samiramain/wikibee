@@ -18,7 +18,7 @@
       var el = root.querySelector("[data-n-sxs]"); if (el) el.textContent = n;
     },
     body: `
-<div class="co team"><p class="co-t">Project status · 2026-11-26</p><p>Honeybee SxS is in <b>downtime</b>. Finish any task you already claimed; after your last one, "No tasks available" is expected. Do not buy or renew subscriptions until the team announces the next batch. Details: <a href="#status">Project status</a>.</p></div>
+<div data-when="downtime"><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS is in <b>downtime</b>. Finish any task you already claimed; after your last one, "No tasks available" is expected. Do not buy or renew subscriptions until the team announces the next batch. Details: <a href="#status">Project status</a>.</p></div></div><div data-when="live" hidden><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS has tasks. Read the latest daily thread before you claim one. Details: <a href="#status">Project status</a>.</p></div></div>
 
 <h2>A task, start to finish</h2>
 <p>The order you work in. Each step opens its full page.</p>

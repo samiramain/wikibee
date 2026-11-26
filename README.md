@@ -12,4 +12,7 @@ GitHub Pages publishes it from the `main` branch, root folder. `robots.txt` and 
 
 ## Updating
 
-Edit the page files in `content/` and push to `main`. Pages redeploys within a minute or two.
+- **Downtime on or off, new daily thread:** edit `content/status.js` (on GitHub: open the file, click the pencil, change the values, Commit). Every status notice, date and thread link in the hub follows it.
+- **Anything else:** edit the page files in `content/`, run `node tools/check.js`, and push to `main`.
+
+Pages redeploys within a minute or two. `CLAUDE.md` has the full maintenance guide.

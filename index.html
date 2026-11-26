@@ -523,6 +523,10 @@ mark{background:var(--honey-soft);color:inherit;border-radius:3px;padding:0 2px}
 @keyframes beefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .top-status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font:650 12.5px/1 var(--f-body);text-decoration:none;white-space:nowrap}
 .top-status i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2.2s ease-in-out infinite}
+.top-status.live{background:var(--ok-soft);color:var(--ok)}
+.pill.ok{color:var(--ok);background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.statusbox.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.statusbox.ok .sb-v,.hb-v.ok{color:var(--ok)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .nb{margin-left:auto;align-self:center;font:700 9.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey-soft);padding:3px 5px;border-radius:5px}
 .status.part{color:var(--info);background:var(--info-soft)}
@@ -723,7 +727,8 @@ ul.tight li{margin:4px 0}
       <span class="brand-n">Wiki<span class="wb-bee">Bee</span></span><span class="brand-s">CB Hub</span>
     </a>
     <span class="top-sp"></span>
-    <a class="top-status" href="#status" title="Project status: Honeybee SxS is in downtime"><i></i><span>SxS downtime</span></a>
+    <a class="top-status" data-when="downtime" href="#status" title="Project status: Honeybee SxS is in downtime"><i></i><span>SxS downtime</span></a>
+    <a class="top-status live" data-when="live" href="#status" title="Project status: Honeybee SxS has tasks" hidden><i></i><span>SxS live</span></a>
     <span class="top-upd" id="topUpd"></span>
     <a class="tbtn" id="contactBtn" href="#contact" title="Who to contact: the project team, office hours, where to ask">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.9A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>
@@ -791,6 +796,7 @@ window.HB = {
   }
 };
 </script>
+<script src="content/status.js" onerror="HB.failed.push('status')"></script>
 <script src="content/hub.js" onerror="HB.failed.push('hub')"></script>
 <script src="content/sxs.js" onerror="HB.failed.push('SxS')"></script>
 <script src="content/shared.js" onerror="HB.failed.push('shared guides')"></script>
@@ -821,7 +827,7 @@ window.HB = {
   var collapsed = LS.get("grp", {});
   var pendingTerm = null, firstRender = true, current = null;
 
-  $("#topUpd").innerHTML = "Updated <b>" + esc(HB.updated) + "</b>";
+  $("#topUpd").innerHTML = "Updated <b>" + esc((HB.status && HB.status.updated) || HB.updated) + "</b>";
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $("#kbdHint").textContent = "⌘K";
 
   /* ---------- sequences & labels ---------- */
@@ -919,6 +925,7 @@ window.HB = {
       (p.srcNote ? '<p class="srcline">' + p.srcNote + "</p>" : "") + helpStrip + pn;
     var cb = $("#contactBtn"); if (cb) { if (p.id === "contact") cb.setAttribute("aria-current", "page"); else cb.removeAttribute("aria-current"); }
     enhance(doc, p);
+    applyStatus(doc);
     if (typeof p.after === "function") { try { p.after(doc, HB); } catch (e) { console.error(e); } }
     buildSide(p); buildToc(); closeDrawer();
     if (pendingTerm) { var t = pendingTerm; pendingTerm = null; if (!jumpTo(t)) window.scrollTo(0, 0); }
@@ -926,6 +933,15 @@ window.HB = {
     if (!firstRender) { var h1 = $(".pt", doc); if (h1) h1.focus({ preventScroll: true }); buzz(); }
     firstRender = false;
   }
+
+  /* Show the downtime or live variant of status-dependent text, and fill status dates and thread links. */
+  function applyStatus(scope) {
+    var st = HB.status || {}, cur = st.sxs === "live" ? "live" : "downtime";
+    $$("[data-when]", scope).forEach(function (el) { el.hidden = el.getAttribute("data-when") !== cur; });
+    $$("[data-status-text]", scope).forEach(function (el) { var v = st[el.getAttribute("data-status-text")]; if (v) el.textContent = v; });
+    $$("a[data-thread]", scope).forEach(function (a) { if (st.thread) a.href = st.thread; });
+  }
+  applyStatus(document);
 
   function enhance(root, p) {
     $$("figure.shot", root).forEach(function (f) {

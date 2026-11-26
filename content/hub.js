@@ -1,6 +1,6 @@
 /* Hub-wide pages: home, The Hive (project-wide), Toolkit, Library. */
 (function () {
-  var DT = "https://community.outlier.ai/t/daily-issues-thread-november-26-2026/2985220";
+  var DT = (HB.status && HB.status.thread) || "https://community.outlier.ai/t/daily-issues-thread-november-26-2026/2985220";
 
   /* ============================== HOME ============================== */
 
@@ -25,7 +25,7 @@
 <h1 class="pt hero-t" tabindex="-1">Wiki<span class="wb-bee">Bee</span></h1>
 <p class="hero-l">Every rule, step and check for Honeybee SxS, V2 and Agentic tasks, organized so you can find the answer in the middle of a task. Built from the official guides and the project team's latest posts.</p>
 <div class="hero-cta"><a class="btn pri" href="#start">Start here</a><a class="btn" href="#sxs-checklist">Submission checklist</a><button class="btn" type="button" data-open-search>Search the hub <kbd>/</kbd></button></div>
-<div class="hero-pills"><a class="pill warn" href="#status"><i></i>SxS in downtime · 2026-11-26</a><a class="pill" href="#recorder"><i></i>Recorder v0.8.1 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
+<div class="hero-pills"><a class="pill warn" data-when="downtime" href="#status"><i></i>SxS in downtime · <span data-status-text="asOf">2026-11-26</span></a><a class="pill ok" data-when="live" href="#status" hidden><i></i>SxS tasks live · <span data-status-text="asOf">2026-11-26</span></a><a class="pill" href="#recorder"><i></i>Recorder v0.8.1 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
 </div>
 <svg class="hero-bee" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
 <path class="bee-trail" d="M8 168 C 40 150, 30 112, 70 116 S 118 150, 134 112"/>
@@ -155,12 +155,18 @@
   HB.add({
     id: "status", ws: "hub", group: "The Hive", title: "Project status", nav: "Project status", badge: "new",
     keywords: "downtime daily thread today status batch no tasks available subscriptions notices",
-    lede: "Where the project stands, from the daily thread of 2026-11-26. Always check the latest daily thread too: status can change within a day.",
-    chips: [{ html: "As of <b>2026-11-26</b>" }],
+    lede: "Where the project stands, from the latest daily thread. Always check the thread itself too: status can change within a day.",
+    chips: [{ html: 'As of <b data-status-text="asOf">2026-11-26</b>' }],
     src: "Daily thread", srcNote: "From the daily issues thread of 2026-11-26.",
     body: `
+<div data-when="downtime">
 <div class="statusbox warn"><div class="sb-k">Honeybee SxS</div><div class="sb-v">Downtime</div><p>No update on the next batch yet. Finish any task you already claimed. After you submit your last one, "No tasks available" is expected.</p></div>
 <div class="co stop"><p class="co-t">Do not buy or renew subscriptions for now</p><p>Never purchase or renew during downtime. See <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</p></div>
+</div>
+<div data-when="live" hidden>
+<div class="statusbox ok"><div class="sb-k">Honeybee SxS</div><div class="sb-v">Tasks live</div><p>The team has announced tasks. Read the latest <a data-thread href="${DT}" target="_blank" rel="noopener">daily thread</a> before you claim one: notices change daily.</p></div>
+<div class="co ok"><p class="co-t">Before you buy or renew a subscription</p><p>Only when there are tasks in the queue, and only after checking with the QMs and the daily thread. See <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</p></div>
+</div>
 
 <h2>Active notices</h2>
 <div class="tw"><table class="plain"><thead><tr><th>Notice</th><th>What it means for you</th></tr></thead><tbody>
@@ -176,7 +182,7 @@
 <tr><td><b>Project chat</b></td><td>The chat is closed on this project. That has nothing to do with your access.</td></tr>
 <tr><td><b>Office hours</b></td><td>Canceled while the project is in downtime. <a href="#contact">Who to contact</a>.</td></tr>
 </tbody></table></div>
-<div class="lkbox"><div class="lk"><div><div class="lk-t">Daily issues thread · 2026-11-26</div><div class="lk-u">community.outlier.ai</div></div><div class="lk-a"><a class="btn sm" href="${DT}" target="_blank" rel="noopener">Open</a></div></div></div>`
+<div class="lkbox"><div class="lk"><div><div class="lk-t">Daily issues thread · <span data-status-text="threadDate">2026-11-26</span></div><div class="lk-u">community.outlier.ai</div></div><div class="lk-a"><a class="btn sm" data-thread href="${DT}" target="_blank" rel="noopener">Open</a></div></div></div>`
   });
 
   HB.add({
@@ -218,8 +224,10 @@
 <svg class="hero-comb" aria-hidden="true" focusable="false"><defs><pattern id="hcomb2" width="34.64" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(1.1)"><path d="M17.32 0 L34.64 10 L34.64 30 L17.32 40 L0 30 L0 10 Z M17.32 40 L17.32 60" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#hcomb2)"/></svg>
 <div class="hb-in">
 <p class="hb-k"><i class="hx"></i>Office hours · Honeybee</p>
-<p class="hb-v">Canceled during downtime</p>
-<p class="hb-d">Honeybee SxS is in downtime as of 2026-11-26, and office hours are canceled while it lasts. Meanwhile, help each other out and post questions in the Outlier Community channel.</p>
+<div data-when="downtime"><p class="hb-v">Canceled during downtime</p>
+<p class="hb-d">Honeybee SxS is in downtime as of <span data-status-text="asOf">2026-11-26</span>, and office hours are canceled while it lasts. Meanwhile, help each other out and post questions in the Outlier Community channel.</p></div>
+<div data-when="live" hidden><p class="hb-v ok">Check this week's hours</p>
+<p class="hb-d">Tasks are live. Office hours run at the times the team posts, and your invitation is under Webinars on your dashboard.</p></div>
 <p class="clockline" data-clock></p>
 </div>
 </section>
@@ -317,7 +325,7 @@
     lede: "Which subscriptions you need, when to buy them, and how the payment to offset costs works.",
     src: "Daily thread · team posts", srcNote: "From the daily thread of 2026-11-26 and the team's new-CB post.",
     body: `
-<div class="co stop"><p class="co-t">Right now: do not buy or renew</p><p>Honeybee SxS is in downtime (2026-11-26). Never purchase or renew a subscription during downtime.</p></div>
+<div data-when="downtime"><div class="co stop"><p class="co-t">Right now: do not buy or renew</p><p>Honeybee SxS is in downtime (<span data-status-text="asOf">2026-11-26</span>). Never purchase or renew a subscription during downtime.</p></div></div><div data-when="live" hidden><div class="co ok"><p class="co-t">Tasks are live</p><p>Buy or renew only after checking with the QMs and the latest <a data-thread href="${DT}" target="_blank" rel="noopener">daily thread</a>.</p></div></div>
 <h2>Required plans</h2>
 <div class="tw"><table class="plain"><thead><tr><th>Plan, as the daily thread lists it</th><th>Price</th></tr></thead><tbody>
 <tr><td><b>GPT Pro 100</b></td><td class="num">$100</td></tr>
@@ -858,6 +866,8 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
     lede: "What changed in this hub, newest first. For changes to the project itself, see Team updates.",
     body: `
 <div class="clar">
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Its own address, faster updates<span class="newb">v4</span></h3>
+<p>WikiBee now lives at its own address on GitHub Pages. One status file switches every downtime or live notice, the latest daily-thread link and the dates across the hub at once.</p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>WikiBee<span class="newb">v3</span></h3>
 <p>The hub is now WikiBee, with new type (Unbounded for the name, Sora for headings, Inter for text) and a light, dark or auto theme switch in the top bar.</p>
 <ul>
