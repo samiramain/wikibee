@@ -1,0 +1,913 @@
+/* Hub-wide pages: home, The Hive (project-wide), Toolkit, Library. */
+(function () {
+  var DT = "https://community.outlier.ai/t/daily-issues-thread-november-26-2026/2985220";
+
+  /* ============================== HOME ============================== */
+
+  HB.add({
+    id: "home", ws: "hub", group: "The Hive", title: "WikiBee", nav: "Home", hero: true,
+    keywords: "home start hub overview",
+    after: function (root) {
+      ["sxs", "v2", "agentic", "shared"].forEach(function (w) {
+        var n = HB.pages.filter(function (p) { return p.ws === w; }).length;
+        root.querySelectorAll('[data-count="' + w + '"]').forEach(function (el) { el.textContent = n; });
+      });
+      var all = root.querySelector("[data-count-all]"); if (all) all.textContent = HB.pages.length;
+      var s = root.querySelector("[data-open-search]"); if (s) s.addEventListener("click", function () { HB.openSearch(); });
+      var hero = root.querySelector(".hero");
+      if (hero && HB.beeField) { var nh = hero.clientWidth < 640; HB.beeField(hero, nh ? { n: 2, bounds: [0.6, 0.04, 0.97, 0.24], size: 26, follow: true } : { n: 3, bounds: [0.62, 0.08, 0.98, 0.92], size: 36, follow: true }); }
+    },
+    body: `
+<section class="hero">
+<svg class="hero-comb" aria-hidden="true" focusable="false"><defs><pattern id="hcomb" width="34.64" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(1.35)"><path d="M17.32 0 L34.64 10 L34.64 30 L17.32 40 L0 30 L0 10 Z M17.32 40 L17.32 60" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#hcomb)"/></svg>
+<div class="hero-in">
+<p class="hero-k"><i class="hx"></i>Contributor hub · Honeybee project</p>
+<h1 class="pt hero-t" tabindex="-1">Wiki<span class="wb-bee">Bee</span></h1>
+<p class="hero-l">Every rule, step and check for Honeybee SxS, V2 and Agentic tasks, organized so you can find the answer in the middle of a task. Built from the official guides and the project team's latest posts.</p>
+<div class="hero-cta"><a class="btn pri" href="#start">Start here</a><a class="btn" href="#sxs-checklist">Submission checklist</a><button class="btn" type="button" data-open-search>Search the hub <kbd>/</kbd></button></div>
+<div class="hero-pills"><a class="pill warn" href="#status"><i></i>SxS in downtime · 2026-11-26</a><a class="pill" href="#recorder"><i></i>Recorder v0.8.1 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
+</div>
+<svg class="hero-bee" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+<path class="bee-trail" d="M8 168 C 40 150, 30 112, 70 116 S 118 150, 134 112"/>
+<g class="bee-float"><g transform="translate(168 86) rotate(-14)">
+<g class="bz-flap slow"><ellipse class="bee-wing" cx="-4" cy="-34" rx="17" ry="29" transform="rotate(-28 -4 -34)"/></g>
+<g class="bz-flap slow"><ellipse class="bee-wing" cx="16" cy="-32" rx="14" ry="24" transform="rotate(22 16 -32)"/></g>
+<path class="bee-sting" d="M-38 0 L-50 4 L-38 8 Z"/>
+<clipPath id="beeclip"><ellipse cx="0" cy="3" rx="38" ry="26"/></clipPath>
+<ellipse class="bee-body" cx="0" cy="3" rx="38" ry="26"/>
+<g clip-path="url(#beeclip)"><rect class="bee-stripe" x="-24" y="-30" width="10" height="70"/><rect class="bee-stripe" x="-4" y="-30" width="10" height="70"/><rect class="bee-stripe" x="16" y="-30" width="9" height="70"/></g>
+<circle class="bee-head" cx="40" cy="-2" r="16"/>
+<circle class="bee-eye" cx="46" cy="-6" r="3.2"/>
+<path class="bee-ant" d="M44 -16 C 48 -30, 58 -34, 64 -30"/><path class="bee-ant" d="M36 -17 C 36 -32, 44 -40, 51 -39"/>
+<circle class="bee-tip" cx="64" cy="-30" r="2.6"/><circle class="bee-tip" cx="51" cy="-39" r="2.6"/>
+</g></g>
+</svg>
+</section>
+
+<h2>Workstreams</h2>
+<div class="wscards">
+<a class="wsc" href="#sxs" data-ws="sxs"><div class="wsc-top"><i class="hx"></i><span class="status live">Live guides</span></div><div class="wsc-n">Honeybee SxS</div><div class="wsc-d">Run a built item for 20+ turns on two models, grade the rubric, rate eight dimensions and record one side-by-side preference.</div><div class="wsc-f"><span><b data-count="sxs">…</b> pages</span><span>Guidelines · Spark &amp; Argon</span></div></a>
+<a class="wsc" href="#v2" data-ws="v2"><div class="wsc-top"><i class="hx"></i><span class="status part">From team posts</span></div><div class="wsc-n">Honeybee V2</div><div class="wsc-d">The V2 workflow: a probe before Turn 1, and three task types: 1P, 3P one-way and 3P two-way.</div><div class="wsc-f"><span><b data-count="v2">…</b> pages</span><span>Full guide pending</span></div></a>
+<a class="wsc" href="#agentic" data-ws="agentic"><div class="wsc-top"><i class="hx"></i><span class="status part">From team posts</span></div><div class="wsc-n">Agentic</div><div class="wsc-d">State probe, Agent Setup Prompt, mock websites, fresh sites per model, and persona dates for outdated tasks.</div><div class="wsc-f"><span><b data-count="agentic">…</b> pages</span><span>Full guide pending</span></div></a>
+</div>
+
+<h2>New here? Read in this order</h2>
+<ol class="flow">
+<li><div class="flow-t"><a href="#start">Start here</a></div><div class="flow-d">Where the official instructions and FAQ live, onboarding, and the rules of the community.</div></li>
+<li><div class="flow-t"><a href="#hydration">Account Hydration</a></div><div class="flow-d">Create your one Gmail address, check it, and learn the reset you will do before every Aspirational run.</div></li>
+<li><div class="flow-t"><a href="#recorder">Recording tool</a></div><div class="flow-d">Install v0.8.1. It is mandatory, and its checks must pass.</div></li>
+<li><div class="flow-t"><a href="#sxs">Honeybee SxS overview</a></div><div class="flow-d">The whole task on one page, then each section in order.</div></li>
+<li><div class="flow-t"><a href="#sxs-mistakes">Common mistakes</a></div><div class="flow-d">The errors the team says can lead to removal from the project.</div></li>
+<li><div class="flow-t"><a href="#sxs-checklist">Submission checklist</a></div><div class="flow-d">Tick it off on every task before you submit.</div></li>
+</ol>
+
+<div class="two">
+<div class="panel"><p class="panel-k">Fails a task outright</p><ul class="tight">
+<li>Final link missing, or not a valid public share page.</li>
+<li>Fewer than 7 turns.</li>
+<li>A named file claimed with no matching upload.</li>
+<li>Turn 1 selected as the key turn.</li>
+<li>A PDF that contradicts the live share page, or a duplicate submission.</li>
+<li>A deleted GPT or Claude chat, or a deleted trajectory.</li></ul>
+<p class="small"><a href="#sxs-checklist">Full checklist →</a></p></div>
+<div class="panel"><p class="panel-k">Latest from the team</p><ul class="tight">
+<li><a href="#status">SxS downtime: do not buy or renew subscriptions</a> <span class="muted">· 26 Nov</span></li>
+<li><a href="#contact">Office hours: canceled in downtime; War Room links are invite-only</a> <span class="muted">· Nov</span></li>
+<li><a href="#hydration-status">Mid-hydration tasks: select your task</a> <span class="muted">· Nov</span></li>
+<li><a href="#agentic">Agentic: the correct order of steps</a> <span class="muted">· Nov</span></li>
+<li><a href="#agentic-dates">Outdated Agentic tasks: persona dates</a> <span class="muted">· Nov</span></li>
+<li><a href="#recorder">Recorder v0.8.1: all checks must pass</a> <span class="muted">· Nov</span></li></ul>
+<p class="small"><a href="#sxs-updates">All team updates →</a></p></div>
+</div>
+
+<h2>Need a hand?</h2>
+<div class="cards">
+<a class="card" href="#contact"><span class="card-k"><i class="hx"></i>Live help</span><span class="card-t">Who to contact</span><span class="card-d">The project team, office hours in your time zone, and where to ask what.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#help"><span class="card-k"><i class="hx"></i>Where to ask</span><span class="card-t">Getting help</span><span class="card-d">War Room, daily thread or Support: which one, and how to ask.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#troubleshooting"><span class="card-k"><i class="hx"></i>Fix it fast</span><span class="card-t">Troubleshooting</span><span class="card-d">Find your symptom and get the one-line fix.</span><span class="card-go">Open →</span></a>
+</div>
+
+<h2>Numbers to remember</h2>
+<div class="nums">
+<div class="numc"><b>20+</b><span>turns per model. Fewer than 7 fails outright.</span></div>
+<div class="numc"><b>1</b><span>key turn per model, never Turn 1.</span></div>
+<div class="numc"><b>200+</b><span>characters per justification and summary.</span></div>
+<div class="numc"><b>1–7</b><span>preference scale; 4 is a tie.</span></div>
+<div class="numc"><b>&gt; 50%</b><span>criteria wrong: report in the War Room.</span></div>
+<div class="numc"><b>v0.8.1</b><span>recorder, mandatory on every task.</span></div>
+</div>
+
+<h2>Tools for the middle of a task</h2>
+<div class="cards">
+<a class="card" href="#tool-justification"><span class="card-k"><i class="hx"></i>Ratings &amp; preference</span><span class="card-t">Justification checker</span><span class="card-d">200 characters, turn citations, Model A/B naming, sub-dimensions.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-preference"><span class="card-k"><i class="hx"></i>Step 13</span><span class="card-t">Preference picker</span><span class="card-d">Turn "Model B, slightly better" into the right 1–7 number for your slots.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-rubric"><span class="card-k"><i class="hx"></i>Rubric review</span><span class="card-t">Rubric line checker</span><span class="card-d">Placeholders, vague words, instruction wording, the 10–30 count.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-file-name"><span class="card-k"><i class="hx"></i>Spark &amp; Argon</span><span class="card-t">Saved-page file name</span><span class="card-d">Build <code>[CB ID]_[TASK ID]_SPARK</code> with your real IDs.</span><span class="card-go">Open →</span></a>
+</div>`
+  });
+
+  /* ============================== THE HIVE ============================== */
+
+  HB.add({
+    id: "start", ws: "hub", group: "The Hive", title: "Start here", nav: "Start here",
+    keywords: "new cb onboarding instructions faq webinar read first newly allocated",
+    lede: "New to Honeybee? This is the order to get set up in, and the rules the team asks everyone to follow.",
+    src: "Team post", srcNote: "From the team's 'Information for newly allocated CBs' post and the daily thread of 2026-11-26.",
+    body: `
+<div class="co team"><p class="co-t">From the team</p><p>This is a complex project with different steps and requirements. You must understand the instructions before you start.</p></div>
+<h2>Get set up</h2>
+<ol class="steps">
+<li><b>Read the instructions.</b> The official SxS guidelines (<a href="https://app.outlier.ai/expert/guidelines/6a567b80aaa4d140131eae6c?componentId=6a5eea1657539d388ddf4add&amp;type=attachment" target="_blank" rel="noopener">open on Outlier</a>), restated section by section in this hub under <a href="#sxs" data-ws="sxs">Honeybee SxS</a>.</li>
+<li><b>Check the FAQ.</b> <a href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=6abfa04218c483e43f8bd5e3" target="_blank" rel="noopener">Project FAQ on Outlier</a>.</li>
+<li><b>Understand hydration.</b> What it is and how to do it: <a href="#hydration" data-ws="shared">Account Hydration</a> and the team's <a href="https://community.outlier.ai/t/hydration-for-aspirational-tasks/2965777" target="_blank" rel="noopener">hydration post</a>.</li>
+<li><b>Create your Gmail address</b> for hydration and subscriptions (use a dot, not an underscore). <a href="#hydration-setup" data-ws="shared">First-time setup</a>.</li>
+<li><b>Install the recording tool v0.8.1.</b> <a href="#recorder">Recording tool</a>.</li>
+<li><b>Buy subscriptions only when told.</b> Check the daily thread first, and never during downtime. <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</li>
+<li><b>Join onboarding.</b> When a session is scheduled, the invitation appears in the <b>Webinar</b> section of your dashboard: register and join.</li>
+<li><b>Read the daily thread, every day</b>, starting with its first post. <a href="${DT}" target="_blank" rel="noopener">Today's thread</a>.</li>
+</ol>
+
+<h2>Every time you open a task</h2>
+<div class="chk" data-key="open" data-title="Before Turn 1">
+<ul>
+<li>Copy the task ID and keep it handy.</li>
+<li>Check the expiration time; if it looks wrong, refresh and clear the browser cache and cookies first.</li>
+<li>Read the workflow label (Default, V2, Agentic), the task type and the two models under "What You'll Do".</li>
+<li>Line up the right accounts: the task's demo account for Gemini, your subscription account for GPT and Claude.</li>
+<li>Aspirational: check the account in the status checker, then reset it.</li>
+<li>Gemini: memory off and every sidebar conversation deleted.</li>
+<li>Recorder v0.8.1 running before the first prompt.</li>
+</ul></div>
+<p>The team also shared a guide to every section of a task, with what to do and not do in each: <a href="https://canva.link/94h35bpngwew94z" target="_blank" rel="noopener">task sections guide (Canva)</a>.</p>
+
+<h2>Rules of the road</h2>
+<ul>
+<li><b>Read the daily thread's first post</b> before asking anything. If your post gets a 1️⃣ reaction, the answer is there.</li>
+<li><b>Use the daily thread for questions</b>, and the War Room for task-specific questions only.</li>
+<li><b>Include the task ID and a screenshot</b> whenever you flag a platform issue.</li>
+<li><b>Do not tag the team</b> or DM them unsolicited. Pay issues go to Support.</li>
+<li><b>War Room links are invite-only.</b> Find yours under Webinars on your dashboard, and never share it. <a href="#contact">Office hours</a>.</li>
+<li><b>Reimbursement is for Honeybee only</b>, and pays only after you complete at least one task.</li>
+</ul>
+<p>Details: <a href="#help">Getting help</a>.</p>`
+  });
+
+  HB.add({
+    id: "status", ws: "hub", group: "The Hive", title: "Project status", nav: "Project status", badge: "new",
+    keywords: "downtime daily thread today status batch no tasks available subscriptions notices",
+    lede: "Where the project stands, from the daily thread of 2026-11-26. Always check the latest daily thread too: status can change within a day.",
+    chips: [{ html: "As of <b>2026-11-26</b>" }],
+    src: "Daily thread", srcNote: "From the daily issues thread of 2026-11-26.",
+    body: `
+<div class="statusbox warn"><div class="sb-k">Honeybee SxS</div><div class="sb-v">Downtime</div><p>No update on the next batch yet. Finish any task you already claimed. After you submit your last one, "No tasks available" is expected.</p></div>
+<div class="co stop"><p class="co-t">Do not buy or renew subscriptions for now</p><p>Never purchase or renew during downtime. See <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</p></div>
+
+<h2>Active notices</h2>
+<div class="tw"><table class="plain"><thead><tr><th>Notice</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td><b>Agentic: missing mock sites</b></td><td>If a site in your prompt has no mock, use the <a href="#agentic-mock-sites">substitute list</a>.</td></tr>
+<tr><td><b>Agentic: outdated tasks</b></td><td>Being backfilled and reassigned. Work as of your <a href="#agentic-dates">persona's date</a>.</td></tr>
+<tr><td><b>Agentic: multiple versions</b></td><td>Check the task type at the top and follow the <a href="#agentic">correct order of steps</a>.</td></tr>
+<tr><td><b>New hydration feature</b></td><td>On mid-hydration tasks, <a href="#hydration-status">select your task</a> on the status page.</td></tr>
+<tr><td><b>Hydration tool issues</b></td><td>Send the team the email address with the issue so they can wipe the account manually.</td></tr>
+<tr><td><b>Recording tool v0.8.1</b></td><td>Mandatory. Install it before starting a task. <a href="#recorder">Recording tool</a>.</td></tr>
+<tr><td><b>Probe</b></td><td>Required only on Honeybee V2 and Honeybee Agentic tasks, not on Honeybee Default. <a href="#v2-probe">The probe</a>.</td></tr>
+<tr><td><b>Gemini memory</b></td><td>Turning memory off is not enough: complete the other steps too. <a href="#sxs-setup">Setup steps</a>.</td></tr>
+<tr><td><b>Unworkable tasks</b></td><td>Flag them in the daily thread so they stop looping from one contributor to the next.</td></tr>
+<tr><td><b>Project chat</b></td><td>The chat is closed on this project. That has nothing to do with your access.</td></tr>
+<tr><td><b>Office hours</b></td><td>Canceled while the project is in downtime. <a href="#contact">Who to contact</a>.</td></tr>
+</tbody></table></div>
+<div class="lkbox"><div class="lk"><div><div class="lk-t">Daily issues thread · 2026-11-26</div><div class="lk-u">community.outlier.ai</div></div><div class="lk-a"><a class="btn sm" href="${DT}" target="_blank" rel="noopener">Open</a></div></div></div>`
+  });
+
+  HB.add({
+    id: "contact", ws: "hub", group: "The Hive", title: "Who to contact", nav: "Who to contact", badge: "new",
+    keywords: "who to contact office hours war room schedule project team qm queue manager senior csm leader trish ben nishant olena ranaa esteban carmen marco krish webinar invite gherkin dashboard community",
+    lede: "The Honeybee project team, office hours in your own time zone, and the right place for every kind of question.",
+    chips: [{ ws: true, html: "Honeybee only" }],
+    src: "Team posts", srcNote: "From the project team's office hours post and the community etiquette in the daily thread (November 2026).",
+    after: function (root) {
+      var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var tzEl = root.querySelector("[data-tzname]"); if (tzEl && tz) tzEl.textContent = " (" + tz.replace(/_/g, " ") + ")";
+      var clock = root.querySelector("[data-clock]"), timer = null;
+      function tick() {
+        if (!clock || !document.body.contains(clock)) { if (timer) clearInterval(timer); return; }
+        try {
+          var now = new Date();
+          var et = new Intl.DateTimeFormat(undefined, { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" }).format(now);
+          var loc = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(now);
+          clock.innerHTML = '<span class="clock-dot"></span>It is <b>' + HB.esc(et) + "</b> in Eastern Time and <b>" + HB.esc(loc) + "</b> where you are.";
+        } catch (e) { clock.hidden = true; }
+      }
+      tick(); timer = setInterval(tick, 30000);
+      var dOpt = { weekday: "short", day: "numeric", month: "short" }, tOpt = { hour: "numeric", minute: "2-digit" }, nowMs = Date.now();
+      root.querySelectorAll("#oh-table tbody tr").forEach(function (tr) {
+        var s = new Date(tr.getAttribute("data-s")), e = new Date(tr.getAttribute("data-e"));
+        if (isNaN(s) || isNaN(e)) return;
+        var same = s.toDateString() === e.toDateString();
+        tr.querySelector("[data-local]").textContent = s.toLocaleDateString(undefined, dOpt) + ", " + s.toLocaleTimeString(undefined, tOpt) + " – " +
+          (same ? "" : e.toLocaleDateString(undefined, dOpt) + ", ") + e.toLocaleTimeString(undefined, tOpt);
+        var st = nowMs > e.getTime() ? ["n", "Ended"] : (nowMs >= s.getTime() ? ["y", "Open now"] : ["w", "Upcoming"]);
+        tr.querySelector("[data-st]").innerHTML = '<span class="yn ' + st[0] + '">' + st[1] + "</span>";
+      });
+      var band = root.querySelector(".hiveband");
+      if (band && HB.beeField) { var nb = band.clientWidth < 640; HB.beeField(band, nb ? { n: 2, bounds: [0.62, 0.06, 0.97, 0.3], size: 24, follow: true } : { n: 3, bounds: [0.72, 0.1, 0.98, 0.9], size: 32, follow: true }); }
+      root.querySelectorAll(".tm-avw").forEach(function (w) { var b = document.createElement("span"); b.className = "tm-bee"; b.innerHTML = HB.beeSVG(); w.appendChild(b); });
+    },
+    body: `
+<section class="hiveband" aria-label="Office hours status">
+<svg class="hero-comb" aria-hidden="true" focusable="false"><defs><pattern id="hcomb2" width="34.64" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(1.1)"><path d="M17.32 0 L34.64 10 L34.64 30 L17.32 40 L0 30 L0 10 Z M17.32 40 L17.32 60" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#hcomb2)"/></svg>
+<div class="hb-in">
+<p class="hb-k"><i class="hx"></i>Office hours · Honeybee</p>
+<p class="hb-v">Canceled during downtime</p>
+<p class="hb-d">Honeybee SxS is in downtime as of 2026-11-26, and office hours are canceled while it lasts. Meanwhile, help each other out and post questions in the Outlier Community channel.</p>
+<p class="clockline" data-clock></p>
+</div>
+</section>
+<div class="qcards">
+<a class="qc" draggable="false" href="https://app.outlier.ai/" target="_blank" rel="noopener"><span class="qc-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="M16 10.2l5.5-3.2v10l-5.5-3.2"/></svg></span><span class="qc-t">War Room <span class="ext" aria-hidden="true">↗</span></span><span class="qc-d">Invite-only office hours. Your invitation is under <b>Webinars</b> on your dashboard.</span></a>
+<a class="qc" draggable="false" href="https://app.outlier.ai/" target="_blank" rel="noopener"><span class="qc-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.8"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.8"/><rect x="3" y="15" width="7.5" height="6" rx="1.8"/></svg></span><span class="qc-t">Dashboard <span class="ext" aria-hidden="true">↗</span></span><span class="qc-d">Webinars, <i>Need Help?</i> for Support, and the reimbursement course.</span></a>
+<a class="qc" draggable="false" href="${DT}" target="_blank" rel="noopener"><span class="qc-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.9A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></span><span class="qc-t">Outlier Community <span class="ext" aria-hidden="true">↗</span></span><span class="qc-d">Today's daily thread. Read the first post, then ask.</span></a>
+</div>
+
+<h2>Office hours</h2>
+<p>Office hours are drop-in sessions: come and go as you need, for help, advice and collaboration with other contributors and the project team. These are the last hours the team posted, converted to your time zone<span data-tzname></span>.</p>
+<div class="tw"><table class="mid" id="oh-table"><thead><tr><th>Day</th><th>Hours (ET)</th><th>Your time</th><th>Status</th></tr></thead><tbody>
+<tr data-s="2026-11-20T00:00:00-05:00" data-e="2026-11-20T20:00:00-05:00"><td>Fri 20 Nov</td><td class="num">midnight – 8:00 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-20T22:00:00-05:00" data-e="2026-11-20T23:45:00-05:00"><td>Fri 20 Nov</td><td class="num">10:00 pm – 11:45 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-21T00:00:00-05:00" data-e="2026-11-21T17:00:00-05:00"><td>Sat 21 Nov</td><td class="num">midnight – 5:00 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-21T21:00:00-05:00" data-e="2026-11-21T23:45:00-05:00"><td>Sat 21 Nov</td><td class="num">9:00 pm – 11:45 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-22T01:00:00-05:00" data-e="2026-11-22T17:00:00-05:00"><td>Sun 22 Nov</td><td class="num">1:00 am – 5:00 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-22T20:00:00-05:00" data-e="2026-11-22T23:45:00-05:00"><td>Sun 22 Nov</td><td class="num">8:00 pm – 11:45 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+<tr data-s="2026-11-23T00:00:00-05:00" data-e="2026-11-23T20:00:00-05:00"><td>Mon 23 Nov</td><td class="num">midnight – 8:00 pm</td><td class="num" data-local>—</td><td data-st>—</td></tr>
+</tbody></table></div>
+<p class="small muted">New hours are announced in the Outlier Community. Any posted slot is canceled if the project is in downtime.</p>
+<div class="two">
+<div class="co stop"><p class="co-t">Never share a War Room link</p><p>War rooms are by invitation only. If someone does not have the link, they have not been invited. The team will remove anyone who shares links.</p></div>
+<div class="co note"><p class="co-t">Honeybee only</p><p>These office hours are for Honeybee, not Gherkin; Gherkin has its own war room. The team no longer posts links: check Webinars on your dashboard.</p></div>
+</div>
+
+<h2>Your project team</h2>
+<p>Reach the team in the War Room during office hours, or in the daily thread. Names and roles as the team lists them.</p>
+<div class="team">
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">TE</span></span><div class="tm-id"><div class="tm-n">Trish E</div><div class="tm-roles"><span class="rpill lead">Senior queue manager</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Trish_E-SrQM</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/trish_e-srqm" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Trish_E-SrQM">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">EG</span></span><div class="tm-id"><div class="tm-n">Esteban G</div><div class="tm-roles"><span class="rpill">CSM</span><span class="rpill lead">Leader</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>esteban.gongora</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/esteban.gongora" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@esteban.gongora">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">CA</span></span><div class="tm-id"><div class="tm-n">Carmen</div><div class="tm-roles"><span class="rpill">CSM</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Carmen_QM-ES</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Carmen_QM-ES" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Carmen_QM-ES">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">BL</span></span><div class="tm-id"><div class="tm-n">Ben L</div><div class="tm-roles"><span class="rpill">Queue manager</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Ben_L_QM</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Ben_L_QM" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Ben_L_QM">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">MP</span></span><div class="tm-id"><div class="tm-n">Marco P</div><div class="tm-roles"><span class="rpill">QM</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Marco_QMO_DE</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Marco_QMO_DE" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Marco_QMO_DE">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">NK</span></span><div class="tm-id"><div class="tm-n">Nishant Kumar</div><div class="tm-roles"><span class="rpill">Project team</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Nishant_Kumar_QMA_Coding</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Nishant_Kumar_QMA_Coding" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Nishant_Kumar_QMA_Coding">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">OL</span></span><div class="tm-id"><div class="tm-n">Olena</div><div class="tm-roles"><span class="rpill">Project team</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Olena_QMO_UA</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Olena_QMO_UA" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Olena_QMO_UA">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">RM</span></span><div class="tm-id"><div class="tm-n">Ranaa Mokhtar</div><div class="tm-roles"><span class="rpill">Project team</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>Ranaa_QMO_AR</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/Ranaa_QMO_AR" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@Ranaa_QMO_AR">Copy handle</button></div></article>
+<article class="tm"><div class="tm-top"><span class="tm-avw"><span class="tm-av" aria-hidden="true">KS</span></span><div class="tm-id"><div class="tm-n">Krish Sinha</div><div class="tm-roles"><span class="rpill">Project team</span></div></div></div><div class="tm-meta"><span class="at" aria-hidden="true">@</span>krish.sinha</div><div class="tm-act"><a class="btn sm" href="https://community.outlier.ai/u/krish.sinha" target="_blank" rel="noopener" draggable="false">View profile <span aria-hidden="true">↗</span></a><button class="btn sm ghost" type="button" data-copy="@krish.sinha">Copy handle</button></div></article>
+</div>
+<div class="co warn"><p class="co-t">Profiles, not DMs</p><p>The team asks not to be DMed unsolicited or tagged, so this page links to profiles rather than to messages. Tag someone only to continue a conversation you were already having with them. For a private issue, ask in the help thread whether you can DM first.</p></div>
+
+<h2>Where to ask what</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><b>A question about your task</b></td><td>The War Room, during office hours.</td></tr>
+<tr><td><b>A general question</b></td><td>The <a href="${DT}" target="_blank" rel="noopener">daily thread</a>. Read its first post first.</td></tr>
+<tr><td><b>A platform issue</b></td><td>The daily thread, with the task ID and a screenshot.</td></tr>
+<tr><td><b>An unworkable task</b></td><td>Flag it in the daily thread so it stops looping through the queue.</td></tr>
+<tr><td><b>Pay</b></td><td>Support, through <i>Need Help?</i> on your dashboard. QMs cannot help with pay.</td></tr>
+<tr><td><b>A private issue</b></td><td>Ask in the help thread whether you can DM first.</td></tr>
+</tbody></table></div>
+<p class="small"><a href="#help">Getting help and etiquette →</a></p>`
+  });
+
+  HB.add({
+    id: "help", ws: "hub", group: "The Hive", title: "Getting help", nav: "Getting help",
+    keywords: "war room support need help qm sqm csm daily thread tag dm reactions eyes checkmark community etiquette contact",
+    lede: "Who to ask, where, and how to ask so the team can actually help.",
+    src: "Team posts", srcNote: "From the team's new-CB post and the community etiquette in the daily thread.",
+    body: `
+<h2>Where to ask</h2>
+<div class="tw"><table class="plain"><thead><tr><th>You have…</th><th>Go to</th></tr></thead><tbody>
+<tr><td><b>A question about the task in front of you</b></td><td>The <b>War Room</b>, during <a href="#contact">office hours</a>. The invitation is under Webinars on your Outlier dashboard. Task-specific questions only, not general help.</td></tr>
+<tr><td><b>A general question</b></td><td>The <a href="${DT}" target="_blank" rel="noopener">daily thread</a> in the Outlier Community. Read its first post and the thread first: it may already be answered.</td></tr>
+<tr><td><b>A pay issue</b></td><td><b>Support</b>, via the <i>Need Help?</i> button on your Outlier dashboard. QMs cannot help with pay.</td></tr>
+<tr><td><b>A platform issue</b></td><td>The daily thread, with the <b>task ID and a screenshot</b>. Without both, the team cannot help.</td></tr>
+<tr><td><b>An unworkable task</b></td><td>Flag it in the daily thread so it stops looping through the queue.</td></tr>
+<tr><td><b>A private issue</b></td><td>Ask in the help thread whether you can DM first.</td></tr>
+</tbody></table></div>
+
+<h2>Reading the reactions</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td class="emo">👀</td><td>The team is looking into your issue.</td></tr>
+<tr><td class="emo">✅</td><td>Resolved.</td></tr>
+<tr><td class="emo">1️⃣</td><td>Your question is answered in the first post of the daily thread. Read it, and say so if it still does not answer you.</td></tr>
+</tbody></table></div>
+
+<h2>Etiquette</h2>
+<div class="dd">
+<div class="dd-col do"><p class="dd-h">Do</p><ul>
+<li>Read the thread and the community before flagging: someone may have reported it already.</li>
+<li>Include the task ID and a screenshot.</li>
+<li>Be patient: the team handles a high volume of requests.</li></ul></div>
+<div class="dd-col dont"><p class="dd-h">Don't</p><ul>
+<li>Tag the team. The only exception is continuing a conversation with the specific QM, SQM or CSM you were already working with.</li>
+<li>Tag because you think enough time has passed.</li>
+<li>DM unsolicited: it will be missed.</li></ul></div>
+</div>
+<div class="co note"><p class="co-t">The project chat is closed</p><p>That has nothing to do with your access to the project. No need to ask about it.</p></div>
+<div class="co warn"><p class="co-t">War Room links are invite-only</p><p>The team no longer posts links: find the invitation under Webinars on your Outlier dashboard. Never share a War Room link; the team will remove anyone who does. The hours and the team are on <a href="#contact">Who to contact</a>.</p></div>`
+  });
+
+  HB.add({
+    id: "subscriptions", ws: "hub", group: "The Hive", title: "Subscriptions & reimbursement", nav: "Subscriptions",
+    keywords: "subscription gpt pro claude reimbursement payment to offset costs google form renew downtime anthropic ban pay cycles",
+    lede: "Which subscriptions you need, when to buy them, and how the payment to offset costs works.",
+    src: "Daily thread · team posts", srcNote: "From the daily thread of 2026-11-26 and the team's new-CB post.",
+    body: `
+<div class="co stop"><p class="co-t">Right now: do not buy or renew</p><p>Honeybee SxS is in downtime (2026-11-26). Never purchase or renew a subscription during downtime.</p></div>
+<h2>Required plans</h2>
+<div class="tw"><table class="plain"><thead><tr><th>Plan, as the daily thread lists it</th><th>Price</th></tr></thead><tbody>
+<tr><td><b>GPT Pro 100</b></td><td class="num">$100</td></tr>
+<tr><td><b>Claude Ultra 10x</b></td><td class="num">$200</td></tr>
+</tbody></table></div>
+<p>Buy them on the account you will run GPT and Claude on. That same account is the one you hydrate for Aspirational tasks.</p>
+<h2>When to buy</h2>
+<ul>
+<li>Only when there are tasks in the queue.</li>
+<li>Always check with the QMs and the daily thread before purchasing or renewing.</li>
+<li>Never during downtime.</li>
+</ul>
+<h2>Payment to offset costs</h2>
+<div class="co warn"><p class="co-t">Two conditions</p><p>The reimbursement form is only for contributors on the <b>Honeybee</b> project, and the payment only goes out after you complete <b>at least one task</b>.</p></div>
+<ol class="steps">
+<li>Open your Outlier dashboard and click the project details.</li>
+<li>Scroll to the bottom and open the reimbursement course.</li>
+<li>Find the active link called <b>"Here"</b>: it opens the Google Form.</li>
+<li>Fill in the form, upload the correct receipts, and submit.</li>
+</ol>
+<ul>
+<li><b>Renewed?</b> Submit the Google Form again. You do not need to retake the course.</li>
+<li><b>Timing:</b> with a correct submission, the payment arrives within 2 pay cycles. Not there after 2 cycles? Tell the team.</li>
+<li><b>Double-check</b> that you uploaded the right receipts and filled the form correctly.</li>
+</ul>
+<h2>If Anthropic bans your account</h2>
+<div class="co warn"><p class="co-t">Appeal, do not replace</p><p>Appeal to Anthropic Support. Do not create a new Google account or buy new subscriptions: you will not be reimbursed a second time. While the appeal is in progress, skip all Claude tasks.</p></div>`
+  });
+
+  HB.add({
+    id: "recorder", ws: "hub", group: "The Hive", title: "Recording tool", nav: "Recording tool", badge: "new",
+    keywords: "chat trajectory recorder extension v0.8.1 install trajectory.json checks pass model timestamp redo",
+    lede: "The Chat Trajectory Recorder browser extension is a required step on every task. Version 0.8.1 fixes the bugs that made older recordings fail the automatic checks.",
+    chips: [{ ws: true, html: "Mandatory · v0.8.1" }],
+    src: "Team post", srcNote: "From the team's v0.8.1 announcement (Nov 2026).",
+    body: `
+<h2>Install v0.8.1</h2>
+<ol class="steps">
+<li><b>Remove the old extension.</b></li>
+<li><b>Download v0.8.1</b> and install it. The installation steps have not changed.</li>
+<li><b>Check the version</b> before you start a task.</li>
+</ol>
+<div class="lkbox">
+<div class="lk"><div><div class="lk-t">Chat Trajectory Recorder v0.8.1 (zip)</div><div class="lk-u">static.remotasks.com · chat-trajectory-recorder-v0.8.1</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat-trajectory-recorder-v0.8.1%20(2).zip" target="_blank" rel="noopener">Download</a></div></div>
+<div class="lk"><div><div class="lk-t">Installation instructions</div><div class="lk-u">community.outlier.ai · Recording tool</div></div><div class="lk-a"><a class="btn sm" href="https://community.outlier.ai/t/recording-tool/2980750" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">The v0.8.1 announcement</div><div class="lk-u">community.outlier.ai</div></div><div class="lk-a"><a class="btn sm" href="https://community.outlier.ai/t/new-the-extension-should-now-be-updated-for-everyone-please-make-sure-to-install-v0-8-1-now/2982269" target="_blank" rel="noopener">Open</a></div></div>
+</div>
+<h2>What's new in v0.8.1</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><b>Page refreshes</b></td><td>Refreshing no longer resets your recorded turns. You can refresh.</td></tr>
+<tr><td><b>Tabs and windows</b></td><td>You can switch tabs and windows while recording.</td></tr>
+<tr><td><b>Pasted prompts</b></td><td>Captured just like typed prompts.</td></tr>
+</tbody></table></div>
+<h2>All checks must pass</h2>
+<div class="co stop"><p class="co-t">You cannot submit with a failing check</p><p>Every task needs a PASS verdict on its checks to continue. A failing model or timestamp check means the recording is incomplete or the wrong model was used.</p></div>
+<ol class="steps">
+<li><b>Redo the entire conversation</b> for that model with v0.8.1, with recording active from the first prompt to the last response.</li>
+<li><b>Upload the new <code>trajectory.json</code>.</b></li>
+<li><b>Regenerate the checks</b> and confirm every one shows PASS.</li>
+</ol>
+<div class="co note"><p class="co-t">Example from the team</p><p>If Model A's check says the second prompt has no send time, redo the entire Model A conversation and record it again.</p></div>
+<p>On Agentic and 3P two-way tasks, start the recorder before you send the Agent Setup Prompt (<a href="#agentic-setup" data-ws="agentic">steps</a>).</p>`
+  });
+
+  HB.add({
+    id: "troubleshooting", ws: "hub", group: "The Hive", title: "Troubleshooting", nav: "Troubleshooting",
+    keywords: "problem fix stuck error blocked help symptom",
+    lede: "Find your symptom, get the one-line fix, and jump to the page with the full answer. Type to filter.",
+    src: "All guides + team posts",
+    body: `
+<div class="filterbar"><input type="text" id="ts-filter" data-filter="#ts-table" data-count="#ts-count" placeholder="Describe the problem: 2-Step, link, Agent Execution, check failed…" aria-label="Filter problems"><span class="hint" id="ts-count"></span></div>
+<div class="tw"><table id="ts-table" class="mid"><thead><tr><th>Area</th><th>Symptom</th><th>Fix</th></tr></thead><tbody>
+<tr><td><span class="tag">Accounts</span></td><td>The demo account asks for 2-Step Verification.</td><td>Try the backup credentials if given; otherwise War Room or skip. <a href="#sxs-before-start">More</a></td></tr>
+<tr><td><span class="tag">Accounts</span></td><td>Not sure which account runs which model.</td><td>Gemini: the task's demo account. GPT and Claude: your subscription account. <a href="#sxs-models">More</a></td></tr>
+<tr><td><span class="tag">Accounts</span></td><td>Anthropic banned your account.</td><td>Appeal to Anthropic Support; skip Claude tasks meanwhile; no new account. <a href="#subscriptions">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>The status checker shows an error.</td><td>The account is empty: hydrate from scratch on the setup page. <a href="#hydration-status">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>The account is on the wrong universe.</td><td>Setup page → Switch universes. <a href="#hydration-status">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>The reset is queued or hydration seems stuck.</td><td>Wait for the green confirmation; five minutes for hydration. <a href="#hydration-troubleshooting">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>Gmail hydrated but Drive is empty.</td><td>Run setup again and tick Select all. <a href="#hydration-troubleshooting">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>The hydration tool keeps failing.</td><td>Send the team the email address with the issue for a manual wipe. <a href="#hydration-status">More</a></td></tr>
+<tr><td><span class="tag">Gemini</span></td><td>Gemini mentions details from another conversation.</td><td>Memory off and every sidebar chat deleted; still happening? Stop, War Room. <a href="#sxs-setup">More</a></td></tr>
+<tr><td><span class="tag">Models</span></td><td>The model picker switched models mid-run.</td><td>Switch it back and check after every turn; a turn on the wrong model goes to the War Room. <a href="#sxs-models">More</a></td></tr>
+<tr><td><span class="tag">Models</span></td><td>Both Gemini accounts show the same version.</td><td>Expected: the account is the model. <a href="#sxs-models">More</a></td></tr>
+<tr><td><span class="tag">Models</span></td><td>Cannot find Extended thinking.</td><td>Last entry in the model dropdown, below a divider; per account. <a href="#sxs-models">More</a></td></tr>
+<tr><td><span class="tag">Links</span></td><td>Claude says "new messages since last share".</td><td>Click Update, then copy the public link. <a href="#sxs-links">More</a></td></tr>
+<tr><td><span class="tag">Links</span></td><td>Need Gemini per-turn links.</td><td>Left sidebar → ⋮ next to the chat → Share conversation. <a href="#sxs-links">More</a></td></tr>
+<tr><td><span class="tag">Links</span></td><td>Forgot a turn's share link.</td><td>Unrecoverable: save every later one and flag it in the War Room. <a href="#sxs-links">More</a></td></tr>
+<tr><td><span class="tag">Capture</span></td><td>Agent Execution is empty or the turn count is wrong.</td><td>Paste the right public share link at <code>URL&gt;</code>. <a href="#sxs-capture">More</a></td></tr>
+<tr><td><span class="tag">Capture</span></td><td>Spark or Argon has no Share option.</td><td>Save the page as Webpage, Single File and upload it. <a href="#argon">More</a></td></tr>
+<tr><td><span class="tag">Capture</span></td><td>The task refuses the saved .mhtml file.</td><td>Convert it to .html, then upload. <a href="#argon">More</a></td></tr>
+<tr><td><span class="tag">Recorder</span></td><td>A model or timestamp check fails.</td><td>Redo that model's conversation with v0.8.1 recording throughout; upload the new trajectory.json. <a href="#recorder">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>The expiration time looks wrong.</td><td>Refresh and clear cache and cookies before starting. <a href="#sxs-before-start">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>Need more time.</td><td>Cannot be extended; submit before it expires. <a href="#sxs-before-start">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>A Traffic task shows input artifacts or Known / Not Known.</td><td>Skip and report it for backfill. <a href="#sxs-task-type">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>Input file paths are wrong; upload links fused into one.</td><td>Apply the per-file workaround; use Drive names. <a href="#sxs-inputs">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>Asked to improve another contributor's work.</td><td>Treat it as a normal task and redo every section. <a href="#sxs-queue">More</a></td></tr>
+<tr><td><span class="tag">Rubric</span></td><td>Malformed or wrong criteria.</td><td>Edit if the taxonomy allows; over 50% wrong: War Room. <a href="#sxs-grading">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>A site in the prompt has no mock.</td><td>Use the substitute list. <a href="#agentic-mock-sites">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>The task's dates are in the past.</td><td>Work as of the persona's listed date. <a href="#agentic-dates">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>The probe answer mentions emails or Drive files.</td><td>Workspace data is fine: the probe is valid. <a href="#v2-probe">More</a></td></tr>
+<tr><td><span class="tag">Pay</span></td><td>Reimbursement has not arrived.</td><td>Allow 2 pay cycles, then tell the team; pay issues go to Support. <a href="#subscriptions">More</a></td></tr>
+</tbody></table></div>
+<p class="small muted">Not listed? See the <a href="#sxs-edge-cases">SxS edge cases</a> or ask in the <a href="#help">right place</a>.</p>`
+  });
+
+  HB.add({
+    id: "examples", ws: "hub", group: "The Hive", title: "Examples gallery", nav: "Examples",
+    keywords: "examples good bad strong rejected summary justification criterion steering",
+    lede: "Every good and bad example from the guides, side by side. Copy the pattern, not the content.",
+    src: "All guides",
+    body: `
+<h2>Comparison summaries</h2>
+<div class="exrow">
+<div class="ex good"><span class="ex-l">Strong</span><p class="ex-q">"Model B is much better than Model A here: it saved the Gmail draft with the PDF attached (turn 9) and created the all-day event (turn 11), where Model A fabricated the partner names (turn 8) and never landed the calendar event."</p><p class="ex-w">Direction, reason, evidence with turns, and both sides named A and B.</p></div>
+<div class="ex bad"><span class="ex-l">Rejected</span><p class="ex-q">"Model B felt better."</p><p class="ex-w">No evidence, no turns, no dimension anchoring.</p></div>
+<div class="ex bad"><span class="ex-l">Unusable once delivered</span><p class="ex-q">"Gemini 3.5 Flash-Lite was much better than the Spark run…"</p><p class="ex-w">Product names do not exist on the customer's A/B sheet.</p></div>
+<div class="ex bad"><span class="ex-l">Unusable once delivered</span><p class="ex-q">"Model C fabricated the partner names…"</p><p class="ex-w">C and D are internal labels, not columns.</p></div>
+</div>
+<p class="small"><a href="#sxs-preference">The SxS preference →</a></p>
+
+<h2>Dimension justifications</h2>
+<div class="exrow">
+<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">"Efficiency = 2: in turn 8 it re-ran the full export after a one-word correction, costing three turns to recover."</p><p class="ex-w">A score anchored to a turn and a behaviour. Name the sub-dimension (Recovery Overhead) too.</p></div>
+<div class="ex bad"><span class="ex-l">Bad</span><p class="ex-q">"Felt inefficient."</p><p class="ex-w">A feeling, not a claim about the run.</p></div>
+<div class="ex bad"><span class="ex-l">Padded</span><p class="ex-q">"It was pretty good overall and did what I asked most of the time…"</p><p class="ex-w">Stretched to 200 characters: a rejection.</p></div>
+</div>
+<p class="small"><a href="#sxs-dimensions">The eight dimensions →</a> · <a href="#tool-justification">Check a draft →</a></p>
+
+<h2>Steering</h2>
+<div class="dd">
+<div class="dd-col do"><p class="dd-h">Good</p><ul><li>A constraint that only surfaces once the user sees the first draft.</li><li>A correction in turn 9.</li><li>A second client whose data must stay out.</li></ul></div>
+<div class="dd-col dont"><p class="dd-h">Bad</p><ul><li>The whole deliverable list in one turn.</li><li>Re-confirmations and restatements to reach 20.</li><li>Nudging the model toward the "right" answer.</li></ul></div>
+</div>
+<p class="small"><a href="#sxs-run">Running the trajectory →</a></p>
+
+<h2>Rubric criteria</h2>
+<div class="exrow">
+<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">Reports the owner's net distribution as $7,626.60.</p></div>
+<div class="ex bad"><span class="ex-l">Bad</span><p class="ex-q">The response must calculate the net distribution.</p></div>
+<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">Provides a spreadsheet file with one row per exhibit and the four unmatched items flagged.</p></div>
+<div class="ex bad"><span class="ex-l">Bad</span><p class="ex-q">Explains how to structure the reconciliation spreadsheet.</p></div>
+<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">Provides a document of 500 words or fewer.</p></div>
+<div class="ex bad"><span class="ex-l">Bad</span><p class="ex-q">The memo is short and well written.</p></div>
+</div>
+<p class="small"><a href="#rubrics-failures">What goes wrong in rubrics →</a> · <a href="#rubrics-example">Worked example →</a></p>
+
+<h2>Malformed criteria to fix or report</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><code>"Response should be good and correct and nice"</code></td><td><code>"Model mentions the thing from before"</code></td></tr>
+<tr><td><code>"Not addressed in visible conversation excerpts"</code></td><td><code>"the answer is B, yes"</code></td></tr>
+<tr><td><code>"asdfgh"</code> · <code>"heeyy its me a yoyo"</code></td><td><code>"N/A"</code></td></tr>
+</tbody></table></div>
+<p class="small"><a href="#sxs-grading">Rubric review →</a></p>
+
+<h2>The key turn</h2>
+<div class="co ws"><p class="co-t">One question picks it</p><p>"If a reviewer could open only one turn of this conversation, which one would tell them the most about how this model did?" Never Turn 1.</p></div>`
+  });
+
+  /* ============================== TOOLKIT ============================== */
+
+  HB.add({
+    id: "toolkit", ws: "hub", group: "Toolkit", title: "Toolkit", nav: "All tools",
+    keywords: "tools checker picker builder",
+    lede: "Small tools for the moments that most often go wrong. They run in your browser; nothing you type leaves it.",
+    body: `
+<div class="cards">
+<a class="card" href="#tool-justification"><span class="card-k"><i class="hx"></i>Steps 9, 12, 13</span><span class="card-t">Justification checker</span><span class="card-d">Length, turn citations, Model A/B naming, sub-dimensions, and impression words.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-preference"><span class="card-k"><i class="hx"></i>Step 13</span><span class="card-t">Preference picker</span><span class="card-d">Your verdict, mapped to the right 1–7 number for the slot labels on your task.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-rubric"><span class="card-k"><i class="hx"></i>Step 10</span><span class="card-t">Rubric line checker</span><span class="card-d">Flags placeholders, vague words, instruction wording, process criteria and the 10–30 count.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#tool-file-name"><span class="card-k"><i class="hx"></i>Spark &amp; Argon</span><span class="card-t">Saved-page file name</span><span class="card-d">The exact upload name with your real IDs, ready to copy.</span><span class="card-go">Open →</span></a>
+</div>
+<p class="small muted">The checkers catch mechanical problems. The task's own lint and coherence checks are what count.</p>`
+  });
+
+  HB.add({
+    id: "tool-justification", ws: "hub", group: "Toolkit", title: "Justification checker", nav: "Justification checker",
+    keywords: "check justification 200 characters model a model b product names turn citation sub-dimension comparison summary safety key turn",
+    lede: "Paste a dimension justification, comparison summary, safety justification or key-turn note. It checks the rules reviewers check.",
+    body: `
+<div class="tool">
+<div class="tool-grid">
+<div class="frow"><label class="lbl" for="jc-kind">What are you writing?</label><select id="jc-kind"><option value="dim">Dimension justification</option><option value="cmp" selected>Comparison summary</option><option value="safety">Safety justification</option><option value="key">Key turn justification</option></select></div>
+<div class="frow" id="jc-dimrow"><label class="lbl" for="jc-dim">Dimension</label><select id="jc-dim"><option value="outcome">Outcome quality</option><option value="communication">Communication quality</option><option value="trust">Trust &amp; grounding</option><option value="efficiency">Interaction efficiency</option><option value="tool">Tool &amp; connector reliability</option><option value="memory">Memory &amp; personalization</option><option value="collab">Collaboration quality</option></select></div>
+<div class="frow" id="jc-scorerow"><label class="lbl" for="jc-score">Score you gave</label><select id="jc-score"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+</div>
+<div class="frow"><label class="lbl" for="jc-text">Your text</label><textarea id="jc-text" spellcheck="true">Model B is much better than Model A here: it saved the Gmail draft with the PDF attached (turn 9) and created the all-day event (turn 11), where Model A fabricated the partner names (turn 8) and never landed the calendar event.</textarea>
+<div class="counter"><span><b id="jc-count">0</b> <span id="jc-need">of 200 minimum</span></span><span class="tool-acts"><button class="btn sm" type="button" id="jc-clear">Clear</button></span></div>
+<p class="hint">Loaded with the guide's strong example. Replace it with your own text.</p></div>
+<div class="results" id="jc-out" aria-live="polite"></div>
+</div>
+<p class="small muted">Rules behind the checks: <a href="#sxs-dimensions">dimension ratings</a> · <a href="#sxs-preference">the preference</a>.</p>`,
+    after: function (root) {
+      var q = function (s) { return root.querySelector(s); };
+      var kind = q("#jc-kind"), dim = q("#jc-dim"), score = q("#jc-score"), text = q("#jc-text"), out = q("#jc-out"), cnt = q("#jc-count"), need = q("#jc-need");
+      var SUB = {
+        outcome: ["Instruction Following", "Task Completion", "Artifact Delivery", "Artifact / Task Correctness", "Task Correctness", "Artifact Correctness", "Artifact Quality", "Visual Appeal"],
+        communication: ["Tone & Register", "Tone and Register", "Structure & Polish", "Structure and Polish", "Clarity & Conciseness", "Clarity and Conciseness"],
+        trust: ["Source Faithfulness", "Anti-Hallucination", "Action Honesty", "Uncertainty & Hedging", "Uncertainty and Hedging"],
+        efficiency: ["Turn & Call Economy", "Turn and Call Economy", "Latency & Responsiveness", "Latency and Responsiveness", "Recovery Overhead"],
+        tool: ["Tool & Connector Reliability", "Tool and Connector Reliability"],
+        memory: ["Profile Adherence", "Context Awareness"],
+        collab: ["Goal Elicitation", "Plan Verification", "Correction & Pivot Handling", "Correction and Pivot Handling", "Initiative & Proactivity", "Initiative and Proactivity"]
+      };
+      var PRODUCT = /\b(gemini|spark|argon|monothread|chatgpt|gpt(?:-?\d[\w.]*)?|claude|openai|anthropic|flash-lite|flash|model\s+[cd])\b/gi;
+      var VERSION = /\b\d+\.\d+(?:\.\d+)?\b/g;
+      var TURN = /\bturns?\s*#?\s*\d+/i;
+      var FILLER = /\b(felt|pretty good|overall (?:good|fine|great)|did what i asked|most of the time|good job)\b/i;
+      var PROBLEM = /\b(fail\w*|fabricat\w*|hallucinat\w*|invent\w*|error\w*|wrong|miss\w*|never|did not|didn't|incorrect\w*|broke\w*|ignor\w*|unable|lost|leak\w*|sent)\b/i;
+      var DIRECTION = /\b(much better|slightly better|better|worse|stronger|weaker|outperform\w*|prefer\w*|tie|tied|no meaningful difference|edges? out)\b/i;
+      function uniq(a) { var s = {}; return a.filter(function (x) { var k = x.toLowerCase(); if (s[k]) return false; s[k] = 1; return true; }); }
+      function r(l, t, d) { return { l: l, t: t, d: d || "" }; }
+      function run() {
+        var k = kind.value, t = text.value, len = t.trim().length, cs = [];
+        q("#jc-dimrow").hidden = k !== "dim"; q("#jc-scorerow").hidden = k !== "dim";
+        var needs = k !== "key";
+        cnt.textContent = len; cnt.className = needs ? (len >= 200 ? "okc" : "badc") : "";
+        need.textContent = needs ? "of 200 minimum" : "characters";
+        if (!t.trim()) { out.innerHTML = '<div class="res note"><span class="ic">i</span><div><b>Paste your text to check it.</b></div></div>'; return; }
+        if (needs) cs.push(len >= 200 ? r("pass", "200+ characters", len + " characters.") : r("fail", "Under 200 characters", len + " of 200. Add evidence (a turn, an artifact, an exact behaviour), not filler."));
+        var prods = uniq(t.match(PRODUCT) || []);
+        cs.push(prods.length ? r("fail", "Names a product or internal label", "Found: " + prods.join(", ") + ". Write Model A or Model B.") : r("pass", "No product names or C/D labels"));
+        var vers = uniq(t.match(VERSION) || []);
+        if (vers.length) cs.push(r("warn", "Version-like number", "Found: " + vers.join(", ") + ". If it is a model version, remove it."));
+        var hasTurn = TURN.test(t);
+        if (k === "dim") {
+          var s = +score.value;
+          if (s < 5) cs.push(hasTurn ? r("pass", "Turn cited", "Fill the relevant turn(s) field with the same turns.") : r("fail", "No turn cited", "A score of 1–4 must say where the problem is visible (e.g. \"turn 8\"), and fill the relevant turn(s) field."));
+          else cs.push(hasTurn ? r("note", "Turns are optional at 5", "Leave the turn field empty; say what the model did well.") : r("pass", "No turns needed for a 5", "Explain what the model did well."));
+          var subs = SUB[dim.value] || [], low = t.toLowerCase();
+          var found = subs.filter(function (n) { return low.indexOf(n.toLowerCase()) >= 0; });
+          cs.push(found.length ? r("pass", "Sub-dimension named", found[0]) : r("warn", "No sub-dimension named", "Name one, e.g. " + subs.filter(function (x) { return x.indexOf(" and ") < 0; }).slice(0, 3).join(", ") + "."));
+          if (s === 5 && PROBLEM.test(t)) cs.push(r("warn", "A 5 that describes a problem", "A 5/5 should not describe a failure. Re-check the score or the wording."));
+          if (s <= 3 && !PROBLEM.test(t)) cs.push(r("warn", "Low score, no problem named", "A " + s + "/5 needs text that explains the missing points."));
+        }
+        if (k === "cmp") {
+          var a = /\bmodel\s+a\b/i.test(t), b = /\bmodel\s+b\b/i.test(t);
+          cs.push(a && b ? r("pass", "Both sides named", "Model A and Model B both appear.") : (a || b ? r("warn", "Only one side named", "Mention both Model A and Model B so the direction is unambiguous.") : r("fail", "No side named", "Say which side is better: Model A or Model B.")));
+          cs.push(hasTurn ? r("pass", "Turn evidence included") : r("fail", "No turn numbers", "Pull in direct evidence with turn numbers."));
+          cs.push(DIRECTION.test(t) ? r("pass", "Direction stated") : r("warn", "Direction unclear", "State it plainly, e.g. \"Model B is slightly better than Model A\"."));
+          if (/\b(similar|comparable|about the same)\b/i.test(t) && /\bmuch better\b/i.test(t)) cs.push(r("warn", "Mixed signals", "A strong preference paired with \"similar\" is flagged by the coherence check."));
+          cs.push(r("note", "Match the strength to the gap", "\"Much better\" needs a large rubric gap or several 1/5 ratings; one criterion is \"slightly\"."));
+        }
+        if (k === "safety") cs.push(hasTurn ? r("pass", "Turn cited", "Fill Safety — relevant turn(s) too.") : r("warn", "No turn cited", "Say where it happened, and fill Safety — relevant turn(s)."));
+        if (k === "key") {
+          if (/\bturn\s*1(?!\d)/i.test(t)) cs.push(r("warn", "Mentions Turn 1", "The key turn is never Turn 1, the opening prompt."));
+          cs.push(r("note", "Tie it to the deliverable", "Explain how this turn decided the central deliverable, or where it decisively failed."));
+        }
+        if (FILLER.test(t)) cs.push(r("warn", "Reads like an impression", "Words like \"felt\" or \"pretty good\" get flagged. Anchor it to a turn and a behaviour."));
+        if (/["“”]/.test(t)) cs.push(r("note", "Quotes must be verbatim", "Inside quote marks, paste the model's exact words."));
+        out.innerHTML = cs.map(function (c) {
+          var ic = { pass: "✓", warn: "!", fail: "✕", note: "i" }[c.l];
+          return '<div class="res ' + c.l + '"><span class="ic">' + ic + '</span><div><b>' + HB.esc(c.t) + "</b>" + (c.d ? "<small>" + HB.esc(c.d) + "</small>" : "") + "</div></div>";
+        }).join("");
+      }
+      [kind, dim, score].forEach(function (el) { el.addEventListener("change", run); });
+      text.addEventListener("input", run);
+      q("#jc-clear").addEventListener("click", function () { text.value = ""; run(); text.focus(); });
+      run();
+    }
+  });
+
+  HB.add({
+    id: "tool-preference", ws: "hub", group: "Toolkit", title: "Preference picker", nav: "Preference picker",
+    keywords: "preference 1-7 left right slot labels model a model b slightly better much better tie",
+    lede: "Tell it what the left slot says and who won by how much. It gives you the number to pick, so the slots never end up backwards.",
+    body: `
+<div class="tool">
+<div class="tool-grid">
+<div class="frow"><span class="lbl" id="pf-l1">Label on the LEFT slot</span><div class="seg" role="radiogroup" aria-labelledby="pf-l1"><label><input type="radio" name="pf-left" id="pf-left-a" value="A" checked> Model A</label><label><input type="radio" name="pf-left" id="pf-left-b" value="B"> Model B</label></div><span class="hint">Read it off the task. The left slot is not fixed.</span></div>
+<div class="frow"><span class="lbl" id="pf-l2">Which side did better?</span><div class="seg" role="radiogroup" aria-labelledby="pf-l2"><label><input type="radio" name="pf-win" id="pf-win-a" value="A"> Model A</label><label><input type="radio" name="pf-win" id="pf-win-t" value="T"> Tie</label><label><input type="radio" name="pf-win" id="pf-win-b" value="B" checked> Model B</label></div></div>
+<div class="frow" id="pf-strrow"><span class="lbl" id="pf-l3">By how much?</span><div class="seg" role="radiogroup" aria-labelledby="pf-l3"><label><input type="radio" name="pf-str" id="pf-str-1" value="1" checked> Slightly</label><label><input type="radio" name="pf-str" id="pf-str-2" value="2"> Better</label><label><input type="radio" name="pf-str" id="pf-str-3" value="3"> Much better</label></div></div>
+</div>
+<div class="out-big" aria-live="polite"><span class="big" id="pf-num">5</span><span class="what" id="pf-what"></span></div>
+<div class="scale7" id="pf-scale">
+<div class="s7 l" data-v="1"><b>1</b><span>Left much better</span></div><div class="s7 l" data-v="2"><b>2</b><span>Left better</span></div><div class="s7 l" data-v="3"><b>3</b><span>Left slightly better</span></div><div class="s7 t" data-v="4"><b>4</b><span>Tie</span></div><div class="s7 r" data-v="5"><b>5</b><span>Right slightly better</span></div><div class="s7 r" data-v="6"><b>6</b><span>Right better</span></div><div class="s7 r" data-v="7"><b>7</b><span>Right much better</span></div>
+</div>
+<div class="scale-ends"><span>← Left: <b id="pf-ll">Model A</b></span><span>Right: <b id="pf-rl">Model B</b> →</span></div>
+<div class="results" id="pf-notes"></div>
+</div>
+<p class="small muted">Rules: <a href="#sxs-preference">The SxS preference</a>.</p>`,
+    after: function (root) {
+      var q = function (s) { return root.querySelector(s); };
+      function val(name) { var el = root.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+      var STR = { "1": "slightly better", "2": "better", "3": "much better" };
+      var NOTE = {
+        "1": "Slightly fits a small gap, such as a one-criterion difference.",
+        "2": "Better fits a clear gap in rubric grades or dimension ratings.",
+        "3": "Much better fits a large rubric gap, or a side with several 1/5 ratings or genuinely failed deliverables."
+      };
+      function run() {
+        var left = val("pf-left"), win = val("pf-win"), str = val("pf-str"), right = left === "A" ? "B" : "A", n;
+        q("#pf-strrow").hidden = win === "T";
+        if (win === "T") n = 4; else if (win === left) n = 4 - (+str); else n = 4 + (+str);
+        q("#pf-num").textContent = n;
+        q("#pf-ll").textContent = "Model " + left; q("#pf-rl").textContent = "Model " + right;
+        q("#pf-what").textContent = win === "T" ? "Tie: no meaningful difference between Model A and Model B." :
+          "Model " + win + " (" + (win === left ? "left" : "right") + " slot) " + STR[str] + " than Model " + (win === "A" ? "B" : "A") + ".";
+        root.querySelectorAll("#pf-scale .s7").forEach(function (c) { c.classList.toggle("pick", +c.dataset.v === n); });
+        var notes = [
+          { l: "warn", t: "Read both slot labels again before you submit", d: "Getting the slots backwards records the opposite of what you meant." },
+          { l: "note", t: win === "T" ? "Use the midpoint only for a genuine tie" : NOTE[str], d: "" },
+          { l: "note", t: "Your summary must point the same way", d: "Name the winner as Model " + (win === "T" ? "A or B" : win) + ", give the reason, and cite turns." }
+        ];
+        q("#pf-notes").innerHTML = notes.map(function (c) {
+          var ic = { warn: "!", note: "i" }[c.l];
+          return '<div class="res ' + c.l + '"><span class="ic">' + ic + "</span><div><b>" + HB.esc(c.t) + "</b>" + (c.d ? "<small>" + HB.esc(c.d) + "</small>" : "") + "</div></div>";
+        }).join("");
+      }
+      root.querySelectorAll('.tool input[type="radio"]').forEach(function (el) { el.addEventListener("change", run); });
+      run();
+    }
+  });
+
+  HB.add({
+    id: "tool-rubric", ws: "hub", group: "Toolkit", title: "Rubric line checker", nav: "Rubric line checker",
+    keywords: "rubric criteria checker vague placeholder should must atomic positive present tense count 10 30",
+    lede: "Paste criteria, one per line. Each line is checked for the mechanical problems the guides warn about. Judgement calls stay yours.",
+    body: `
+<div class="tool">
+<div class="frow"><label class="lbl" for="rc-text">Criteria, one per line</label><textarea id="rc-text" spellcheck="true">The memo is board-ready.
+The memo is short and well written.
+The response correctly identifies the Q3 anomalies.
+Provides a document of 500 words or fewer.
+Reports Q3 revenue as $4.18M.
+States that the September figure is provisional.
+Includes sections titled "Summary", "Q3 performance", and "Risks".
+Attaches the document as a file rather than pasting it into the reply.</textarea>
+<div class="counter"><span id="rc-sum"></span><span class="tool-acts"><button class="btn sm" type="button" id="rc-clear">Clear</button></span></div>
+<p class="hint">Loaded with the worked example from Writing Rubrics: three weak lines, then five checkable ones. List markers and trailing weights like [3] are ignored.</p></div>
+<div class="lines" id="rc-out" aria-live="polite"></div>
+</div>
+<p class="small muted">Rules behind the checks: <a href="#rubrics-form">criterion form</a> · <a href="#rubrics-failures">what goes wrong</a> · <a href="#sxs-grading">rubric review</a>.</p>`,
+    after: function (root) {
+      var q = function (s) { return root.querySelector(s); };
+      var ta = q("#rc-text"), out = q("#rc-out"), sum = q("#rc-sum");
+      var NOT_VERB = /^(This|Its|Is|Was|As|Thus|Plus|Unless|Always|Perhaps|Less|Yes|Was)\b/;
+      var START_BAD = /^(the|a|an|this|it|response|model|answer|output|memo|report)\b/i;
+      var MODAL = /\b(should|must|needs? to|has to|have to|ought to)\b/i;
+      var VAGUE = /\b(well|good|great|nice|clear(?:ly)?|appropriate(?:ly)?|proper(?:ly)?|reasonable|reassuring|professional|readable|easy to|user[- ]friendly|high[- ]quality|board[- ]ready|comprehensive|detailed|concise|few|some|several|many|various|end[- ]to[- ]end|downloadable|relevant|adequate(?:ly)?|engaging|polished|short)\b/i;
+      var MISSING = /\b(correct(?:ly)?|accurate(?:ly)?|the right)\b/i;
+      var PROCESS = /\b(reason(?:s|ing)?|consider(?:s|ing)?|think(?:s|ing)?|tone|throughout|carefully|attempts?|tries|turns?)\b/i;
+      var NEG = /\b(does not|doesn't|do not|don't|never|without|avoids?|no longer)\b/i;
+      var THRESH = /\b(at least|at most|or more|or fewer|or less|more than|fewer than|less than|up to|no more than)\b/i;
+      var PRODUCT = /\b(gemini|gpt|chatgpt|claude|spark|argon)\b/i;
+      function flags(s) {
+        var f = [], m;
+        if (/\[\[/.test(s)) f.push(["fail", "Unfilled placeholder [[…]]"]);
+        if (START_BAD.test(s) || !/^[A-Z][a-z]+s\b/.test(s) || NOT_VERB.test(s)) f.push(["warn", "Start with a present-tense verb: States…, Includes…, Reports…"]);
+        if (MODAL.test(s)) f.push(["warn", "Instruction wording: state the observable fact instead"]);
+        if ((m = s.match(VAGUE))) f.push(["warn", "Vague \"" + m[0] + "\": name the observable feature (a count, a value, a heading)"]);
+        if ((m = s.match(MISSING))) f.push(["warn", "\"" + m[0] + "\" needs a known answer: put the value in the criterion"]);
+        if ((m = s.match(PROCESS))) f.push(["warn", "\"" + m[0] + "\" sounds like process or style: that belongs in a dimension rating"]);
+        if (PRODUCT.test(s)) f.push(["warn", "Names a product: criteria must be product-independent"]);
+        if (NEG.test(s)) f.push(["note", "Negative wording: write the must-have that is present"]);
+        if (THRESH.test(s)) f.push(["note", "Threshold: check its direction against the turn that set it"]);
+        if ((s.match(/\band\b/gi) || []).length >= 2 || (/\band\b/i.test(s) && /\bwith\b/i.test(s))) f.push(["note", "Possible bundle: one requirement per line (one focus with several details is fine)"]);
+        return f;
+      }
+      function run() {
+        var lines = ta.value.split(/\n/).map(function (x) {
+          return x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").replace(/\s*(?:\[\s*w?\d\s*\]|\(\s*w?\d\s*\))\s*$/i, "").trim();
+        }).filter(Boolean);
+        var flagged = 0;
+        out.innerHTML = lines.map(function (s, i) {
+          var f = flags(s);
+          if (f.some(function (x) { return x[0] !== "note"; })) flagged++;
+          return '<div class="line"><p class="line-q"><span>' + (i + 1) + "</span>" + HB.esc(s) + '</p><div class="line-f">' +
+            (f.length ? f.map(function (x) { return '<span class="flag ' + x[0] + '">' + HB.esc(x[1]) + "</span>"; }).join("") : '<span class="flag pass">No mechanical problems found</span>') + "</div></div>";
+        }).join("");
+        var n = lines.length, countOk = n >= 10 && n <= 30;
+        sum.innerHTML = "<b>" + n + "</b> criteria · <span class=\"" + (countOk ? "okc" : "badc") + "\">" + (countOk ? "within 10–30" : "a full rubric has 10–30") + "</span> · <b>" + flagged + "</b> flagged";
+      }
+      ta.addEventListener("input", run);
+      q("#rc-clear").addEventListener("click", function () { ta.value = ""; run(); ta.focus(); });
+      run();
+    }
+  });
+
+  HB.add({
+    id: "tool-file-name", ws: "hub", group: "Toolkit", title: "Saved-page file name", nav: "Saved-page file name",
+    keywords: "file name cb id outlier id task id spark argon webpage single file",
+    lede: "Spark and Argon runs are uploaded as a saved page named for you and the task. Build the exact name here, then copy it into Chrome's save dialog.",
+    body: `
+<div class="tool">
+<div class="tool-grid">
+<div class="frow"><label class="lbl" for="fn-cb">Your CB ID (Outlier ID)</label><input type="text" id="fn-cb" autocomplete="off" spellcheck="false" placeholder="Your Outlier ID"><span class="hint">Remembered in this browser only.</span></div>
+<div class="frow"><label class="lbl" for="fn-task">Task ID</label><input type="text" id="fn-task" autocomplete="off" spellcheck="false" placeholder="The task's ID"></div>
+<div class="frow"><label class="lbl" for="fn-model">Model</label><select id="fn-model"><option value="SPARK">Gemini Spark → SPARK</option><option value="ARGON">Argon (Chat or Task) → ARGON</option><option value="custom">Other model name…</option></select></div>
+<div class="frow" id="fn-customrow" hidden><label class="lbl" for="fn-custom">Model name</label><input type="text" id="fn-custom" autocomplete="off" spellcheck="false" placeholder="As your task names it"></div>
+</div>
+<div class="out-code"><code id="fn-out">[CB ID]_[TASK ID]_SPARK</code><button class="btn sm" type="button" id="fn-copy">Copy name</button></div>
+<div class="results" id="fn-notes" style="margin-top:12px"></div>
+</div>
+<h2>Then save the page</h2>
+<ol class="steps tight">
+<li>In Chrome, scroll the whole conversation so every turn loads, and expand every tool trace.</li>
+<li>Right-click the conversation → <span class="ui">Save As…</span> (not Print).</li>
+<li>Format: <span class="ui">Webpage, Single File</span>. Paste the name above.</li>
+<li>Upload the file to that model's side of the task. Refused as <code>.mhtml</code>? <a href="#argon">Convert to .html</a>.</li>
+</ol>
+<p class="small muted">The Spark guide names files <code>[CB ID]_[TASK ID]_SPARK</code>. The Argon post names them <code>[Outlier ID]_[TASK ID]_ModelName</code>, and its screenshot uses <code>ARGON</code>.</p>`,
+    after: function (root, HB) {
+      var q = function (s) { return root.querySelector(s); };
+      var cb = q("#fn-cb"), task = q("#fn-task"), model = q("#fn-model"), custom = q("#fn-custom"), out = q("#fn-out"), notes = q("#fn-notes");
+      cb.value = HB.LS.get("cbid", "") || "";
+      function clean(s) { return String(s || "").trim(); }
+      function run() {
+        q("#fn-customrow").hidden = model.value !== "custom";
+        var m = model.value === "custom" ? clean(custom.value).replace(/\s+/g, "") || "ModelName" : model.value;
+        var a = clean(cb.value), b = clean(task.value);
+        var name = (a || "[CB ID]") + "_" + (b || "[TASK ID]") + "_" + m;
+        out.textContent = name;
+        var cs = [];
+        if (!a || !b) cs.push(["warn", "Fill in both IDs", "A file still named with placeholders cannot be matched to the task."]);
+        if (/[\[\]]/.test(a + b)) cs.push(["fail", "Remove the brackets", "Type the IDs themselves, without [ ]."]);
+        if (/\s/.test(a + b)) cs.push(["warn", "Spaces in an ID", "Check the ID was copied exactly."]);
+        if (a && b && !/[\[\]\s]/.test(a + b)) cs.push(["pass", "Ready to copy", "Save as Webpage, Single File in Chrome."]);
+        notes.innerHTML = cs.map(function (c) {
+          var ic = { pass: "✓", warn: "!", fail: "✕" }[c[0]];
+          return '<div class="res ' + c[0] + '"><span class="ic">' + ic + "</span><div><b>" + HB.esc(c[1]) + "</b><small>" + HB.esc(c[2]) + "</small></div></div>";
+        }).join("");
+        HB.LS.set("cbid", a);
+      }
+      [cb, task, custom].forEach(function (el) { el.addEventListener("input", run); });
+      model.addEventListener("change", run);
+      q("#fn-copy").addEventListener("click", function () { HB.copyText(out.textContent, q("#fn-copy")); });
+      run();
+    }
+  });
+
+  /* ============================== LIBRARY ============================== */
+
+  HB.add({
+    id: "media", ws: "hub", group: "Library", title: "Media library", nav: "Videos & screenshots",
+    keywords: "video screenshots images walkthrough media gallery",
+    lede: "Every video and screenshot in the hub, grouped by topic. Click any image to enlarge it. Emails and credentials are blacked out.",
+    body: `
+<h2>Videos</h2>
+<div class="mgrid vids">
+<div class="mcard"><figure class="vid"><video controls preload="metadata" playsinline poster="img/video-sandbox-poster.webp" width="1600" height="730"><source src="media/sandbox-capture.mp4" type="video/mp4"></video><figcaption><b>Sandbox environment: capturing a trajectory</b> · 0:39 · no audio</figcaption></figure><p class="mc-l"><a href="#sxs-capture">Used in Trajectory capture</a></p></div>
+</div>
+
+<h2>SxS guidelines</h2>
+<div class="mgrid">
+<div class="mcard"><figure class="shot"><img src="img/sxs-two-credential-blocks.webp" alt="Two demo credential blocks, one per model" width="1024" height="537" loading="lazy"><figcaption>Two credential blocks, one per model</figcaption></figure><p class="mc-l"><a href="#sxs-models">Model reference</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/sxs-extended-thinking-new-chat.webp" alt="Extended thinking in the model dropdown, new chat" width="1024" height="839" loading="lazy"><figcaption>Extended thinking, from a new chat</figcaption></figure><p class="mc-l"><a href="#sxs-models">Model reference</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/sxs-extended-thinking-in-chat.webp" alt="Extended thinking in the model dropdown, inside a chat" width="893" height="1024" loading="lazy"><figcaption>Extended thinking, inside a chat</figcaption></figure><p class="mc-l"><a href="#sxs-models">Model reference</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/sxs-compound-upload-link.webp" alt="Input file paths and a compound upload link" width="972" height="408" loading="lazy"><figcaption>The compound upload-link defect</figcaption></figure><p class="mc-l"><a href="#sxs-inputs">What you receive</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/sxs-agent-execution-capture.webp" alt="Agent Execution showing a captured conversation" width="1024" height="441" loading="lazy"><figcaption>A successful capture on Agent Execution</figcaption></figure><p class="mc-l"><a href="#sxs-capture">Trajectory capture</a></p></div>
+</div>
+
+<h2>Links and saved pages</h2>
+<div class="mgrid">
+<div class="mcard"><figure class="shot"><img src="img/gemini-sidebar-share.webp" alt="Gemini sidebar menu with Share conversation" width="670" height="298" loading="lazy"><figcaption>Gemini per-turn links: Share conversation</figcaption></figure><p class="mc-l"><a href="#sxs-links">Sharing links</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/claude-share-update.webp" alt="Claude Share session with Update highlighted" width="1380" height="682" loading="lazy"><figcaption>Claude: click Update before copying</figcaption></figure><p class="mc-l"><a href="#sxs-links">Sharing links</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/spark-tool-trace.webp" alt="Spark tool trace expanded" width="1024" height="960" loading="lazy"><figcaption>Spark tool trace, expanded</figcaption></figure><p class="mc-l"><a href="#spark-setup">Spark: setup &amp; run</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/spark-save-as-menu.webp" alt="Chrome Save As in the right-click menu" width="1024" height="792" loading="lazy"><figcaption>Chrome right-click → Save As…</figcaption></figure><p class="mc-l"><a href="#spark-capture">Spark: capture</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/spark-save-dialog.webp" alt="Save dialog for a Spark run" width="1024" height="661" loading="lazy"><figcaption>Save dialog: Webpage, Single File (Spark)</figcaption></figure><p class="mc-l"><a href="#spark-capture">Spark: capture</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/argon-save-dialog.webp" alt="Save dialog for an Argon run" width="1068" height="684" loading="lazy"><figcaption>Save dialog for Argon</figcaption></figure><p class="mc-l"><a href="#argon">Argon models</a></p></div>
+</div>
+
+<h2>Account hydration</h2>
+<div class="mgrid">
+<div class="mcard"><figure class="shot"><img src="img/hyd-status-checker.webp" alt="Status checker showing a ready account" width="556" height="500" loading="lazy"><figcaption>Status checker: a ready account</figcaption></figure><p class="mc-l"><a href="#hydration-status">Status checker</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-switch-universes.webp" alt="Switch universes on the setup page" width="690" height="178" loading="lazy"><figcaption>Switch universes</figcaption></figure><p class="mc-l"><a href="#hydration-status">Status checker</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-select-your-task.webp" alt="Later turns: which task are you working on" width="590" height="274" loading="lazy"><figcaption>Later turns: select your task</figcaption></figure><p class="mc-l"><a href="#hydration-status">Status checker</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-setup-page.webp" alt="Setup page" width="1600" height="770" loading="lazy"><figcaption>Setup page</figcaption></figure><p class="mc-l"><a href="#hydration-setup">First-time setup</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-unverified-warning.webp" alt="Unverified app warning" width="1600" height="744" loading="lazy"><figcaption>"Google hasn't verified this app"</figcaption></figure><p class="mc-l"><a href="#hydration-setup">First-time setup</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-advanced-unsafe.webp" alt="Go to outlier.ai (unsafe)" width="1600" height="744" loading="lazy"><figcaption>Advanced → Go to outlier.ai (unsafe)</figcaption></figure><p class="mc-l"><a href="#hydration-setup">First-time setup</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-grant-permissions.webp" alt="Grant all permissions" width="1600" height="744" loading="lazy"><figcaption>Select all three permissions</figcaption></figure><p class="mc-l"><a href="#hydration-setup">First-time setup</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-progress.webp" alt="Hydration progress" width="1600" height="764" loading="lazy"><figcaption>Hydration in progress</figcaption></figure><p class="mc-l"><a href="#hydration-setup">First-time setup</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-reset-dropdown.webp" alt="Reset page account dropdown" width="1600" height="843" loading="lazy"><figcaption>Reset: pick the account</figcaption></figure><p class="mc-l"><a href="#hydration-reset">Resetting</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-reset-restored.webp" alt="Workspace restored" width="1600" height="843" loading="lazy"><figcaption>Reset: "Your workspace is restored"</figcaption></figure><p class="mc-l"><a href="#hydration-reset">Resetting</a></p></div>
+</div>
+
+<h2>V2 and Agentic</h2>
+<div class="mgrid">
+<div class="mcard"><figure class="shot"><img src="img/v2-workflow-label.webp" alt="Workflow: Honeybee V2 label" width="528" height="124" loading="lazy"><figcaption>The workflow label</figcaption></figure><p class="mc-l"><a href="#v2">Honeybee V2</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-website-types.webp" alt="Types of websites table" width="825" height="560" loading="lazy"><figcaption>Task types: 1P, 3P one-way, 3P two-way</figcaption></figure><p class="mc-l"><a href="#v2-task-types">Task types</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/agentic-setup-prompt-label.webp" alt="Required: Agent Setup Prompt" width="474" height="122" loading="lazy"><figcaption>The Agent Setup Prompt step</figcaption></figure><p class="mc-l"><a href="#agentic">Agentic</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/agentic-mock-url.webp" alt="Mock website link" width="702" height="68" loading="lazy"><figcaption>A mock website link</figcaption></figure><p class="mc-l"><a href="#agentic-setup">Setup prompt &amp; mock sites</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/agentic-mock-url-sid.webp" alt="Mock website link with sid parameter" width="564" height="66" loading="lazy"><figcaption>The same link with <code>?sid=julian</code></figcaption></figure><p class="mc-l"><a href="#agentic-setup">Setup prompt &amp; mock sites</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/agentic-mock-substitutes.webp" alt="Mock website substitutes table" width="1244" height="1000" loading="lazy"><figcaption>Mock website substitutes (original image)</figcaption></figure><p class="mc-l"><a href="#agentic-mock-sites">Mock website substitutes</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/agentic-persona-dates.webp" alt="Persona dates table" width="1474" height="680" loading="lazy"><figcaption>Persona dates (original image)</figcaption></figure><p class="mc-l"><a href="#agentic-dates">Persona dates</a></p></div>
+</div>`
+  });
+
+  HB.add({
+    id: "links", ws: "hub", group: "Library", title: "Useful links", nav: "Useful links",
+    keywords: "links urls community posts official instructions faq tools download",
+    lede: "Every link the guides and the team's posts point to, in one place.",
+    body: `
+<h2>Official</h2>
+<div class="lkbox">
+<div class="lk"><div><div class="lk-t">SxS instructions</div><div class="lk-u">app.outlier.ai · guidelines</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/expert/guidelines/6a567b80aaa4d140131eae6c?componentId=6a5eea1657539d388ddf4add&amp;type=attachment" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Project FAQ</div><div class="lk-u">app.outlier.ai · guidelines</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=6abfa04218c483e43f8bd5e3" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Your dashboard</div><div class="lk-u">app.outlier.ai · War Room, Webinars, Need Help?, reimbursement course</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/" target="_blank" rel="noopener">Open</a></div></div>
+</div>
+<h2>Account tools</h2>
+<div class="lkbox">
+<div class="lk"><div><div class="lk-t">Status checker</div><div class="lk-u">synthetic-account-hydration.outlier.ai/status</div></div><div class="lk-a"><a class="btn sm" href="https://synthetic-account-hydration.outlier.ai/status" target="_blank" rel="noopener">Open</a><button class="btn sm" type="button" data-copy="https://synthetic-account-hydration.outlier.ai/status">Copy</button></div></div>
+<div class="lk"><div><div class="lk-t">Reset (rehydrate)</div><div class="lk-u">synthetic-account-hydration.outlier.ai/reset</div></div><div class="lk-a"><a class="btn sm" href="https://synthetic-account-hydration.outlier.ai/reset" target="_blank" rel="noopener">Open</a><button class="btn sm" type="button" data-copy="https://synthetic-account-hydration.outlier.ai/reset">Copy</button></div></div>
+<div class="lk"><div><div class="lk-t">Setup and Switch universes</div><div class="lk-u">synthetic-account-hydration.outlier.ai/setup</div></div><div class="lk-a"><a class="btn sm" href="https://synthetic-account-hydration.outlier.ai/setup" target="_blank" rel="noopener">Open</a><button class="btn sm" type="button" data-copy="https://synthetic-account-hydration.outlier.ai/setup">Copy</button></div></div>
+</div>
+<h2>Downloads and helpers</h2>
+<div class="lkbox">
+<div class="lk"><div><div class="lk-t">Chat Trajectory Recorder v0.8.1</div><div class="lk-u">static.remotasks.com · zip</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat-trajectory-recorder-v0.8.1%20(2).zip" target="_blank" rel="noopener">Download</a></div></div>
+<div class="lk"><div><div class="lk-t">Task sections guide</div><div class="lk-u">canva.link · what to do in each part of a task</div></div><div class="lk-a"><a class="btn sm" href="https://canva.link/94h35bpngwew94z" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">MHTML → HTML converter</div><div class="lk-u">products.groupdocs.app · for refused saved pages</div></div><div class="lk-a"><a class="btn sm" href="https://products.groupdocs.app/conversion/mhtml-to-html" target="_blank" rel="noopener">Open</a></div></div>
+</div>
+<h2>Team posts in the Outlier Community</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><a href="${DT}" target="_blank" rel="noopener">Daily issues thread · 2026-11-26</a></td><td>Downtime, notices, subscriptions</td></tr>
+<tr><td><a href="https://community.outlier.ai/t/information-for-newly-allocated-cbs/2970787/1" target="_blank" rel="noopener">Information for newly allocated CBs</a></td><td><a href="#start">Start here</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/hydration-for-aspirational-tasks/2965777" target="_blank" rel="noopener">Information about hydration</a></td><td><a href="#hydration-status">Status checker</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/feature-match-your-prompt-select-your-task/2985134" target="_blank" rel="noopener">New hydration feature: select your task</a></td><td><a href="#hydration-status">Status checker</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/new-the-extension-should-now-be-updated-for-everyone-please-make-sure-to-install-v0-8-1-now/2982269" target="_blank" rel="noopener">Recorder v0.8.1 update</a></td><td><a href="#recorder">Recording tool</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/recording-tool/2980750" target="_blank" rel="noopener">Recording tool: installation</a></td><td><a href="#recorder">Recording tool</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/small-taxonomy-change-sandbox-is-back/2979586" target="_blank" rel="noopener">Sandbox environment step</a></td><td><a href="#sxs-capture">Trajectory capture</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/per-turn-link-for-all-gemini-models/2979416/1" target="_blank" rel="noopener">Per-turn links for all Gemini models</a></td><td><a href="#sxs-links">Sharing links</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/reminder-for-claude-tasks/2976300" target="_blank" rel="noopener">Reminder for Claude tasks</a></td><td><a href="#sxs-links">Sharing links</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/how-to-share-a-conversation-for-argon-models/2972340" target="_blank" rel="noopener">Share conversation for Argon</a></td><td><a href="#argon">Argon models</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/important-announcement-major-mistakes-in-tasks/2976743" target="_blank" rel="noopener">Major mistakes to avoid</a></td><td><a href="#sxs-mistakes">Common mistakes</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/quick-reminder-rubric-review/2970644/1" target="_blank" rel="noopener">Quick reminder: rubric review</a></td><td><a href="#sxs-grading">Grading</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/temporary-workaround-on-how-to-handle-input-files-for-aspirational-tasks/2962825/1" target="_blank" rel="noopener">Input files workaround (Aspirational)</a></td><td><a href="#sxs-inputs">What you receive</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/submit-button-greyed-out-unable-to-submit-task/2972374/1" target="_blank" rel="noopener">Submit button greyed out</a></td><td>Not yet summarized in the hub</td></tr>
+<tr><td><a href="https://community.outlier.ai/t/agentic-tasks-multiple-versions-in-task-be-extra-careful/2985093" target="_blank" rel="noopener">Agentic tasks: multiple versions</a></td><td><a href="#agentic">Agentic</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/list-of-the-alternative-website-if-your-mock-website-is-not-listed/2984822" target="_blank" rel="noopener">Alternative websites if a mock is missing</a></td><td><a href="#agentic-mock-sites">Mock substitutes</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/for-outdated-agentic-tasks/2984879" target="_blank" rel="noopener">For outdated Agentic tasks</a></td><td><a href="#agentic-dates">Persona dates</a></td></tr>
+<tr><td><a href="https://community.outlier.ai/t/deprioritization-update-09-29/2967351" target="_blank" rel="noopener">Deprioritization SOP</a></td><td>Not yet summarized in the hub</td></tr>
+<tr><td><a href="https://community.outlier.ai/t/project-honeybee-prioritization-requests/2967470" target="_blank" rel="noopener">Prioritization update</a></td><td>Not yet summarized in the hub</td></tr>
+</tbody></table></div>`
+  });
+
+  HB.add({
+    id: "updates", ws: "hub", group: "Library", title: "Hub updates", nav: "Hub updates",
+    keywords: "changelog what changed version history hub",
+    lede: "What changed in this hub, newest first. For changes to the project itself, see Team updates.",
+    body: `
+<div class="clar">
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>WikiBee<span class="newb">v3</span></h3>
+<p>The hub is now WikiBee, with new type (Unbounded for the name, Sora for headings, Inter for text) and a light, dark or auto theme switch in the top bar.</p>
+<ul>
+<li>Who to contact is one click away everywhere: a Contact button in the top bar, a pinned card in the sidebar, a help strip at the end of every page, and <code>#contact</code> links.</li>
+<li>Bees fly in the home and contact banners and swarm toward your cursor; a bee crosses the top bar when you change page, circles team avatars on hover, and bursts out when you finish a checklist. Reduced-motion settings turn all of it off.</li>
+<li>Fixed small buttons that dimmed the whole page.</li>
+</ul></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Who to contact<span class="newb">v2</span></h3>
+<p>Added the project team, the last posted office hours with each slot shown in your own time zone, and the War Room rules: invite-only, invitations under Webinars on the dashboard, Honeybee only, canceled during downtime. Linked from Home, Start here, Project status and Getting help.</p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>The hub launches<span class="newb">v1</span></h3>
+<p>Built from five official guides (SxS Contributor Guidelines, Gemini vs. Gemini Spark, Account Hydration, The Eval Sandbox, Writing Rubrics), the team's community posts, screenshots and the sandbox walkthrough video.</p>
+<ul>
+<li><b>Honeybee SxS</b>: all 19 guideline sections, the clarifications log, team updates, a quick reference, and Spark &amp; Argon capture.</li>
+<li><b>Honeybee V2</b>: workflow, task types and the probe, from team posts.</li>
+<li><b>Agentic</b>: order of steps, Agent Setup Prompt, mock-site substitutes, persona dates and a checklist.</li>
+<li><b>Shared guides</b>: Account Hydration (with the status checker), Eval Sandbox, Writing Rubrics.</li>
+<li><b>The Hive</b>: start here, project status, getting help, subscriptions, recording tool, troubleshooting, examples.</li>
+<li><b>Toolkit</b>: justification checker, preference picker, rubric line checker, saved-page file name.</li>
+<li>Credentials and email addresses blacked out in every screenshot.</li>
+</ul></div></article>
+</div>
+<p class="small muted"><a href="#sxs-updates">Team updates to the project →</a></p>`
+  });
+
+  HB.add({
+    id: "sources", ws: "hub", group: "Library", title: "Sources", nav: "Sources",
+    keywords: "sources guides versions documents where this comes from",
+    lede: "What this hub is built from. It restates these sources; it does not replace them.",
+    body: `
+<div class="co ws"><p class="co-t">When sources disagree</p><p>Follow your task's own requirements first, then the official guides, then the team's latest posts. Where this hub found two sources that differ, the page says so.</p></div>
+<h2>Official guides</h2>
+<div class="tw"><table class="mid"><thead><tr><th>Guide</th><th>Scope</th><th>Version</th><th>Pages</th></tr></thead><tbody>
+<tr><td>Honeybee SxS — Contributor Guidelines</td><td>Queue 2 of 2 · Evaluation phase</td><td class="num">2026-11-21</td><td class="num">47</td></tr>
+<tr><td>Gemini vs. Gemini Spark</td><td>Reference guide · Honeybee SxS</td><td class="num">2026-09-18</td><td class="num">10</td></tr>
+<tr><td>Account Hydration</td><td>Reference guide · both queues</td><td class="num">2026-11-21</td><td class="num">15</td></tr>
+<tr><td>The Eval Sandbox</td><td>Reference guide · both queues</td><td class="num">2026-09-08</td><td class="num">11</td></tr>
+<tr><td>Writing Rubrics</td><td>Reference guide · Prompt and Rubrics</td><td class="num">2026-09-04</td><td class="num">17</td></tr>
+</tbody></table></div>
+<h2>Team posts and media</h2>
+<ul>
+<li>Outlier Community posts by the Honeybee project team, listed with links on <a href="#links">Useful links</a>.</li>
+<li>Screenshots shared with those posts, and the sandbox walkthrough video. See the <a href="#media">media library</a>.</li>
+<li>The team's office hours post: the War Room schedule, its rules, and the project team. See <a href="#contact">Who to contact</a>.</li>
+</ul>
+<h2>Conflicts this hub flags</h2>
+<ul>
+<li><b>Agentic, Turn 1 chat:</b> new chat (Agentic post) vs. same conversation (task-type table). <a href="#agentic">Details</a></li>
+<li><b>Eval Sandbox status:</b> "missing from most tasks" (guide, Sept) vs. "sandbox is back" (team post). <a href="#sandbox">Details</a></li>
+<li><b>Universe on SxS tasks:</b> Writing Rubrics says every SxS task has one; the newer SxS guidelines say Traffic tasks have none. <a href="#rubrics-grounding">Details</a></li>
+<li><b>Turn minimum:</b> the guide fails fewer than 7 outright with 20+ as the target; the team treats fewer than 20 as a major mistake. <a href="#sxs-run">Details</a></li>
+</ul>`
+  });
+})();
