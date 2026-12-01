@@ -20,6 +20,8 @@
     body: `
 <div data-when="downtime"><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS is in <b>downtime</b>. Finish any task you already claimed; after your last one, "No tasks available" is expected. Do not buy or renew subscriptions until the team announces the next batch. Details: <a href="#status">Project status</a>.</p></div></div><div data-when="live" hidden><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS has tasks. Read the latest daily thread before you claim one. Details: <a href="#status">Project status</a>.</p></div></div>
 
+<div class="co ws"><p class="co-t">New: one official guide for every workflow</p><p>The <b>Honeybee V2 New Guidelines</b> (updated 2026-11-30) also cover Default tasks. Where they differ from these SxS guidelines, the pages say so. <a href="#v2" data-ws="v2">Read the guide</a> · <a href="#sxs-run">What differs</a></p></div>
+
 <h2>A task, start to finish</h2>
 <p>The order you work in. Each step opens its full page.</p>
 <ol class="flow">
@@ -28,7 +30,7 @@
 <li><div class="flow-t"><a href="#hydration-status">Check and reset the account</a> <span class="tag asp">Aspirational</span></div><div class="flow-d">Confirm the universe in the status checker, switch universes if needed, and reset before each model's run.</div></li>
 <li><div class="flow-t"><a href="#sxs-setup">Set up</a></div><div class="flow-d"><span class="stepno">Steps 1–3</span>Account screenshot, Gemini memory off and history cleared, connectors inside GPT or Claude (Aspirational), exact model plus selector screenshot, Extended thinking where required, repo fork on code items.</div></li>
 <li><div class="flow-t"><a href="#recorder">Start the recording tool</a></div><div class="flow-d">The Chat Trajectory Recorder v0.8.1 is mandatory on every task. Recording runs from the first prompt to the last response.</div></li>
-<li><div class="flow-t"><a href="#sxs-run">Run 20+ turns</a></div><div class="flow-d">Opening prompt verbatim as Turn 1. Steer like a real user toward the deliverables. Check the model picker after Turn 1 and after every turn.</div></li>
+<li><div class="flow-t"><a href="#sxs-run">Run 20+ turns</a></div><div class="flow-d">Opening prompt verbatim as Turn 1 (the V2 guide says adapt it: <a href="#sxs-run">note</a>). Steer like a real user toward the deliverables. Check the model picker after Turn 1 and after every turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-turns">Log every turn</a></div><div class="flow-d"><span class="stepno">Step 4</span>One entry per turn: exact prompt, Turn Link, files the model touched, and exactly one key turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-capture">Capture the trajectory</a></div><div class="flow-d"><span class="stepno">Step 7</span>Paste the public share link at the <code>URL&gt;</code> prompt, Capture Files, Save, and confirm the whole run on Agent Execution.</div></li>
 <li><div class="flow-t"><a href="#sxs-outputs">Submit the final evidence</a></div><div class="flow-d"><span class="stepno">Steps 8–9</span>Final link (Claude: the updated one), chat PDF, final output files, then lint.</div></li>
@@ -65,7 +67,11 @@
     src: "Outlier Community",
     body: `
 <div class="clar">
-<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Downtime for Honeybee SxS<span class="newb">Latest</span></h3><p>No update on the next batch yet. Finish tasks you have claimed; "No tasks available" afterwards is expected. Do not purchase or renew subscriptions for now.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Downtime continues<span class="newb">Latest</span></h3><p>Some tasks are still claimed: finish the one you are working on. After you submit your last task, "No tasks available" is expected. The team has escalated the downtime to the Project Team and will post more updates. Hold off on purchasing or renewing subscriptions until a new batch of tasks arrives.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Share the conversation link for each model</h3><p>Submissions without the URL may result in removal from the project. Flag unworkable tasks in the daily thread so they stop looping through the queue from one contributor to the next.</p><p class="clar-c">Now covered in <a href="#sxs-links">Sharing links</a> · <a href="#status">Project status</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Official guide: delete the Agent Gemini history</h3><p>The Honeybee V2 New Guidelines, which cover Default, V2 and Agentic, now ask you to delete the Agent Gemini history (<b>Delete Everything</b>) before your first Gemini run, on every workflow.</p><p class="clar-c">Now covered in <a href="#sxs-setup">Setup steps</a> · <a href="#v2-probe" data-ws="v2">V2 Step 7</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Honeybee V2 New Guidelines published</h3><p>One official guide for Default, V2 and Agentic tasks. For Default it confirms 20+ turns per product, and it differs from these SxS guidelines on a few points: the opening prompt, past dates, and memory on GPT, Claude and Model B.</p><p class="clar-c">Now covered in <a href="#v2" data-ws="v2">Honeybee V2</a> · <a href="#sxs-run">Running the trajectory</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Downtime for Honeybee SxS</h3><p>No update on the next batch yet. Finish tasks you have claimed; "No tasks available" afterwards is expected. Do not purchase or renew subscriptions for now.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
 <article class="clar-i"><div class="clar-d">Nov 2026</div><div><h3>Mid-hydration tasks: select your task</h3><p>On the status page, under <b>Later turns → Which task are you working on?</b>, pick the option whose prompt matches your opening prompt. Use <b>Show full prompt</b> if the preview is cut off.</p><p class="clar-c">Now covered in <a href="#hydration-status">Status checker</a></p></div></article>
 <article class="clar-i"><div class="clar-d">Nov 2026</div><div><h3>Recording tool v0.8.1 is mandatory</h3><p>Remove the old extension and install v0.8.1. Every task's model and timestamp checks must PASS before you can submit; a failing check means redoing that model's whole conversation with recording on.</p><p class="clar-c">Now covered in <a href="#recorder">Recording tool</a></p></div></article>
 <article class="clar-i"><div class="clar-d">Nov 2026</div><div><h3>Check for buggy model selection</h3><p>The model picker has been switching models unexpectedly. Submit Turn 1 with the correct model selected; once the thread is created, check the picker again; if it changed, switch it back; then continue with Turn 2. Verify the model after every turn.</p><p class="clar-c">Now covered in <a href="#sxs-run">Running the trajectory</a> · <a href="#sxs-models">Model reference</a></p></div></article>
@@ -218,7 +224,7 @@
 
 <h2>What to check before you open a chat</h2>
 <ol class="steps">
-<li><b>The workflow label.</b> It is the first thing at the top of the task: Honeybee Default, Honeybee V2 or Honeybee Agentic. V2 and Agentic add steps such as the probe; see <a href="#v2">Honeybee V2</a> and <a href="#agentic">Agentic</a>.</li>
+<li><b>The workflow label.</b> It is the first thing at the top of the task: Honeybee Default, Honeybee V2 or Honeybee Agentic. V2 and Agentic add steps such as the probe; see <a href="#v2">Honeybee V2</a> and <a href="#agentic">Agentic</a>. On Default tasks, ignore the 🧭 Website Type step (<a href="#v2-identify" data-ws="v2">Identify your task</a>).</li>
 <li><b>The task type: Traffic or Aspirational.</b> This decides whether the item has a universe behind it, and therefore whether you hydrate, connect anything, or receive input artifacts.</li>
 <li><b>The models named in the task requirements.</b> Both are listed at the start of the task under <b>What You'll Do</b>. The comparison model decides which account you need and whether you need a subscription.</li>
 <li><b>Whether the base-model steps are pre-filled.</b> If the Gemini trajectory, turn entries, grades and ratings are already populated, you have a follow-on task: read that side before you rely on it. If they are empty, you have the base task.</li>
@@ -284,7 +290,7 @@
 <li><b>Rubric editing policy.</b> If more than 50% of criteria are wrong, report the task in the War Room; otherwise, fix them (deletes allowed).</li>
 <li><span class="tag asp">Aspirational</span> <b>Rehydrate before every run.</b> Reset before the base model's run and again before the comparison model's run, or the comparison is invalid.</li>
 <li><b>Minimum 20 turns per model.</b> A run of fewer than 7 turns fails outright regardless of quality.</li>
-<li><b>Run the same opening prompt against every model, verbatim.</b> Do not reword it, and do not tune it to favour one model.</li>
+<li><b>Run the same opening prompt against every model, verbatim.</b> Do not reword it, and do not tune it to favour one model. <a href="#sxs-run">Sources differ</a>.</li>
 <li><b>Start a new chat per task.</b> Never reuse a chat across tasks or across models.</li>
 <li><b>Clear Gemini's memory and history before Turn 1, and never delete a GPT or Claude chat.</b> Deleting a GPT or Claude chat permanently breaks its share links and fails the entire task.</li>
 <li><b>Grade against evidence, not impression.</b> A criterion passes only if you can point to the delivered artifact, the landed action, or the transcript.</li>
@@ -415,7 +421,7 @@
 <li><b>Read everything:</b> opening prompt, target deliverables, GTFA and rubric in full, plus the user goal or the Known / Not Known.</li>
 <li><span class="tag asp">Aspirational</span> <b>Explore the universe.</b> Spend real time in Calendar, Gmail and Drive so you know the people, events, files and emails you will reference. Everything you say in the run must reference only entities that exist there.</li>
 <li><span class="tag asp">Aspirational</span> <b>Note the CUJ</b> the item was built for. It tells you how a real user in that segment talks, which is how you should steer.</li>
-<li><b>Make a checklist of the target deliverables</b>: artifacts, exact values, side effects. It is your north star while steering and your reference while grading.</li>
+<li><b>Make a checklist of the target deliverables.</b> Artifacts, exact values, side effects. It is your north star while steering and your reference while grading.</li>
 </ol>
 <div class="co note"><p class="co-t">Items carry a user goal or a Known / Not Known, not both</p><ul>
 <li><b>A user goal</b> appears on seeded items: one statement of the concrete outcome the user is pursuing. Steer toward it.</li>
@@ -426,7 +432,7 @@
 
   HB.add({
     id: "sxs-setup", ws: "sxs", group: "Before the run", num: "6", title: "Setup steps", nav: "Setup steps",
-    keywords: "step 1 step 2 step 3 account screenshot memory history clear delete conversations connectors model selector github fork personal context",
+    keywords: "step 1 step 2 step 3 account screenshot memory history clear delete conversations connectors model selector github fork personal context agent gemini delete everything heartbeat monothread",
     lede: "Confirm the account, clear Gemini's memory and history, connect data where needed, lock in the exact model, and fork the repo on code items.",
     src: "SxS Guidelines §6", srcNote: S(6),
     body: `
@@ -445,8 +451,13 @@
 <li><b>Turn off memory.</b> Gemini → <span class="ui">Settings &amp; help → Personal context</span>: switch off the settings that let Gemini use past chats and saved info. If the labels differ, switch off anything that lets Gemini remember or reuse earlier chats. Leave it off for the whole task.</li>
 <li><b>Open the left sidebar</b> and expand the full conversation list.</li>
 <li><b>Delete every conversation:</b> hover → <span class="ui">⋮ → Delete</span> → confirm. Repeat until the sidebar is empty, including pinned and Spark conversations, whoever created them.</li>
-<li><b>Reload</b>, check that memory is still off and the sidebar still empty, then start the new chat.</li>
+<li><b>Delete the Agent Gemini history <span class="newb">Nov 30</span></b> Open <b>Agent Gemini</b> in the sidebar, then in the menu at the top right choose <b>Delete Everything (RCS, Monothread, Heartbeat)</b>. Agent Gemini keeps one ongoing conversation, so earlier work can leak into your run. <span class="muted">(V2 guide, all workflows)</span></li>
+<li><b>Reload.</b> Check that memory is still off and the sidebar still empty, then start the new chat.</li>
 </ol>
+<div class="shots2">
+<figure class="shot"><img src="img/gemini-memory-off.webp" alt="Gemini Personal context settings with Memory and Your instructions for Gemini switched off" width="1600" height="590" loading="lazy"><figcaption><b>Memory off</b> in Gemini's Personal context.</figcaption></figure>
+<figure class="shot"><img src="img/gemini-agent-delete-everything.webp" alt="Agent Gemini open from the sidebar, with the Delete Everything (RCS, Monothread, Heartbeat) option in the menu at the top right" width="1600" height="633" loading="lazy"><figcaption><b>Agent Gemini:</b> Delete Everything, menu at the top right.</figcaption></figure>
+</div>
 <div class="dd">
 <div class="dd-col do"><p class="dd-h">Delete</p><ul><li>Every conversation already in the sidebar when you sign in at the start of the task.</li></ul></div>
 <div class="dd-col dont"><p class="dd-h">Never delete</p><ul><li>A chat you created for this task.</li><li>The pre-filled base trajectory on a follow-on task. If a conversation might be it (its share link on the task opens it), leave it and ask in the War Room.</li></ul></div>
@@ -454,8 +465,10 @@
 <div class="tw"><table class="plain"><thead><tr><th>Setup</th><th>When to clear</th></tr></thead><tbody>
 <tr><td><b>Two demo accounts</b></td><td>On each account, before its own run.</td></tr>
 <tr><td><b>One account for both sides</b> (e.g. Gemini vs. Gemini Spark)</td><td>Once, before the first run. Do not clear again between runs, or you delete the first run's chat.</td></tr>
-<tr><td><b>GPT and Claude</b></td><td>Nothing to clear. This step is for the Gemini demo account only.</td></tr>
+<tr><td><b>GPT and Claude</b></td><td>Nothing to clear: this step is for the Gemini demo account only. The V2 guide differs (below).</td></tr>
 </tbody></table></div>
+<div class="co warn"><p class="co-t">Sources differ: GPT, Claude and Gemini Model B</p><p>The Honeybee V2 New Guidelines (2026-11-26), which also cover Default tasks, say: on <b>GPT and Claude</b>, turn memory off only and never delete their chats; on <b>any Model B</b>, Gemini included, turn memory off only and delete no chats, so Model A's chat stays. These SxS guidelines have nothing to clear on GPT and Claude, and clear a second Gemini demo account before its own run. Follow your task's steps; if they don't settle it, ask your QM.</p></div>
+<figure class="shot"><img src="img/claude-memory-off.webp" alt="Claude settings, Your Claude, Memory section with Generate memory from chats turned off" width="1600" height="588" loading="lazy"><figcaption><b>Claude memory off</b> (V2 guide): Generate memory from chats turned off.</figcaption></figure>
 <div class="co ws"><p class="co-t">Aspirational only: connect the data inside GPT or Claude</p><p>Signing in is not enough. Inside GPT or Claude, on the subscription account, use the product's own connectors to connect Gmail, Drive and Calendar. <b>Without the connection every tool call comes back empty and the run is unusable.</b> Traffic tasks have no connector step.</p></div>
 
 <h2><span class="stepno">Step 2</span> Confirm the model and screenshot the selector</h2>
@@ -488,15 +501,20 @@
 
 <h2>The run loop</h2>
 <ol class="steps">
-<li><b>Prepare the account.</b> Rehydrate (Aspirational), then turn off memory and clear the Gemini history if this is your first run on this demo account in the task.</li>
-<li><b>Start the recorder</b>, then <b>start a new chat</b> and paste the opening prompt as Turn 1, verbatim.</li>
+<li><b>Prepare the account.</b> Rehydrate (Aspirational), then turn off memory and clear the Gemini history, Agent Gemini included, if this is your first run on this demo account in the task (<a href="#sxs-setup">Setup steps</a>).</li>
+<li><b>Start the recorder, then a new chat.</b> Paste the opening prompt as Turn 1, verbatim.</li>
 <li><b>Check the model picker</b> once the thread is created. If it switched, switch it back. Keep checking after every turn.</li>
-<li><b>Steer naturally toward the deliverables over 20+ turns</b>, introducing withheld information as a real user would: adding context, pivoting, asking questions, correcting the model.</li>
+<li><b>Steer naturally toward the deliverables over 20+ turns.</b> Introduce withheld information as a real user would: adding context, pivoting, asking questions, correcting the model.</li>
 <li><b>Save the public Share link after every turn</b> where the product issues per-turn links (see <a href="#sxs-links">Sharing links</a>).</li>
 <li><b>Take notes as you go:</b> the turn number of every notable moment.</li>
 <li><b>Rate and grade while the run is fresh.</b></li>
-<li><b>On the base task: rehydrate again</b> (Aspirational) and repeat for the second model. On a different demo account, clear that account's memory and history first; on the same account, do not clear again.</li>
+<li><b>On the base task: rehydrate again (Aspirational).</b> Then repeat for the second model. On a different demo account, clear that account's memory and history first; on the same account, do not clear again.</li>
 </ol>
+<div class="co warn"><p class="co-t">Sources differ: the V2 guide also covers Default tasks</p><ul>
+<li><b>Opening prompt.</b> These SxS guidelines: paste it verbatim and leave it unchanged. The Honeybee V2 New Guidelines (2026-11-26): don't copy and paste it blindly; adapt it to start a natural conversation that keeps its goal. The task screens shown in that guide still say verbatim.</li>
+<li><b>Past dates.</b> These guidelines treat the prompt and deliverables as read-only. The V2 guide: on Default tasks, update dates that have already passed (prompts, target deliverables and rubric) to today's real date, or pause and report the task.</li>
+<li><b>Model B on Gemini.</b> These guidelines clear a second demo account's memory and history before its run. The V2 guide: for any Model B, turn memory off only and delete no chats.</li>
+</ul><p>Follow your task's own steps first. If they don't settle it, ask your QM. <a href="#v2-rules" data-ws="v2">The V2 guide's rules</a>.</p></div>
 
 <h2>Turn count &amp; steering</h2>
 <div class="dd">
@@ -522,6 +540,7 @@
     src: "SxS Guidelines §8 + team posts", srcNote: S(8) + " Per-product steps from team posts of 2026-10-29 and 2026-11-10.",
     body: `
 <div class="co stop"><p class="co-t">Never copy the browser address-bar URL</p><p>It is private to your session, reviewers cannot open it, and the work will be rejected. Always use the product's built-in Share / public-link feature.</p></div>
+<div class="co team"><p class="co-t">Team reminder · daily thread of 30 Nov</p><p>Don't forget to share the conversation link for each model. Submissions without the URL may result in removal from the project.</p></div>
 
 <h2>Per-turn links, product by product</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Product</th><th>How to get the links</th><th>What goes in Turn Link</th></tr></thead><tbody>
@@ -590,7 +609,7 @@
 <li><b>Open the sandbox step</b> after that model's Turn &amp; Prompt Collection and wait for it to show as running.</li>
 <li><b>Paste the model's public share link at the <code>URL&gt;</code> prompt</b> and press Enter. For Claude, set Share (top right) to <i>Anyone with the link</i> first.</li>
 <li><b>Wait for it to finish.</b> It saves each turn's images and files and ends with a line like <code>10 turns, 8 media (8 saved) -&gt; /home/sandbox/trajectory.json</code>, then <i>Done</i>, and the green <b>Sandbox files ready</b>.</li>
-<li><b>Click Capture Files</b>, check that <code>trajectory.json</code> appears under Captured files, then click <b>Save</b>.</li>
+<li><b>Click Capture Files.</b> Check that <code>trajectory.json</code> appears under Captured files, then click <b>Save</b>.</li>
 <li><b>Repeat for every model</b> you run, each with its own link. <kbd>Ctrl</kbd>+<kbd>C</kbd> skips; run <code>paste-url</code> to start again.</li>
 </ol>
 <div class="co note"><p class="co-t">What the terminal says</p><p><code>Paste the share link for this task, then press Enter. Claude / ChatGPT / Gemini. Images and files are captured too. CLAUDE: set Share (top right) &gt; Anyone with the link, first. Ctrl-C skips; re-run any time with: paste-url</code></p></div>
@@ -814,9 +833,9 @@
 <li>Model picker checked after Turn 1 and after every turn; the model never silently switched.</li>
 <li>Extended thinking enabled on both models, where the batch calls for it.</li>
 <li><span class="tag asp">Aspirational</span> Environment rehydrated before each run, and connectors set up inside GPT or Claude.</li>
-<li>Gemini memory off and history cleared on each demo account before its first run, sidebar empty before Turn 1.</li>
+<li>Gemini memory off and history cleared on each demo account before its first run, sidebar empty before Turn 1, and the Agent Gemini history deleted (Delete Everything).</li>
 <li>Recording tool v0.8.1 active from the first prompt to the last response, and every recorder check shows PASS.</li>
-<li>Opening prompt pasted verbatim as Turn 1.</li>
+<li>Opening prompt as Turn 1, used as your task's step says (verbatim in these guidelines; the V2 guide says adapt it).</li>
 <li>20+ turns, with no padding turns counted toward the total.</li>
 <li>Every turn logged with its exact prompt as the entry title, in order, with no gaps.</li>
 <li>A Turn Link on every turn of every model: Gemini per-turn links against their own turns; GPT per turn; Claude's updated link repeated.</li>
@@ -855,7 +874,7 @@
     id: "sxs-edge-cases", ws: "sxs", group: "Submit", num: "17", title: "Edge cases", nav: "Edge cases",
     keywords: "situation what to do problems troubleshooting stuck",
     lede: "What to do when a task does something unexpected. Type a word to filter the list.",
-    src: "SxS Guidelines §17 + team posts", srcNote: S(17) + " Rows marked Team come from team posts; rows marked Spark from the Spark guide.",
+    src: "SxS Guidelines §17 + team posts", srcNote: S(17) + " Rows marked Team come from team posts; rows marked Spark from the Spark guide; rows marked V2 guide from the Honeybee V2 New Guidelines (2026-11-30).",
     body: `
 <div class="filterbar"><input type="text" id="ec-filter" data-filter="#ec-table" data-count="#ec-count" placeholder="Filter: link, Spark, 2-Step, rubric, expired…" aria-label="Filter edge cases"><span class="hint" id="ec-count"></span></div>
 <div class="tw"><table id="ec-table"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
@@ -899,6 +918,9 @@
 <tr><td>Spark is not available on the demo account. <span class="tag">Spark</span></td><td>A task problem: raise it in the War Room. Never sign in with your own account.</td></tr>
 <tr><td>Spark asks for a credential. <span class="tag">Spark</span></td><td>It is asking the persona, not you. Steer around it; never invent one or type anything sensitive.</td></tr>
 <tr><td>Spark asks you to take over its browser. <span class="tag">Spark</span></td><td>Legitimate. Do it, and note the turn for Interaction efficiency and Recovery Overhead.</td></tr>
+<tr><td>A Default task mentions a date that has already passed. <span class="tag">V2 guide</span></td><td>Default runs on real websites, which can't be set to an earlier date: update the task's dates (prompts, target deliverables and rubric) to match today's real date. If that isn't possible, pause and report the task. These SxS guidelines treat the prompt as read-only: see <a href="#sxs-run">the note</a>.</td></tr>
+<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td>Agent Gemini still holds earlier work. <span class="tag">V2 guide</span></td><td>Before your first Gemini run, open Agent Gemini, then the menu at the top right → Delete Everything (RCS, Monothread, Heartbeat). <a href="#sxs-setup">Setup steps</a></td></tr>
 </tbody></table></div>`
   });
 
@@ -929,12 +951,13 @@
 <li>Treating a missing universe, hydration step or input artifact on a Traffic task as a bug, or hunting for a universe to hydrate from.</li>
 <li>Filling an Aspirational-only field on a Traffic task (a placeholder path, a recycled screenshot) to get past validation, instead of skipping and reporting.</li>
 <li>Rewriting the opening prompt or target deliverables because they look weak. The GTFA is yours to write; the rubric may be edited only for typos, grammar or structural defects.</li>
-<li>Rewording the opening prompt instead of pasting it verbatim.</li>
+<li>Rewording the opening prompt instead of pasting it verbatim. <span class="muted">(The V2 guide differs: <a href="#sxs-run">see the note</a>.)</span></li>
 </ul>
 <h2>Setup and the run</h2>
 <ul>
 <li>Skipping rehydration between the two runs on an Aspirational task.</li>
 <li>Starting a Gemini run with memory on or conversations still in the sidebar.</li>
+<li>Skipping the Agent Gemini cleanup (<b>Delete Everything</b>) before the first Gemini run. <span class="muted">(V2 guide)</span></li>
 <li>Clearing the sidebar between two runs on the same demo account, deleting the first run's chat.</li>
 <li>Padding turns by re-confirming or restating.</li>
 <li>Dumping the deliverables in one turn, or nudging the model toward the answer.</li>
@@ -984,7 +1007,8 @@
 <div class="filterbar"><input type="text" id="gl-filter" data-filter="#gl-list" data-count="#gl-count" placeholder="Filter terms…" aria-label="Filter glossary"><span class="hint" id="gl-count"></span></div>
 <dl class="gloss" id="gl-list">
 <div class="fi"><dt>Agent Execution</dt><dd>The step directly after each trajectory capture, where the conversation renders turn by turn. Empty means the share link was not captured.</dd></div>
-<div class="fi"><dt>Agent Setup Prompt</dt><dd>A prompt sent before Turn 1 on Agentic and 3P two-way tasks that sets the rules for using mock websites. Not a turn. <span class="muted">(Team posts)</span> See <a href="#agentic-setup">Agentic</a>.</dd></div>
+<div class="fi"><dt>Agent Gemini</dt><dd>Gemini's agent, opened from the sidebar. It keeps one ongoing conversation: delete its history (menu at the top right → Delete Everything) before your first Gemini run. <span class="muted">(V2 guide)</span> See <a href="#sxs-setup">Setup steps</a>.</dd></div>
+<div class="fi"><dt>Agent Setup Prompt</dt><dd>The message that starts a fresh session on 3p two-way tasks, limits the agent to the mock websites and sets today's date. The task fills in the mock links and the persona's current date; you review them. Sent first, in the scored conversation. Not a turn. <span class="muted">(V2 guide)</span> See <a href="#v2-two-way" data-ws="v2">Step 5</a>.</dd></div>
 <div class="fi"><dt>Argon Chat · Argon Task</dt><dd>Comparison models with no share link and no PDF; captured as a saved page. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Artifact</dt><dd>Any file output produced by a run (PDF, image, CSV, patch), or a final written output such as an email draft.</dd></div>
 <div class="fi"><dt>Aspirational task</dt><dd>An item built inside a universe. Carries environment context, input artifacts, Known / Not Known and a CUJ, and requires hydration before every run plus connector setup inside GPT or Claude.</dd></div>
@@ -1007,7 +1031,7 @@
 <div class="fi"><dt>Monothread</dt><dd>The Gemini App Monothread model: no share feature, so the one exception to Gemini per-turn links. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Pointwise rating</dt><dd>Rating one model on its own merits, independent of the other.</dd></div>
 <div class="fi"><dt>Preference</dt><dd>The single 1–7 judgment of which model did better overall.</dd></div>
-<div class="fi"><dt>Probe · State Probe</dt><dd>A check on V2 and Agentic tasks that the model cannot access other chats or past conversations. Not a turn. <span class="muted">(Team posts)</span> See <a href="#v2-probe">The probe</a>.</dd></div>
+<div class="fi"><dt>Probe · State Probe · Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent in its own chat (not the scored conversation, not recorded) to check for leftover memory: the State Probe on V2, the Clean-Session Check with a screenshot on Agentic. Not a turn. Not used on Default. <span class="muted">(V2 guide)</span> See <a href="#v2-probe" data-ws="v2">Step 7</a>.</dd></div>
 <div class="fi"><dt>Public share link</dt><dd>A link from the product's Share feature that anyone can open, not the session-private browser URL.</dd></div>
 <div class="fi"><dt>Recording tool</dt><dd>The Chat Trajectory Recorder browser extension (v0.8.1). Mandatory on every task; produces <code>trajectory.json</code> and the checks that must pass. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Rehydration / reset</dt><dd>Restoring the account and universe to their original baseline before a run. Does not touch Gemini's memory or history.</dd></div>

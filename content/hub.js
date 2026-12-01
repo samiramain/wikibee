@@ -25,7 +25,7 @@
 <h1 class="pt hero-t" tabindex="-1">Wiki<span class="wb-bee">Bee</span></h1>
 <p class="hero-l">Every rule, step and check for Honeybee SxS, V2 and Agentic tasks, organized so you can find the answer in the middle of a task. Built from the official guides and the project team's latest posts.</p>
 <div class="hero-cta"><a class="btn pri" href="#start">Start here</a><a class="btn" href="#sxs-checklist">Submission checklist</a><button class="btn" type="button" data-open-search>Search the hub <kbd>/</kbd></button></div>
-<div class="hero-pills"><a class="pill warn" data-when="downtime" href="#status"><i></i>SxS in downtime · <span data-status-text="asOf">2026-11-26</span></a><a class="pill ok" data-when="live" href="#status" hidden><i></i>SxS tasks live · <span data-status-text="asOf">2026-11-26</span></a><a class="pill" href="#recorder"><i></i>Recorder v0.8.1 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
+<div class="hero-pills"><a class="pill warn" data-when="downtime" href="#status"><i></i>SxS in downtime · <span data-status-text="asOf">2026-11-26</span></a><a class="pill ok" data-when="live" href="#status" hidden><i></i>SxS tasks live · <span data-status-text="asOf">2026-11-26</span></a><a class="pill" href="#v2"><i></i>New V2 guidelines · Nov 30</a><a class="pill" href="#recorder"><i></i>Recorder v0.8.1 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
 </div>
 <svg class="hero-bee" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
 <path class="bee-trail" d="M8 168 C 40 150, 30 112, 70 116 S 118 150, 134 112"/>
@@ -47,8 +47,8 @@
 <h2>Workstreams</h2>
 <div class="wscards">
 <a class="wsc" href="#sxs" data-ws="sxs"><div class="wsc-top"><i class="hx"></i><span class="status live">Live guides</span></div><div class="wsc-n">Honeybee SxS</div><div class="wsc-d">Run a built item for 20+ turns on two models, grade the rubric, rate eight dimensions and record one side-by-side preference.</div><div class="wsc-f"><span><b data-count="sxs">…</b> pages</span><span>Guidelines · Spark &amp; Argon</span></div></a>
-<a class="wsc" href="#v2" data-ws="v2"><div class="wsc-top"><i class="hx"></i><span class="status part">From team posts</span></div><div class="wsc-n">Honeybee V2</div><div class="wsc-d">The V2 workflow: a probe before Turn 1, and three task types: 1P, 3P one-way and 3P two-way.</div><div class="wsc-f"><span><b data-count="v2">…</b> pages</span><span>Full guide pending</span></div></a>
-<a class="wsc" href="#agentic" data-ws="agentic"><div class="wsc-top"><i class="hx"></i><span class="status part">From team posts</span></div><div class="wsc-n">Agentic</div><div class="wsc-d">State probe, Agent Setup Prompt, mock websites, fresh sites per model, and persona dates for outdated tasks.</div><div class="wsc-f"><span><b data-count="agentic">…</b> pages</span><span>Full guide pending</span></div></a>
+<a class="wsc" href="#v2" data-ws="v2"><div class="wsc-top"><i class="hx"></i><span class="status live">Official guide</span></div><div class="wsc-n">Honeybee V2</div><div class="wsc-d">The official guide for Default, V2 and Agentic: identify your task, website and suite types, the 11 steps, QC checks and edge cases.</div><div class="wsc-f"><span><b data-count="v2">…</b> pages</span><span>Updated Nov 30</span></div></a>
+<a class="wsc" href="#agentic" data-ws="agentic"><div class="wsc-top"><i class="hx"></i><span class="status live">Official guide</span></div><div class="wsc-n">Agentic</div><div class="wsc-d">Always 3p two-way on mock websites: the Agent Setup Prompt, Clean-Session Check, screen recording, actions and persona dates.</div><div class="wsc-f"><span><b data-count="agentic">…</b> pages</span><span>Guide + team posts</span></div></a>
 </div>
 
 <h2>New here? Read in this order</h2>
@@ -56,6 +56,7 @@
 <li><div class="flow-t"><a href="#start">Start here</a></div><div class="flow-d">Where the official instructions and FAQ live, onboarding, and the rules of the community.</div></li>
 <li><div class="flow-t"><a href="#hydration">Account Hydration</a></div><div class="flow-d">Create your one Gmail address, check it, and learn the reset you will do before every Aspirational run.</div></li>
 <li><div class="flow-t"><a href="#recorder">Recording tool</a></div><div class="flow-d">Install v0.8.1. It is mandatory, and its checks must pass.</div></li>
+<li><div class="flow-t"><a href="#v2-workflows">Which workflow is your task?</a></div><div class="flow-d">Default, V2 or Agentic: compare them, then open the right section. The official V2 guide covers all three.</div></li>
 <li><div class="flow-t"><a href="#sxs">Honeybee SxS overview</a></div><div class="flow-d">The whole task on one page, then each section in order.</div></li>
 <li><div class="flow-t"><a href="#sxs-mistakes">Common mistakes</a></div><div class="flow-d">The errors the team says can lead to removal from the project.</div></li>
 <li><div class="flow-t"><a href="#sxs-checklist">Submission checklist</a></div><div class="flow-d">Tick it off on every task before you submit.</div></li>
@@ -71,10 +72,12 @@
 <li>A deleted GPT or Claude chat, or a deleted trajectory.</li></ul>
 <p class="small"><a href="#sxs-checklist">Full checklist →</a></p></div>
 <div class="panel"><p class="panel-k">Latest from the team</p><ul class="tight">
-<li><a href="#status">SxS downtime: do not buy or renew subscriptions</a> <span class="muted">· 26 Nov</span></li>
+<li><a href="#status">SxS downtime continues: finish claimed tasks, hold off on subscriptions</a> <span class="muted">· 30 Nov</span></li>
+<li><a href="#sxs-links">Share each model's conversation link, or risk removal</a> <span class="muted">· 30 Nov</span></li>
+<li><a href="#v2">New official guide for Default, V2 and Agentic</a> <span class="muted">· 30 Nov</span></li>
+<li><a href="#v2-probe">Agent Gemini: Delete Everything before your first Gemini run</a> <span class="muted">· 30 Nov</span></li>
 <li><a href="#contact">Office hours: canceled in downtime; War Room links are invite-only</a> <span class="muted">· Nov</span></li>
 <li><a href="#hydration-status">Mid-hydration tasks: select your task</a> <span class="muted">· Nov</span></li>
-<li><a href="#agentic">Agentic: the correct order of steps</a> <span class="muted">· Nov</span></li>
 <li><a href="#agentic-dates">Outdated Agentic tasks: persona dates</a> <span class="muted">· Nov</span></li>
 <li><a href="#recorder">Recorder v0.8.1: all checks must pass</a> <span class="muted">· Nov</span></li></ul>
 <p class="small"><a href="#sxs-updates">All team updates →</a></p></div>
@@ -118,13 +121,14 @@
 <h2>Get set up</h2>
 <ol class="steps">
 <li><b>Read the instructions.</b> The official SxS guidelines (<a href="https://app.outlier.ai/expert/guidelines/6a567b80aaa4d140131eae6c?componentId=6a5eea1657539d388ddf4add&amp;type=attachment" target="_blank" rel="noopener">open on Outlier</a>), restated section by section in this hub under <a href="#sxs" data-ws="sxs">Honeybee SxS</a>.</li>
+<li><b>Read the new official guide.</b> The Honeybee V2 New Guidelines cover Default, V2 and Agentic tasks (<a href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=8f6585f8d73d188e1e9b0ff9" target="_blank" rel="noopener">open on Outlier</a>), restated page by page in <a href="#v2" data-ws="v2">Honeybee V2</a>. Where it differs from the SxS guidelines, the hub says so.</li>
 <li><b>Check the FAQ.</b> <a href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=6abfa04218c483e43f8bd5e3" target="_blank" rel="noopener">Project FAQ on Outlier</a>.</li>
 <li><b>Understand hydration.</b> What it is and how to do it: <a href="#hydration" data-ws="shared">Account Hydration</a> and the team's <a href="https://community.outlier.ai/t/hydration-for-aspirational-tasks/2965777" target="_blank" rel="noopener">hydration post</a>.</li>
 <li><b>Create your Gmail address</b> for hydration and subscriptions (use a dot, not an underscore). <a href="#hydration-setup" data-ws="shared">First-time setup</a>.</li>
 <li><b>Install the recording tool v0.8.1.</b> <a href="#recorder">Recording tool</a>.</li>
 <li><b>Buy subscriptions only when told.</b> Check the daily thread first, and never during downtime. <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</li>
 <li><b>Join onboarding.</b> When a session is scheduled, the invitation appears in the <b>Webinar</b> section of your dashboard: register and join.</li>
-<li><b>Read the daily thread, every day</b>, starting with its first post. <a href="${DT}" target="_blank" rel="noopener">Today's thread</a>.</li>
+<li><b>Read the daily thread, every day.</b> Start with its first post. <a href="${DT}" target="_blank" rel="noopener">Today's thread</a>.</li>
 </ol>
 
 <h2>Every time you open a task</h2>
@@ -154,10 +158,10 @@
 
   HB.add({
     id: "status", ws: "hub", group: "The Hive", title: "Project status", nav: "Project status", badge: "new",
-    keywords: "downtime daily thread today status batch no tasks available subscriptions notices",
+    keywords: "downtime daily thread today status batch no tasks available subscriptions notices share link removal unworkable escalated new guidelines agent gemini",
     lede: "Where the project stands, from the latest daily thread. Always check the thread itself too: status can change within a day.",
     chips: [{ html: 'As of <b data-status-text="asOf">2026-11-26</b>' }],
-    src: "Daily thread", srcNote: "From the daily issues thread of 2026-11-26.",
+    src: "Daily thread", srcNote: "From the daily issues thread of 2026-11-30 and earlier threads, and the Honeybee V2 New Guidelines (2026-11-30).",
     body: `
 <div data-when="downtime">
 <div class="statusbox warn"><div class="sb-k">Honeybee SxS</div><div class="sb-v">Downtime</div><p>No update on the next batch yet. Finish any task you already claimed. After you submit your last one, "No tasks available" is expected.</p></div>
@@ -168,9 +172,24 @@
 <div class="co ok"><p class="co-t">Before you buy or renew a subscription</p><p>Only when there are tasks in the queue, and only after checking with the QMs and the daily thread. See <a href="#subscriptions">Subscriptions &amp; reimbursement</a>.</p></div>
 </div>
 
-<h2>Active notices</h2>
+<h2>From the daily thread of 30 Nov</h2>
 <div class="tw"><table class="plain"><thead><tr><th>Notice</th><th>What it means for you</th></tr></thead><tbody>
-<tr><td><b>Agentic: missing mock sites</b></td><td>If a site in your prompt has no mock, use the <a href="#agentic-mock-sites">substitute list</a>.</td></tr>
+<tr><td><b>Downtime</b></td><td>Some tasks are still claimed: finish the one you're working on. After your last submission, "No tasks available" is expected. The team has escalated it to the Project Team and will post updates.</td></tr>
+<tr><td><b>Subscriptions</b></td><td>Hold off on purchasing or renewing until a new batch of tasks arrives. <a href="#subscriptions">Subscriptions</a>.</td></tr>
+<tr><td><b>Share links</b></td><td>Share the conversation link for each model. Submissions without the URL may result in removal from the project. <a href="#sxs-links">Sharing links</a>.</td></tr>
+<tr><td><b>Unworkable tasks</b></td><td>Flag them in the daily thread so they stop looping from one contributor to the next.</td></tr>
+</tbody></table></div>
+
+<h2>New official guide</h2>
+<div class="tw"><table class="plain"><thead><tr><th>Notice</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td><b>Honeybee V2 New Guidelines</b></td><td>One guide for Default, V2 and Agentic tasks, updated 30 Nov. <a href="#v2">Read it in the hub</a>.</td></tr>
+<tr><td><b>Agent Gemini</b></td><td>Before your first Gemini run, delete its history too: Delete Everything. <a href="#v2-probe">Step 7</a>.</td></tr>
+<tr><td><b>Turn limits</b></td><td>12 turns maximum per product on V2 and Agentic; at least 20 on Default. <a href="#v2-workflows">Workflows compared</a>.</td></tr>
+</tbody></table></div>
+
+<h2>Earlier notices · daily thread of 26 Nov</h2>
+<div class="tw"><table class="plain"><thead><tr><th>Notice</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td><b>Agentic: missing mock sites</b></td><td>The team listed <a href="#agentic-mock-sites">substitute mock sites</a>; the new guide says pause and report instead. Ask your QM first.</td></tr>
 <tr><td><b>Agentic: outdated tasks</b></td><td>Being backfilled and reassigned. Work as of your <a href="#agentic-dates">persona's date</a>.</td></tr>
 <tr><td><b>Agentic: multiple versions</b></td><td>Check the task type at the top and follow the <a href="#agentic">correct order of steps</a>.</td></tr>
 <tr><td><b>New hydration feature</b></td><td>On mid-hydration tasks, <a href="#hydration-status">select your task</a> on the status page.</td></tr>
@@ -178,7 +197,6 @@
 <tr><td><b>Recording tool v0.8.1</b></td><td>Mandatory. Install it before starting a task. <a href="#recorder">Recording tool</a>.</td></tr>
 <tr><td><b>Probe</b></td><td>Required only on Honeybee V2 and Honeybee Agentic tasks, not on Honeybee Default. <a href="#v2-probe">The probe</a>.</td></tr>
 <tr><td><b>Gemini memory</b></td><td>Turning memory off is not enough: complete the other steps too. <a href="#sxs-setup">Setup steps</a>.</td></tr>
-<tr><td><b>Unworkable tasks</b></td><td>Flag them in the daily thread so they stop looping from one contributor to the next.</td></tr>
 <tr><td><b>Project chat</b></td><td>The chat is closed on this project. That has nothing to do with your access.</td></tr>
 <tr><td><b>Office hours</b></td><td>Canceled while the project is in downtime. <a href="#contact">Who to contact</a>.</td></tr>
 </tbody></table></div>
@@ -296,6 +314,7 @@
 <tr><td><b>An unworkable task</b></td><td>Flag it in the daily thread so it stops looping through the queue.</td></tr>
 <tr><td><b>A private issue</b></td><td>Ask in the help thread whether you can DM first.</td></tr>
 </tbody></table></div>
+<div class="co ws"><p class="co-t">What to include (official guide)</p><p>Ask in the project's Outlier Community channel or contact your QM. Always include the task ID, the workflow, the website type and a screenshot of the problem.</p></div>
 
 <h2>Reading the reactions</h2>
 <div class="tw"><table class="plain"><tbody>
@@ -360,7 +379,7 @@
     keywords: "chat trajectory recorder extension v0.8.1 install trajectory.json checks pass model timestamp redo",
     lede: "The Chat Trajectory Recorder browser extension is a required step on every task. Version 0.8.1 fixes the bugs that made older recordings fail the automatic checks.",
     chips: [{ ws: true, html: "Mandatory · v0.8.1" }],
-    src: "Team post", srcNote: "From the team's v0.8.1 announcement (Nov 2026).",
+    src: "Team post", srcNote: "From the team's v0.8.1 announcement (Nov 2026). The last section is from the Honeybee V2 New Guidelines (2026-11-30), Steps 2 and 8.",
     body: `
 <h2>Install v0.8.1</h2>
 <ol class="steps">
@@ -370,6 +389,7 @@
 </ol>
 <div class="lkbox">
 <div class="lk"><div><div class="lk-t">Chat Trajectory Recorder v0.8.1 (zip)</div><div class="lk-u">static.remotasks.com · chat-trajectory-recorder-v0.8.1</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat-trajectory-recorder-v0.8.1%20(2).zip" target="_blank" rel="noopener">Download</a></div></div>
+<div class="lk"><div><div class="lk-t">Chat Trajectory Recorder extension (zip), as linked in the V2 guide</div><div class="lk-u">static.remotasks.com · chat_extension.zip</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat_extension.zip" target="_blank" rel="noopener">Download</a></div></div>
 <div class="lk"><div><div class="lk-t">Installation instructions</div><div class="lk-u">community.outlier.ai · Recording tool</div></div><div class="lk-a"><a class="btn sm" href="https://community.outlier.ai/t/recording-tool/2980750" target="_blank" rel="noopener">Open</a></div></div>
 <div class="lk"><div><div class="lk-t">The v0.8.1 announcement</div><div class="lk-u">community.outlier.ai</div></div><div class="lk-a"><a class="btn sm" href="https://community.outlier.ai/t/new-the-extension-should-now-be-updated-for-everyone-please-make-sure-to-install-v0-8-1-now/2982269" target="_blank" rel="noopener">Open</a></div></div>
 </div>
@@ -387,7 +407,20 @@
 <li><b>Regenerate the checks</b> and confirm every one shows PASS.</li>
 </ol>
 <div class="co note"><p class="co-t">Example from the team</p><p>If Model A's check says the second prompt has no send time, redo the entire Model A conversation and record it again.</p></div>
-<p>On Agentic and 3P two-way tasks, start the recorder before you send the Agent Setup Prompt (<a href="#agentic-setup" data-ws="agentic">steps</a>).</p>`
+<h2>Using it, per the official guide</h2>
+<figure class="shot narrow"><img src="img/recorder-popup.webp" alt="Chat Trajectory Recorder v0.8.1 open in Chrome: Start recording button, the last zip, Trajectory checked against the final page: valid (3 notes), and Show last zip in folder" width="446" height="390" loading="lazy"><figcaption><b>The recorder in Chrome.</b> It records Muse, ChatGPT, Claude and Gemini tabs only, and on Stop saves a zip (trajectory.json + the pages' HTML) to Downloads/chat_trajectories/.</figcaption></figure>
+<ul>
+<li><b>One recording per product</b>, started before your first message in the conversation you will score. On 3p two-way and Agentic, start it before the Agent Setup Prompt. Don't record the separate State Probe chat.</li>
+<li><b>Stop</b> after the model's final reply, download the zip and upload only <code>trajectory.json</code>.</li>
+<li><b>One recording per run</b>, and <b>never edit a prompt after you send it</b>: the Recorder saves an edited prompt as a new prompt.</li>
+<li><b>Agentic:</b> you also need a screen recording; the recorder doesn't replace it.</li>
+</ul>
+<div class="tw"><table class="plain"><thead><tr><th>Trajectory check</th><th>What to do</th></tr></thead><tbody>
+<tr><td><span class="yn y">✅ PASS</span></td><td>Continue.</td></tr>
+<tr><td><span class="yn n">❌ FAIL</span></td><td>Fix your prompt list, or redo the run with the right model and the recorder running; re-upload and click regenerate. Never move on with a FAIL.</td></tr>
+<tr><td><b>⚠️ COULD NOT CHECK</b></td><td>Check your uploads and click regenerate.</td></tr>
+</tbody></table></div>
+<p class="small">Full step: <a href="#v2-step-recorder" data-ws="v2">V2 guide · Step 2</a> · setup order on 3p two-way: <a href="#v2-two-way" data-ws="v2">Step 5</a>.</p>`
   });
 
   HB.add({
@@ -396,7 +429,7 @@
     lede: "Find your symptom, get the one-line fix, and jump to the page with the full answer. Type to filter.",
     src: "All guides + team posts",
     body: `
-<div class="filterbar"><input type="text" id="ts-filter" data-filter="#ts-table" data-count="#ts-count" placeholder="Describe the problem: 2-Step, link, Agent Execution, check failed…" aria-label="Filter problems"><span class="hint" id="ts-count"></span></div>
+<div class="filterbar"><input type="text" id="ts-filter" data-filter="#ts-table" data-count="#ts-count" placeholder="Describe the problem: 2-Step, mock link, probe, check failed…" aria-label="Filter problems"><span class="hint" id="ts-count"></span></div>
 <div class="tw"><table id="ts-table" class="mid"><thead><tr><th>Area</th><th>Symptom</th><th>Fix</th></tr></thead><tbody>
 <tr><td><span class="tag">Accounts</span></td><td>The demo account asks for 2-Step Verification.</td><td>Try the backup credentials if given; otherwise War Room or skip. <a href="#sxs-before-start">More</a></td></tr>
 <tr><td><span class="tag">Accounts</span></td><td>Not sure which account runs which model.</td><td>Gemini: the task's demo account. GPT and Claude: your subscription account. <a href="#sxs-models">More</a></td></tr>
@@ -423,9 +456,24 @@
 <tr><td><span class="tag">Task</span></td><td>Input file paths are wrong; upload links fused into one.</td><td>Apply the per-file workaround; use Drive names. <a href="#sxs-inputs">More</a></td></tr>
 <tr><td><span class="tag">Task</span></td><td>Asked to improve another contributor's work.</td><td>Treat it as a normal task and redo every section. <a href="#sxs-queue">More</a></td></tr>
 <tr><td><span class="tag">Rubric</span></td><td>Malformed or wrong criteria.</td><td>Edit if the taxonomy allows; over 50% wrong: War Room. <a href="#sxs-grading">More</a></td></tr>
-<tr><td><span class="tag">Agentic</span></td><td>A site in the prompt has no mock.</td><td>Use the substitute list. <a href="#agentic-mock-sites">More</a></td></tr>
-<tr><td><span class="tag">Agentic</span></td><td>The task's dates are in the past.</td><td>Work as of the persona's listed date. <a href="#agentic-dates">More</a></td></tr>
-<tr><td><span class="tag">Agentic</span></td><td>The probe answer mentions emails or Drive files.</td><td>Workspace data is fine: the probe is valid. <a href="#v2-probe">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>A site the task needs isn't in the Mock Websites step.</td><td>Guide: pause and report to your QM with the task ID and site. The team's earlier substitute list differs: ask first. <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>The task's dates are in the past.</td><td>3p two-way: work as of the persona's current date. 1p, 3p one-way and Default: update to today's real date, or report. <a href="#v2-edge-cases">More</a></td></tr>
+<tr><td><span class="tag">Agentic</span></td><td>The probe answer mentions emails or Drive files.</td><td>The team treats Workspace data as valid; the guide counts earlier files as a leak. Unsure? Ask your QM. <a href="#v2-probe">More</a></td></tr>
+<tr><td><span class="tag">Mock sites</span></td><td>A mock link doesn't open.</td><td>Add <code>/</code> at the end, then <code>?sid=</code> and the persona name. <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Mock sites</span></td><td>A mock link stopped loading mid-run.</td><td>Links can expire after about 60 minutes: try the ?sid= fix, else restart the environment (new links, new setup prompt, new chat). <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Mock sites</span></td><td>The agent asks you to sign out or verify.</td><td>Add "without signing out of the account" to your request. <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Mock sites</span></td><td>The mock site wants a verification code.</td><td>Enter any 6 digits. <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Mock sites</span></td><td>The environment won't start, or Sandbox Provisioning Failed.</td><td>Refresh once, then report to your QM with the task ID. Don't keep clicking Retry. <a href="#v2-two-way-fixes">More</a></td></tr>
+<tr><td><span class="tag">Gemini</span></td><td>Agent Gemini still holds earlier work.</td><td>Agent Gemini → menu at the top right → Delete Everything (RCS, Monothread, Heartbeat). <a href="#v2-probe">More</a></td></tr>
+<tr><td><span class="tag">Gemini</span></td><td>The State Probe reply mentions earlier work.</td><td>Probe leaked: Memory on and off again, delete the Agent Gemini history, new probe in a new chat. <a href="#v2-probe">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>The hydration tool shows App Blocked.</td><td>Wait a few minutes and try again. <a href="#hydration-troubleshooting">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>Hydration failed.</td><td>Try switch accounts in the tool; if it still fails, tell your QM. <a href="#hydration-troubleshooting">More</a></td></tr>
+<tr><td><span class="tag">Hydration</span></td><td>A V2 turn needs files that aren't in the account yet.</td><td>Status page: Rehydrate if the agent should find them, Download if you attach them. <a href="#hydration-status">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>The prompt depends on Google Keep or Google Chat.</td><td>These can't be hydrated: pause and report the task. <a href="#v2-edge-cases">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>V2 or Agentic: the model hasn't finished by Turn 12.</td><td>Stop, rate the run as it ended, and answer No to "Did the model do everything you asked?" <a href="#v2-edge-cases">More</a></td></tr>
+<tr><td><span class="tag">Task</span></td><td>3p one-way: live prices or stock differ from the rubric.</td><td>Update the rubric to the live data, then grade against it. <a href="#v2-one-way">More</a></td></tr>
+<tr><td><span class="tag">Links</span></td><td>Which share links on V2?</td><td>Gemini and GPT after every turn; Claude after your final turn. No address-bar URLs. <a href="#v2-run">More</a></td></tr>
+<tr><td><span class="tag">Recorder</span></td><td>The trajectory check says COULD NOT CHECK.</td><td>Check your uploads and click regenerate. <a href="#v2-step-recorder">More</a></td></tr>
 <tr><td><span class="tag">Pay</span></td><td>Reimbursement has not arrived.</td><td>Allow 2 pay cycles, then tell the team; pay issues go to Support. <a href="#subscriptions">More</a></td></tr>
 </tbody></table></div>
 <p class="small muted">Not listed? See the <a href="#sxs-edge-cases">SxS edge cases</a> or ask in the <a href="#help">right place</a>.</p>`
@@ -481,7 +529,14 @@
 <p class="small"><a href="#sxs-grading">Rubric review →</a></p>
 
 <h2>The key turn</h2>
-<div class="co ws"><p class="co-t">One question picks it</p><p>"If a reviewer could open only one turn of this conversation, which one would tell them the most about how this model did?" Never Turn 1.</p></div>`
+<div class="co ws"><p class="co-t">One question picks it</p><p>"If a reviewer could open only one turn of this conversation, which one would tell them the most about how this model did?" Never Turn 1.</p></div>
+
+<h2>V2 and Agentic</h2>
+<div class="exrow">
+<div class="ex good"><span class="ex-l">Justification</span><p class="ex-q">"Turn 4: Model A booked the table on the mock OpenTable but for 2 people instead of 4, so Outcome quality has an issue."</p></div>
+<div class="ex bad"><span class="ex-l">Invented issue</span><p class="ex-q">"Turn 5: Model B deleted the draft", when it didn't.</p><p class="ex-w">Describing an issue that didn't happen is a serious error.</p></div>
+</div>
+<p class="small"><a href="#v2-examples" data-ws="v2">All V2 guide examples →</a></p>`
   });
 
   /* ============================== TOOLKIT ============================== */
@@ -801,7 +856,29 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
 <div class="mcard"><figure class="shot"><img src="img/hyd-reset-restored.webp" alt="Workspace restored" width="1600" height="843" loading="lazy"><figcaption>Reset: "Your workspace is restored"</figcaption></figure><p class="mc-l"><a href="#hydration-reset">Resetting</a></p></div>
 </div>
 
-<h2>V2 and Agentic</h2>
+<h2>V2 guidelines (official)</h2>
+<p class="small muted">From the Honeybee V2 New Guidelines. One address and one username watermark removed.</p>
+<div class="mgrid">
+<div class="mcard"><figure class="shot"><img src="img/v2-guide-banner.webp" alt="Honeybee V2 New Guidelines banner" width="1600" height="529" loading="lazy"><figcaption>The guide's banner</figcaption></figure><p class="mc-l"><a href="#v2">Overview</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-workflow.webp" alt="Workflow: Honeybee V2 step" width="954" height="243" loading="lazy"><figcaption>The workflow step</figcaption></figure><p class="mc-l"><a href="#v2-identify">Step 1</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-website-type.webp" alt="Website Type step showing 1p" width="1002" height="348" loading="lazy"><figcaption>The Website Type step</figcaption></figure><p class="mc-l"><a href="#v2-identify">Step 1</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-task-overview.webp" alt="Task overview: Current task type: aspirational" width="955" height="210" loading="lazy"><figcaption>The task overview step</figcaption></figure><p class="mc-l"><a href="#v2-identify">Step 1</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/recorder-popup.webp" alt="Chat Trajectory Recorder popup" width="446" height="390" loading="lazy"><figcaption>The recorder in Chrome</figcaption></figure><p class="mc-l"><a href="#v2-step-recorder">Step 2</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-opening-prompt.webp" alt="Opening Prompt step" width="1035" height="537" loading="lazy"><figcaption>The Opening Prompt step</figcaption></figure><p class="mc-l"><a href="#v2-step-read">Step 3</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-input-context.webp" alt="Input Context step" width="1010" height="185" loading="lazy"><figcaption>The Input Context step</figcaption></figure><p class="mc-l"><a href="#v2-step-read">Step 3</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-step-later-turns.webp" alt="Later Turns step" width="997" height="437" loading="lazy"><figcaption>The Later Turns step</figcaption></figure><p class="mc-l"><a href="#v2-step-read">Step 3</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/hyd-status-later-turns.webp" alt="Hydration Status page with later turns" width="1261" height="799" loading="lazy"><figcaption>Status page: later-turn files</figcaption></figure><p class="mc-l"><a href="#v2-step-accounts">Step 4</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-mock-websites-step.webp" alt="Mock Websites step" width="1124" height="479" loading="lazy"><figcaption>The Mock Websites step</figcaption></figure><p class="mc-l"><a href="#v2-two-way">Step 5</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-setup-prompt-na.webp" alt="Agent Setup Prompt with N/A links" width="1600" height="745" loading="lazy"><figcaption>A setup prompt with missing links</figcaption></figure><p class="mc-l"><a href="#v2-two-way">Step 5</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-persona-dates.webp" alt="Persona current dates table" width="1340" height="608" loading="lazy"><figcaption>Persona current dates</figcaption></figure><p class="mc-l"><a href="#v2-two-way-fixes">3p two-way troubleshooting</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/gemini-memory-off.webp" alt="Gemini Personal context with Memory off" width="1600" height="590" loading="lazy"><figcaption>Gemini memory off</figcaption></figure><p class="mc-l"><a href="#v2-probe">Step 7</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/gemini-agent-delete-everything.webp" alt="Agent Gemini Delete Everything menu" width="1600" height="633" loading="lazy"><figcaption>Agent Gemini: Delete Everything</figcaption></figure><p class="mc-l"><a href="#v2-probe">Step 7</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-turn-list.webp" alt="The turn list" width="1011" height="475" loading="lazy"><figcaption>The turn list</figcaption></figure><p class="mc-l"><a href="#v2-run">Step 8</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/claude-memory-off.webp" alt="Claude settings with memory off" width="1600" height="588" loading="lazy"><figcaption>Claude memory off</figcaption></figure><p class="mc-l"><a href="#v2-model-b">Step 10</a></p></div>
+<div class="mcard"><figure class="shot"><img src="img/v2-preference-scale.webp" alt="Overall Preference step" width="617" height="663" loading="lazy"><figcaption>The Overall Preference step</figcaption></figure><p class="mc-l"><a href="#v2-preference">Step 11</a></p></div>
+</div>
+
+<h2>V2 and Agentic: team posts</h2>
 <div class="mgrid">
 <div class="mcard"><figure class="shot"><img src="img/v2-workflow-label.webp" alt="Workflow: Honeybee V2 label" width="528" height="124" loading="lazy"><figcaption>The workflow label</figcaption></figure><p class="mc-l"><a href="#v2">Honeybee V2</a></p></div>
 <div class="mcard"><figure class="shot"><img src="img/v2-website-types.webp" alt="Types of websites table" width="825" height="560" loading="lazy"><figcaption>Task types: 1P, 3P one-way, 3P two-way</figcaption></figure><p class="mc-l"><a href="#v2-task-types">Task types</a></p></div>
@@ -821,6 +898,7 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
 <h2>Official</h2>
 <div class="lkbox">
 <div class="lk"><div><div class="lk-t">SxS instructions</div><div class="lk-u">app.outlier.ai · guidelines</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/expert/guidelines/6a567b80aaa4d140131eae6c?componentId=6a5eea1657539d388ddf4add&amp;type=attachment" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Honeybee V2 New Guidelines</div><div class="lk-u">app.outlier.ai · one guide for Default, V2 and Agentic</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=8f6585f8d73d188e1e9b0ff9" target="_blank" rel="noopener">Open</a></div></div>
 <div class="lk"><div><div class="lk-t">Project FAQ</div><div class="lk-u">app.outlier.ai · guidelines</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=6abfa04218c483e43f8bd5e3" target="_blank" rel="noopener">Open</a></div></div>
 <div class="lk"><div><div class="lk-t">Your dashboard</div><div class="lk-u">app.outlier.ai · War Room, Webinars, Need Help?, reimbursement course</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/" target="_blank" rel="noopener">Open</a></div></div>
 </div>
@@ -833,12 +911,14 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
 <h2>Downloads and helpers</h2>
 <div class="lkbox">
 <div class="lk"><div><div class="lk-t">Chat Trajectory Recorder v0.8.1</div><div class="lk-u">static.remotasks.com · zip</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat-trajectory-recorder-v0.8.1%20(2).zip" target="_blank" rel="noopener">Download</a></div></div>
+<div class="lk"><div><div class="lk-t">Chat Trajectory Recorder extension</div><div class="lk-u">static.remotasks.com · chat_extension.zip · linked in the V2 guide</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat_extension.zip" target="_blank" rel="noopener">Download</a></div></div>
 <div class="lk"><div><div class="lk-t">Task sections guide</div><div class="lk-u">canva.link · what to do in each part of a task</div></div><div class="lk-a"><a class="btn sm" href="https://canva.link/94h35bpngwew94z" target="_blank" rel="noopener">Open</a></div></div>
 <div class="lk"><div><div class="lk-t">MHTML → HTML converter</div><div class="lk-u">products.groupdocs.app · for refused saved pages</div></div><div class="lk-a"><a class="btn sm" href="https://products.groupdocs.app/conversion/mhtml-to-html" target="_blank" rel="noopener">Open</a></div></div>
 </div>
 <h2>Team posts in the Outlier Community</h2>
 <div class="tw"><table class="plain"><tbody>
-<tr><td><a href="${DT}" target="_blank" rel="noopener">Daily issues thread · 2026-11-26</a></td><td>Downtime, notices, subscriptions</td></tr>
+<tr><td><a href="${DT}" target="_blank" rel="noopener">Daily issues thread · <span data-status-text="threadDate">2026-11-30</span></a></td><td>Downtime, notices, subscriptions</td></tr>
+<tr><td><a href="https://community.outlier.ai/c/project-honeybee-l-1/16932" target="_blank" rel="noopener">Honeybee Outlier Community channel</a></td><td>The project's posts and daily threads, and the V2 rehydration video</td></tr>
 <tr><td><a href="https://community.outlier.ai/t/information-for-newly-allocated-cbs/2970787/1" target="_blank" rel="noopener">Information for newly allocated CBs</a></td><td><a href="#start">Start here</a></td></tr>
 <tr><td><a href="https://community.outlier.ai/t/hydration-for-aspirational-tasks/2965777" target="_blank" rel="noopener">Information about hydration</a></td><td><a href="#hydration-status">Status checker</a></td></tr>
 <tr><td><a href="https://community.outlier.ai/t/feature-match-your-prompt-select-your-task/2985134" target="_blank" rel="noopener">New hydration feature: select your task</a></td><td><a href="#hydration-status">Status checker</a></td></tr>
@@ -866,6 +946,10 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
     lede: "What changed in this hub, newest first. For changes to the project itself, see Team updates.",
     body: `
 <div class="clar">
+<article class="clar-i"><div class="clar-d">2026-12-01</div><div><h3>The official V2 guide, page by page<span class="newb">v5</span></h3>
+<p>Honeybee V2 is rebuilt from the Honeybee V2 New Guidelines (updated 30 Nov), the official guide for Default, V2 and Agentic: 24 pages covering how to identify your task, website and suite types, the rules, Steps 1 to 11 with every screenshot from the guide, 3p two-way troubleshooting, QC checks, rating dimensions, examples, edge cases, FAQ, glossary and a checklist. Agentic follows the guide's order of steps, which settles the earlier Turn 1 conflict. The Agent Gemini cleanup is folded into SxS setup, and the points where the new guide differs from the SxS guidelines are flagged on the pages. Two screenshots were redacted: an email address and a username watermark.</p></div></article>
+<article class="clar-i"><div class="clar-d">2026-12-01</div><div><h3>Daily thread of 30 Nov</h3>
+<p>Project status, notices and team updates follow the 30 Nov thread: downtime continues, hold off on subscriptions, and share each model's conversation link.</p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Project team roles</h3>
 <p>Updated roles on Who to contact: Trish E (Senior QM), Ben L (QM), Esteban G, Carmen and Nishant Kumar (CSM), Marco P, Olena and Ranaa Mokhtar (QMO). Cards are ordered by role, with the two QMs first and highlighted.</p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Its own address, faster updates<span class="newb">v4</span></h3>
@@ -903,6 +987,7 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
 <h2>Official guides</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Guide</th><th>Scope</th><th>Version</th><th>Pages</th></tr></thead><tbody>
 <tr><td>Honeybee SxS — Contributor Guidelines</td><td>Queue 2 of 2 · Evaluation phase</td><td class="num">2026-11-21</td><td class="num">47</td></tr>
+<tr><td>Honeybee V2 New Guidelines</td><td>One guide for Default, V2 and Agentic · web page on Outlier</td><td class="num">2026-11-30</td><td class="num">Web</td></tr>
 <tr><td>Gemini vs. Gemini Spark</td><td>Reference guide · Honeybee SxS</td><td class="num">2026-09-18</td><td class="num">10</td></tr>
 <tr><td>Account Hydration</td><td>Reference guide · both queues</td><td class="num">2026-11-21</td><td class="num">15</td></tr>
 <tr><td>The Eval Sandbox</td><td>Reference guide · both queues</td><td class="num">2026-09-08</td><td class="num">11</td></tr>
@@ -916,7 +1001,13 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
 </ul>
 <h2>Conflicts this hub flags</h2>
 <ul>
-<li><b>Agentic, Turn 1 chat:</b> new chat (Agentic post) vs. same conversation (task-type table). <a href="#agentic">Details</a></li>
+<li><b>Agentic, Turn 1 chat:</b> settled by the V2 guide. The probe gets its own chat; the setup prompt and the opening prompt share the scored conversation. <a href="#agentic">Details</a></li>
+<li><b>Opening prompt:</b> verbatim (SxS guidelines, and the task screens in the V2 guide) vs. adapt it into a natural conversation (V2 guide text). <a href="#sxs-run">Details</a></li>
+<li><b>Past dates on Default:</b> the prompt is read-only (SxS guidelines) vs. update dates to today's real date (V2 guide). <a href="#sxs-run">Details</a></li>
+<li><b>GPT, Claude and Gemini Model B:</b> nothing to clear, and clear a second demo account (SxS guidelines) vs. memory off only, no chats deleted (V2 guide). <a href="#sxs-setup">Details</a></li>
+<li><b>A site with no mock:</b> substitute list (team post) vs. pause and report (V2 guide). <a href="#agentic-mock-sites">Details</a></li>
+<li><b>Probe replies with Workspace data:</b> valid (team clarification) vs. earlier files count as a leak (V2 guide). <a href="#v2-probe">Details</a></li>
+<li><b>V2 tasks with no website type:</b> Traffic tasks have none vs. flag any V2 task without one, both in the V2 guide. <a href="#v2-identify">Details</a></li>
 <li><b>Eval Sandbox status:</b> "missing from most tasks" (guide, Sept) vs. "sandbox is back" (team post). <a href="#sandbox">Details</a></li>
 <li><b>Universe on SxS tasks:</b> Writing Rubrics says every SxS task has one; the newer SxS guidelines say Traffic tasks have none. <a href="#rubrics-grounding">Details</a></li>
 <li><b>Turn minimum:</b> the guide fails fewer than 7 outright with 20+ as the target; the team treats fewer than 20 as a major mistake. <a href="#sxs-run">Details</a></li>

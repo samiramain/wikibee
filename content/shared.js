@@ -32,13 +32,13 @@
 </tbody></table></div>
 
 <h2>The links, and when to use each</h2>
-<p>Hydration fills the account; a <b>reset</b> (rehydration) empties it back to how it started. Picking the wrong link is the most common setup mistake.</p>
+<p>Hydration fills the account; a <b>reset</b> (rehydration) empties it back to how it started. Picking the wrong link is the most common setup mistake. <span class="muted">In the V2 guide, "rehydration" means something else: adding a V2 task's later-turn files (<a href="#hydration-status">Status checker</a>).</span></p>
 <div class="tw"><table class="mid"><thead><tr><th>Situation</th><th>Link</th><th>What happens</th></tr></thead><tbody>
 <tr><td>Before any Aspirational task: is the account ready, and on which universe?</td><td><code>/status</code></td><td>Shows the account's state and assigned workspace. <a href="#hydration-status">Status checker</a></td></tr>
 <tr><td>Your very first account</td><td><code>/setup</code></td><td>Connects your new Gmail address and hydrates it with your assigned universe.</td></tr>
 <tr><td>The account is on the wrong universe</td><td><code>/setup</code> → Switch universes</td><td>Same address, new universe. Do not create a second Gmail account.</td></tr>
 <tr><td>Same persona, new task or next model run</td><td><code>/reset</code></td><td>Wipes everything created since hydration and returns the account to its baseline.</td></tr>
-<tr><td>Before your first Gemini run on a task (SxS, any type)</td><td>None: in the Gemini app</td><td>Turn memory off and delete every sidebar conversation. <code>/reset</code> does not do this.</td></tr>
+<tr><td>Before your first Gemini run on a task (SxS, any type)</td><td>None: in the Gemini app</td><td>Turn memory off, delete every sidebar conversation and the Agent Gemini history (<a href="#sxs-setup" data-ws="sxs">how</a>). <code>/reset</code> does not do this.</td></tr>
 </tbody></table></div>
 <p>All three pages live at <code>synthetic-account-hydration.outlier.ai</code>. <b>/setup changes whose life is in the account; /reset puts that same life back to how it started.</b> Neither touches Gemini's memory or conversation history.</p>
 <div class="co warn"><p class="co-t">Why the reset is not optional</p><p>The models take real actions: they create calendar events, save Drive files and leave Gmail drafts, and those changes persist. A second model run without a reset starts in a world the first model already rearranged, so the two runs measure different environments. No grading afterwards can repair that, because the damage is in the data.</p></div>
@@ -47,9 +47,9 @@
 
   HB.add({
     id: "hydration-status", ws: "shared", group: "Account Hydration", title: "Status checker & switching universes", nav: "Status checker", badge: "new",
-    keywords: "status checker /status switch universes select your task later turns which task are you working on mid hydration error empty account manual wipe",
+    keywords: "status checker /status switch universes select your task later turns which task are you working on mid hydration error empty account manual wipe v2 rehydration release download later-turn files",
     lede: "Before an Aspirational task, check which universe the account is on. Reset if it is right; switch if it is wrong; set up from scratch if the checker shows an error.",
-    src: "Team posts", srcNote: "From the team's hydration FAQ and the 'Match your prompt: select your task' post (Nov 2026).",
+    src: "Team posts", srcNote: "From the team's hydration FAQ and the 'Match your prompt: select your task' post (Nov 2026). The V2 later-turn files section is from the Honeybee V2 New Guidelines (2026-11-30), Step 4.",
     body: `
 <h2>Step 1: check the account</h2>
 <p>Copy the address you are about to use (the task's demo account for Gemini, or your subscription account for GPT and Claude) and paste it into the status checker. It shows the current state and the universe assigned to the account.</p>
@@ -75,6 +75,16 @@
 <h2>Mid-hydration tasks: select your task</h2>
 <div class="co team"><p class="co-t">Team update · Nov 2026 · match your prompt</p><p>On the status page, under <b>Later turns</b>, find <b>Which task are you working on?</b> and pick the option whose prompt matches your opening prompt. Use <b>Show full prompt</b> if the preview is cut off.</p></div>
 <figure class="shot narrow"><img src="img/hyd-select-your-task.webp" alt="Status page Later turns section with the question Which task are you working on and a list of prompts with Show full prompt links" width="590" height="274" loading="lazy"><figcaption><b>Later turns.</b> Files your task needs at the start (Turn 1) are already in this account's Drive: download them from Drive and attach them; they are not listed here. Address blacked out; list cropped.</figcaption></figure>
+
+<h2>V2 tasks: later-turn files</h2>
+<p>On V2, the first hydration adds only the first files. The guide calls adding the rest <b>rehydration</b>. On the Status page:</p>
+<div class="tw"><table class="plain"><thead><tr><th>When a turn asks…</th><th>Do this</th></tr></thead><tbody>
+<tr><td>the agent to find the files itself</td><td><b>Rehydrate</b>: release that turn's items into the account.</td></tr>
+<tr><td>you to attach them</td><td><b>Download</b> the files and upload them into the chat yourself.</td></tr>
+</tbody></table></div>
+<p>Input Context says which files each turn needs. On mid-hydration universes, pick your task first (above).</p>
+<figure class="shot"><img src="img/hyd-status-later-turns.webp" alt="The hydration tool's Status page: turns 4 to 10 are left; release turns 5, 6 and 9 into the account and download the files for turns 4, 7, 8 and 10; the workspace is ready; Turn 2 items are released" width="1261" height="799" loading="lazy"><figcaption><b>The Status page on a V2 task:</b> which turns to <i>Release</i>, and which to download and attach. Demo address blacked out.</figcaption></figure>
+<p class="small">The guide's video on rehydrating V2 tasks is in the required pre-task step of V2 tasks and in the Honeybee Outlier Community channel. <a href="#v2-step-accounts" data-ws="v2">V2 Step 4</a>.</p>
 
 <h2>When the hydration tool keeps failing</h2>
 <p>If you are still having issues with the hydration tool, the team asks you to send them the email address with the issue so they can wipe the account manually and you can carry on.</p>`
@@ -131,7 +141,7 @@
 <ol class="steps">
 <li><b>Turn off memory:</b> Gemini → <span class="ui">Settings &amp; help → Personal context</span>, switch off past chats and saved info.</li>
 <li><b>Delete every conversation</b> in the left sidebar (hover → ⋮ → Delete → confirm), including pinned and Spark conversations.</li>
-<li><b>Reload</b>, confirm memory is off and the sidebar empty, then start your chat.</li>
+<li><b>Reload.</b> Confirm memory is off and the sidebar empty, then start your chat.</li>
 </ol>
 <p>Delete only conversations already there when you start. On a task where both sides share one demo account, do this once, before the first run. Full rules: <a href="#sxs-setup">SxS setup steps</a>.</p>
 <h2>When to reset</h2>
@@ -182,6 +192,7 @@
 </ul>
 <div class="co warn"><p class="co-t">The dropdown uses short internal names</p><p>The Task workspace dropdown shows compact identifiers such as <code>creative_producer</code>; the status checker shows the workspace too. Match on the recognisable part, and if two entries look plausible, confirm with your QM before hydrating.</p></div>
 <div class="co team"><p class="co-t">3P tasks use their own universes</p><p>On V2 and Agentic tasks, 1P and 3P one-way tasks hydrate normal universes (for example <code>elena</code>, <code>julian_brooks</code>), while 3P two-way tasks hydrate only 3P universes (for example <code>julian_brooks_3p</code>). See <a href="#v2-task-types">Task types</a>.</p></div>
+<div class="co ws"><p class="co-t">The official guide agrees</p><p>Hydrate only the universe named in your task's <b>Sign In &amp; Hydrate</b> step: the persona's universe on 1p and 3p one-way, the persona's <code>_3p</code> universe on 3p two-way, Agentic included. <a href="#v2-step-accounts" data-ws="v2">V2 Step 4</a>.</p></div>
 <h2>Everything you reference must live in your universe</h2>
 <p>Every file, person, date and event in a prompt, GTFA, criterion or steering turn must exist in the hydrated account. Something that is not there cannot be scored. Explore before you write: read the Universe and Environment Context document, spend real time in Gmail, Drive and Calendar, and confirm each name on screen. The most common rejection in the creation queue is a prompt that sounds grounded ("the Q3 budget deck") when no such file exists.</p>
 <div class="co stop"><p class="co-t">Never upload or mock an input file</p><p>Everything the model needs is already staged. If a criterion depends on a document, it lives in the persona's Drive, not in an attachment you added.</p></div>`
@@ -191,7 +202,7 @@
     id: "hydration-troubleshooting", ws: "shared", group: "Account Hydration", title: "Hydration troubleshooting", nav: "Troubleshooting",
     keywords: "hydration problems stuck queue wrong universe drive empty 2-step verification not listed lost outputs",
     lede: "Fixes for the account problems that come up most. Type to filter.",
-    src: "Account Hydration §7 + team posts", srcNote: "From the " + AH + ", section 7, plus the team's hydration FAQ.",
+    src: "Account Hydration §7 + team posts", srcNote: "From the " + AH + ", section 7, plus the team's hydration FAQ. Rows marked V2 guide come from the Honeybee V2 New Guidelines (2026-11-30).",
     body: `
 <div class="filterbar"><input type="text" id="ht-filter" data-filter="#ht-table" data-count="#ht-count" placeholder="Filter problems…" aria-label="Filter hydration problems"><span class="hint" id="ht-count"></span></div>
 <div class="tw"><table id="ht-table"><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
@@ -209,6 +220,11 @@
 <tr><td>You are unsure which account a screenshot shows.</td><td>Retake it with the address clearly visible.</td></tr>
 <tr><td>Gemini mentions details from another conversation after a reset.</td><td>/reset covers Gmail, Drive and Calendar only. Turn memory off and clear the Gemini sidebar before Turn 1. Still happening with both done? Stop and raise it in the War Room.</td></tr>
 <tr><td>The hydration tool keeps failing. <span class="tag">Team</span></td><td>Send the team the email address with the issue so they can wipe the account manually.</td></tr>
+<tr><td>Hydration failed. <span class="tag">V2 guide</span></td><td>Try switch accounts in the tool. If it still fails, tell your QM.</td></tr>
+<tr><td>The hydration tool shows App Blocked. <span class="tag">V2 guide</span></td><td>Wait a few minutes and try again.</td></tr>
+<tr><td>Files the task needs are missing from the universe. <span class="tag">V2 guide</span></td><td>Pause and tell your QM. Don't invent files.</td></tr>
+<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td>A V2 turn needs files that aren't in the account yet. <span class="tag">V2 guide</span></td><td>Status page: Rehydrate when the agent should find them; Download when you must attach them. <a href="#hydration-status">More</a></td></tr>
 </tbody></table></div>`
   });
 
@@ -285,11 +301,11 @@
 <li><b>Wait for a step to tell you to run an eval.</b> Until its label or instruction says so, there is nothing to do.</li>
 <li><b>Scroll back up to the sandbox step</b> and wait for the green <i>Sandbox files ready</i>.</li>
 <li><b>Click into the Claude Code panel</b> on the right.</li>
-<li><b>Type the command and press Enter</b>, e.g. <code>/item</code>, plus a product letter where needed. No task ID.</li>
+<li><b>Type the command and press Enter.</b> For example <code>/item</code>, plus a product letter where needed. No task ID.</li>
 <li><b>Answer its questions.</b> Paste the copy box if there is one; otherwise it asks one thing at a time. Never paste a rubric into <code>/rubric</code> or a grading sheet into <code>/grading</code>.</li>
 <li><b>Read the verdict and fix what it names.</b> On a blocking command, FAIL or UNAUDITABLE means you do not move on yet.</li>
 <li><b>Press Snapshot, then Save.</b> Every command, every time.</li>
-<li><b>Re-run after a fix</b>, then Snapshot and Save again.</li>
+<li><b>Re-run after a fix.</b> Then Snapshot and Save again.</li>
 </ol>
 <h2>When each one is due</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Run after you finish…</th><th>Command</th><th>Queue</th><th>Gate</th></tr></thead><tbody>
@@ -421,10 +437,10 @@
     body: `
 <h2>The order is fixed</h2>
 <ol class="steps">
-<li><b>Define the intent and the opening prompt</b>: the deliverable a real user would pay for, and the message they would open with.</li>
+<li><b>Define the intent and the opening prompt.</b> The deliverable a real user would pay for, and the message they would open with.</li>
 <li><b>Run the task live</b> across several turns, on more than one model, to see how it behaves and what a strong result looks like.</li>
-<li><b>Fix the target outcome</b>: the reference final state, such as a generated artifact or an email draft.</li>
-<li><b>Only then write the criteria</b>, against that target outcome.</li>
+<li><b>Fix the target outcome.</b> The reference final state, such as a generated artifact or an email draft.</li>
+<li><b>Only then write the criteria.</b> Write them against that target outcome.</li>
 </ol>
 <p>"Reports the net distribution as $7,626.60" is only writable because someone worked the task and knows the number. Skip the live pass and you get "calculates the correct net distribution", which nobody downstream can apply.</p>
 <div class="co ws"><p class="co-t">Traceability</p><p>Every value, filename, recipient and date in a rubric traces to the target outcome and GTFA, on both task types.</p></div>

@@ -10,8 +10,8 @@
    ===================================================================== */
 HB.status = {
   sxs: "downtime",
-  asOf: "2026-11-26",
-  thread: "https://community.outlier.ai/t/daily-issues-thread-november-26-2026/2985220",
-  threadDate: "2026-11-26",
-  updated: "2026-11-26"
+  asOf: "2026-11-30",
+  thread: "https://community.outlier.ai/t/daily-issues-thread-november-30-2026/2986301",
+  threadDate: "2026-11-30",
+  updated: "2026-12-01"
 };

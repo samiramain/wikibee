@@ -13,7 +13,7 @@ The owner sends updates as pasted community posts, daily threads, PDFs, screensh
 |---|---|
 | `content/status.js` | Quick status: `sxs` ("downtime" or "live"), `asOf`, `thread` (latest daily thread URL), `threadDate`, `updated` (top-bar date) |
 | `content/sxs.js` | Honeybee SxS: overview, team updates, clarifications log, quick reference, guideline sections 1–19, Spark & Argon |
-| `content/v2.js`, `content/agentic.js` | V2 and Agentic workflows (from team posts so far) |
+| `content/v2.js`, `content/agentic.js` | V2 and Agentic: the official "Honeybee V2 New Guidelines" (one guide for Default, V2 and Agentic; doc link in `v2.js`) plus team posts |
 | `content/shared.js` | Account Hydration, Eval Sandbox, Writing Rubrics |
 | `content/hub.js` | Home, The Hive (start, status, contact, help, subscriptions, recorder, troubleshooting, examples), Toolkit, Library (media, links, updates, sources) |
 | `index.html` | Shell: styles, navigation, search, theme switch, bee animations, page registry |

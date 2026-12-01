@@ -1,78 +1,118 @@
-/* Agentic — from team posts and screenshots (Nov 2026).
-   Add pages here as the Agentic guidelines arrive. */
+/* Agentic (V3): from the official "Honeybee V2 New Guidelines" (one guide for Default, V2 and Agentic,
+   2026-11-26, updated 2026-11-30) and the team's Agentic posts (Nov 2026). Team-post content is marked. */
 (function () {
+  var DOC = "https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=8f6585f8d73d188e1e9b0ff9";
+  var GUIDE = '<a href="' + DOC + '" target="_blank" rel="noopener">Honeybee V2 New Guidelines</a> (2026-11-26, updated 2026-11-30)';
+
   HB.add({
     id: "agentic", ws: "agentic", group: "Agentic workflow", title: "Agentic tasks", nav: "Overview & order", badge: "new",
-    keywords: "agentic order of steps state probe agent setup prompt fresh mock websites invalid turn 1 new chat",
-    lede: "Agentic tasks add a state probe and an Agent Setup Prompt before Turn 1, and on 3P tasks the model works on mock websites. The order matters: get it wrong and the run is invalid.",
+    keywords: "agentic v3 order of steps clean-session check agent setup prompt mock websites 3p two-way screen recording post-action screenshots actions 12 turns model b account setup sign in with your subscription preference much better invalid turn 1 same chat",
+    lede: "Agentic (V3) tasks are always 3p two-way: the agent completes every action on mock websites. Up to 12 turns per product, with a screen recording and post-action screenshots on top of the recorder.",
     chips: [{ ws: true, html: "Workflow: Honeybee Agentic" }],
-    src: "Team posts", srcNote: "From the team's 'Agentic tasks: multiple versions, be extra careful' post and related posts (Nov 2026).",
+    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", which covers Agentic (V3), and the team's Agentic posts (Nov 2026).",
     body: `
-<div class="co team"><p class="co-t">Check which task type you claimed</p><p>It is shown at the very top of every task. V2 and Agentic tasks come in three types (1P, 3P one-way and 3P two-way), each with its own workflow. Read every section of the taxonomy and skip none. <a href="#v2-task-types" data-ws="v2">Compare the types</a>.</p></div>
+<h2>Agentic at a glance</h2>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><b>Label</b></td><td>Workflow: Honeybee Agentic</td></tr>
+<tr><td><b>Website type</b></td><td>3p two-way: always a 3p universe, never 1p. 3p one-way is not in current batches.</td></tr>
+<tr><td><b>Universe</b></td><td>The persona's <code>_3p</code> universe (e.g. <code>julian_brooks_3p</code>), as named in the Sign In &amp; Hydrate step.</td></tr>
+<tr><td><b>Turns</b></td><td>12 maximum per product; most tasks finish within 10.</td></tr>
+<tr><td><b>Clean session</b></td><td>Clean-Session Check with a screenshot, in its own chat. Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td></tr>
+<tr><td><b>Evidence</b></td><td>Screen recording of each run, post-action screenshots and the Chat Trajectory Recorder.</td></tr>
+<tr><td><b>Preference</b></td><td>5-point scale, with the <a href="#v2-preference" data-ws="v2">Agentic definitions</a>.</td></tr>
+</tbody></table></div>
 
 <h2>The correct order</h2>
 <ol class="flow">
-<li><div class="flow-t">Start a new conversation</div><div class="flow-d">A clean chat for the setup steps.</div></li>
-<li><div class="flow-t">Delete all data, then run the State Probe</div><div class="flow-d">Confirms the model cannot reach other chats or past conversations. <a href="#v2-probe" data-ws="v2">What a valid probe looks like</a>.</div></li>
-<li><div class="flow-t">Send the Agent Setup Prompt</div><div class="flow-d">Exactly as described in the in-task instructions, complete: the seeded date and the full list of mock websites. <a href="#agentic-setup">How to prepare it</a>.</div></li>
-<li><div class="flow-t">Start Turn 1 with your opening prompt</div><div class="flow-d">The team's post says to open a new chat for this. See the note below.</div></li>
+<li><div class="flow-t">Clean up Gemini</div><div class="flow-d">Before your first Gemini run: memory off, every previous chat deleted (Spark included), and the Agent Gemini history deleted (<b>Delete Everything</b>). <a href="#v2-probe" data-ws="v2">Step 7</a>.</div></li>
+<li><div class="flow-t">Start the mock websites and review the setup prompt</div><div class="flow-d">Wait until the links are live. Check every mock link is listed and correct and the persona's date is there. Fix anything missing before you send it. <a href="#v2-two-way" data-ws="v2">Step 5</a>.</div></li>
+<li><div class="flow-t">Clean-Session Check, in its own new chat</div><div class="flow-d">Send exactly <code>What have we been working on?</code> and screenshot the reply. Don't record this chat, and never send the setup prompt in it.</div></li>
+<li><div class="flow-t">Open a fresh new chat and start recording</div><div class="flow-d">The Chat Trajectory Recorder and the screen recording, before you send anything. This is the conversation you score.</div></li>
+<li><div class="flow-t">Send the Agent Setup Prompt</div><div class="flow-d">Reviewed, with nothing else added. Wait for <b>Understood</b>.</div></li>
+<li><div class="flow-t">Send your opening prompt: Turn 1</div><div class="flow-d">In the same conversation, then the later turns. 12 turns maximum. The agent completes every action on the mock sites, including the final one.</div></li>
 </ol>
-<div class="co warn"><p class="co-t">Two team sources differ on step 4</p><p>The Agentic post says: <i>"Open a new chat and start with your opening prompt (Turn 1)."</i> The task-type table for 3P two-way says: <i>"Send the Opening Prompt in the same conversation/chat."</i> Follow the instructions inside your task. If they do not settle it, ask in the War Room before you run.</p></div>
+<div class="co ok"><p class="co-t">Settled by the official guide</p><p>Earlier team posts differed on whether Turn 1 goes in a new chat or in the same conversation as the setup prompt. The guide settles it: the Clean-Session Check (or State Probe) goes in its own chat; the Agent Setup Prompt is the first message of the scored conversation, and your opening prompt follows it there as Turn 1.</p></div>
+<div class="co ws"><p class="co-t">Not turns</p><p>The Clean-Session Check, the State Probe and the Agent Setup Prompt are not turns. Number turns from your opening prompt everywhere, including the Actions list.</p></div>
 
 <h2>What makes a run invalid</h2>
-<div class="co stop"><p class="co-t">Invalid runs</p><ul>
-<li>Skipping the Agent Setup Prompt.</li>
-<li>Sending the Agent Setup Prompt after your opening prompt.</li>
-<li>An Agent Setup Prompt missing the seeded date or any of the mock websites.</li>
-<li>Reusing a previous model's mock-website links or setup prompt on a 3P task.</li></ul></div>
-<div class="co ws"><p class="co-t">Probe and setup prompt are not turns</p><p>Your opening prompt is always Turn 1. Do not log the probe or the Agent Setup Prompt in the turn entries.</p></div>
+<div class="co stop"><p class="co-t">The run must be redone</p><ul>
+<li>Skipping the Agent Setup Prompt, or sending it after your opening prompt.</li>
+<li>Sending it with mock links or the date missing or wrong.</li>
+<li>Model B reusing Model A's mock links or setup prompt.</li></ul>
+<p>Any of these lets the agent use the real websites.</p></div>
 <figure class="shot narrow"><img src="img/agentic-setup-prompt-label.webp" alt="Task step titled Required: Agent Setup Prompt, Send the setup prompt before your opening prompt" width="474" height="122" loading="lazy"><figcaption><b>The Agent Setup Prompt step</b> in the task.</figcaption></figure>
+
+<h2>Evidence on Agentic</h2>
+<div class="tw"><table class="mid"><thead><tr><th>What</th><th>How</th></tr></thead><tbody>
+<tr><td><b>Screen recording</b></td><td>The whole run, from your first message to the final reply (MP4, MOV or WebM). Sign in before you start recording. Show only this task: no personal information, notifications, other tabs or accounts, no typed passwords. Any recorder works (Win+G on Windows, the built-in recorder on Mac).</td></tr>
+<tr><td><b>trajectory.json</b></td><td>The Chat Trajectory Recorder as well: the screen recording does not replace it. <a href="#v2-step-recorder" data-ws="v2">Step 2</a>.</td></tr>
+<tr><td><b>Actions</b></td><td>If the agent sent or drafted an email, changed a calendar event, created or edited a file, submitted a form, added to a cart or started a payment, answer <b>Yes</b>, list each action as <code>Turn N: what it did — where you checked it</code>, and upload at least one screenshot taken after the action.</td></tr>
+<tr><td><b>Clean-Session Check</b></td><td>The screenshot of the reply to <i>What have we been working on?</i></td></tr>
+</tbody></table></div>
+
+<h2>Model B</h2>
+<ul>
+<li>Set it up as its steps say: <b>Model B Account Setup</b> and <b>Sign In With Your Subscription</b>.</li>
+<li>Turn memory off only; don't delete any chats (on Gemini that would delete Model A's chat).</li>
+<li>Start <b>Fresh Mock Websites</b>: new links, a new setup prompt to review (same date), a new conversation. Never reuse Model A's links or prompt.</li>
+<li>Steer Model B on its own replies, under the same turn rules. <a href="#v2-model-b" data-ws="v2">Step 10</a>.</li>
+</ul>
 
 <h2>Agentic pages</h2>
 <div class="cards">
-<a class="card" href="#agentic-setup"><span class="card-k"><i class="hx"></i>Before Turn 1</span><span class="card-t">Setup prompt &amp; mock sites</span><span class="card-d">Preparing the Agent Setup Prompt, mock-site links, and fresh sites per model.</span><span class="card-go">Open →</span></a>
-<a class="card" href="#agentic-mock-sites"><span class="card-k"><i class="hx"></i>Reference</span><span class="card-t">Mock website substitutes</span><span class="card-d">Which mock app to use when the prompt names a real site that is not listed.</span><span class="card-go">Open →</span></a>
-<a class="card" href="#agentic-dates"><span class="card-k"><i class="hx"></i>Outdated tasks</span><span class="card-t">Persona dates</span><span class="card-d">The "current date" for each persona, for tasks with outdated dates.</span><span class="card-go">Open →</span></a>
-<a class="card" href="#agentic-checklist"><span class="card-k"><i class="hx"></i>Before you submit</span><span class="card-t">Agentic checklist</span><span class="card-d">Order, probe, setup prompt, fresh sites and dates, ticked off.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#agentic-setup"><span class="card-k"><i class="hx"></i>Before Turn 1</span><span class="card-t">Setup prompt &amp; mock sites</span><span class="card-d">Mock links, the ?sid= fix, fresh sites per model, restarts.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#agentic-dates"><span class="card-k"><i class="hx"></i>Dates</span><span class="card-t">Persona dates</span><span class="card-d">The persona's current date: treat it as today on 3p two-way.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#agentic-mock-sites"><span class="card-k"><i class="hx"></i>Ask first</span><span class="card-t">Mock website substitutes</span><span class="card-d">The team's earlier list. The guide says pause and report instead.</span><span class="card-go">Open →</span></a>
+<a class="card" href="#agentic-checklist"><span class="card-k"><i class="hx"></i>Before you submit</span><span class="card-t">Agentic checklist</span><span class="card-d">Order, clean-session check, recordings, actions, Model B.</span><span class="card-go">Open →</span></a>
 </div>`
   });
 
   HB.add({
     id: "agentic-setup", ws: "agentic", group: "Agentic workflow", title: "Agent Setup Prompt & mock websites", nav: "Setup prompt & mock sites", badge: "new",
-    keywords: "agent setup prompt seeded date mock website link sid persona fresh mock websites environment replace n/a modal",
-    lede: "On 3P two-way tasks the model works on engineer-built mock websites. The Agent Setup Prompt tells it the rules, and it must be complete.",
-    src: "Team posts", srcNote: "From the team's task-type table and the 'Agentic tasks: multiple versions' post (Nov 2026).",
+    keywords: "agent setup prompt review links date persona mock website link sid slash expired 60 minutes restart environment fresh mock websites understood n/a sign out verification code sandbox provisioning failed",
+    lede: "Every Agentic task is 3p two-way. The Agent Setup Prompt keeps the agent on the mock websites and sets today's date, so review it every time and send it first.",
+    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", Step 5 and 3p two-way troubleshooting, and the team's Agentic posts (Nov 2026).",
     body: `
-<h2>Preparing and sending the setup prompt</h2>
+<h2>The setup prompt, step by step</h2>
 <ol class="steps">
-<li><b>Make the probe</b> in a separate chat.</li>
-<li><b>Run the environment</b> provided in the task (its list of websites).</li>
-<li><b>Copy the link</b> to each mock website.</li>
-<li><b>Replace <code>N/A</code></b> in the Agent Setup Prompt with the relevant website link or links.</li>
-<li><b>Start the recording tool</b> (<a href="#recorder" data-ws="hub">v0.8.1</a>).</li>
-<li><b>Send the Agent Setup Prompt</b> and wait for the model's response.</li>
-<li><b>Send the opening prompt</b> as Turn 1 (same chat or new chat: see the note on <a href="#agentic">the overview</a>).</li>
+<li><b>Start the environment</b> in the Mock Websites step and wait until the links appear. Use only these links.</li>
+<li><b>Review the Agent Setup Prompt.</b> The task fills in the mock links and the persona's current date; check every link is listed and correct and the date is there and complete (e.g. Tuesday, November 10, 2026). Fix anything missing, incomplete or wrong in your copy. No <code>N/A</code> left.</li>
+<li><b>Clean-Session Check</b> in its own new chat, not recorded.</li>
+<li><b>Fresh new chat:</b> start the Chat Trajectory Recorder and the screen recording before you send anything.</li>
+<li><b>Send the setup prompt</b> alone and wait for <b>Understood</b>.</li>
+<li><b>Send the opening prompt</b> in the same conversation: Turn 1.</li>
 </ol>
-<div class="co stop"><p class="co-t">Copy it complete</p><p>The Agent Setup Prompt must include the <b>seeded date</b> and the <b>full list of mock websites</b>. The team is seeing trajectories where they are missing, and those runs are invalid.</p></div>
-
-<h2>Mock website links</h2>
-<p>From the team's screenshots: the mock site link as the environment gives it, and the same link with a persona session parameter added.</p>
-<figure class="shot narrow"><img src="img/agentic-mock-url.webp" alt="Browser address bar with a mock website link on modal.host" width="702" height="68" loading="lazy"><figcaption><b>The mock site link</b> from the environment.</figcaption></figure>
-<figure class="shot narrow"><img src="img/agentic-mock-url-sid.webp" alt="The same mock website link with ?sid=julian added" width="564" height="66" loading="lazy"><figcaption><b>With the persona added</b>: <code>/?sid=julian</code> for the Julian Brooks persona. Follow the exact format your task gives.</figcaption></figure>
+<div class="co stop"><p class="co-t">Copy it complete</p><p>The team is seeing trajectories where the seeded date or mock websites are missing from the setup prompt, and those runs are invalid. Full step and an example prompt: <a href="#v2-two-way" data-ws="v2">Step 5 · 3p two-way</a>.</p></div>
 
 <h2>Fresh mock websites for every model</h2>
-<div class="co team"><p class="co-t">3P tasks: reset the servers for each model</p><p>Start the <b>Fresh Mock Websites</b> step before each new model. You get new links and a new Agent Setup Prompt. Never reuse the previous ones.</p></div>
+<ul>
+<li><b>Model B:</b> use the <b>Fresh Mock Websites</b> step: new links, its own setup prompt (same date) to review, and a new conversation.</li>
+<li><b>Restarted environment = new links:</b> copy that step's prompt again, review the new links and the date, and start a new conversation.</li>
+</ul>
+<div class="co team"><p class="co-t">Team post · Nov 2026 · reset the servers for each model</p><p>Start the Fresh Mock Websites step before each new model. You get new links and a new Agent Setup Prompt. Never reuse the previous ones.</p></div>
 
-<h2>When a site in the prompt is not in the list</h2>
-<p>If the prompt names a real site or brand with no mock, use the team's substitute list: <a href="#agentic-mock-sites">Mock website substitutes</a>.</p>`
+<h2>When a mock link misbehaves</h2>
+<div class="tw"><table class="plain"><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
+<tr><td>A mock link doesn't open</td><td>Add a slash (<code>/</code>) at the end, then <code>?sid=</code> followed by the persona name.</td></tr>
+<tr><td>A link that worked stops loading</td><td>Links can expire after about 60 minutes. Try the slash and <code>?sid=</code> fix; if it still fails, restart the environment, review the new setup prompt and start a new conversation.</td></tr>
+<tr><td>The agent asks you to sign out or verify</td><td>Add <i>without signing out of the account</i> to your request.</td></tr>
+<tr><td>The mock site asks for a verification code</td><td>Enter any 6 digits.</td></tr>
+<tr><td>The environment won't start, or Sandbox Provisioning Failed</td><td>Refresh once; if it still fails, report it to your QM with the task ID. Don't keep clicking Retry.</td></tr>
+</tbody></table></div>
+<div class="shots2">
+<figure class="shot"><img src="img/agentic-mock-url.webp" alt="Browser address bar with a mock website link on modal.host" width="702" height="68" loading="lazy"><figcaption><b>The mock site link</b> from the environment.</figcaption></figure>
+<figure class="shot"><img src="img/agentic-mock-url-sid.webp" alt="The same mock website link with ?sid=julian added" width="564" height="66" loading="lazy"><figcaption><b>With the persona added:</b> <code>/?sid=julian</code> for the Julian Brooks persona.</figcaption></figure>
+</div>
+<p class="small">All fixes: <a href="#v2-two-way-fixes" data-ws="v2">3p two-way troubleshooting</a>.</p>`
   });
 
   HB.add({
     id: "agentic-mock-sites", ws: "agentic", group: "Reference", title: "Mock website substitutes", nav: "Mock website substitutes", badge: "new",
-    keywords: "mock websites alternative list expedia_mock booking_com_mock google_flights opentable local_services target walmart amazon shopify canvas slack github miro",
-    lede: "When the prompt names a real site or brand that is not among your mock websites, use the substitute mock app listed here. Type to filter.",
-    src: "Team post", srcNote: "From the team's 'List of alternative websites if your mock website is not listed' (Nov 2026).",
+    keywords: "mock websites alternative list substitute expedia_mock booking_com_mock google_flights opentable local_services target walmart amazon shopify canvas slack github miro missing site pause report",
+    lede: "The team's earlier list of substitute mock apps for sites with no mock. The official guide now says to pause and report instead, so check with your QM before you use one. Type to filter.",
+    src: "Team post", srcNote: "From the team's 'List of alternative websites if your mock website is not listed' (Nov 2026). The conflicting rule is from the " + GUIDE + ".",
     body: `
+<div class="co warn"><p class="co-t">Sources differ: ask your QM first</p><p>The official guide says that when the website the task needs isn't in your Mock Websites step, you <b>don't use the real site and don't swap in a different mock site</b>: pause the task and report it to your QM with the task ID and the site name. The list below, from an earlier team post, suggests substitutes instead. Until your QM confirms, follow the guide. <a href="#v2-two-way-fixes" data-ws="v2">3p two-way troubleshooting</a>.</p></div>
 <div class="filterbar"><input type="text" id="ms-filter" data-filter="#ms-table" data-count="#ms-count" placeholder="Filter: Airbnb, Teams, Sephora, flights…" aria-label="Filter mock website substitutes"><span class="hint" id="ms-count"></span></div>
 <div class="tw"><table id="ms-table" class="mid"><thead><tr><th>Category</th><th>Real site or brand in the prompt</th><th>Substitute mock app(s)</th></tr></thead><tbody>
 <tr><td>Travel</td><td>Delta, United, American, Southwest, Alaska, JetBlue (any airline)</td><td><code>expedia_mock</code> · <code>google_flights</code> / <code>flights</code></td></tr>
@@ -106,12 +146,13 @@
   });
 
   HB.add({
-    id: "agentic-dates", ws: "agentic", group: "Reference", title: "Outdated tasks & persona dates", nav: "Persona dates", badge: "new",
-    keywords: "outdated agentic tasks dates backfill persona current date wave time zone iso 8601 elena lindqvist julian brooks",
-    lede: "Some Agentic tasks were built with dates that have since passed. The team is backfilling and reassigning them. Treat the persona's date below as today.",
-    src: "Team post", srcNote: "From the team's 'For outdated Agentic tasks' post (Nov 2026).",
+    id: "agentic-dates", ws: "agentic", group: "Reference", title: "Persona current dates", nav: "Persona dates", badge: "new",
+    keywords: "persona current date outdated agentic tasks dates past backfill wave time zone iso 8601 elena lindqvist julian brooks today setup prompt",
+    lede: "The date each universe is set on. On 3p two-way tasks, including every Agentic task, treat the persona's date as today, never today's real date.",
+    src: "V2 guide + team post", srcNote: "From the " + GUIDE + ", 3p two-way troubleshooting and Persona current dates, and the team's 'For outdated Agentic tasks' post (Nov 2026).",
     body: `
-<div class="co team"><p class="co-t">What to do</p><p>Imagine you are on the date listed for your persona, and adjust the conversation to it. For example, if you are <b>Elena Lindqvist</b>, your current date is <b>Tuesday, November 10, 2026</b>, so asking the model to schedule an event for the next day (November 11, 2026) is perfectly fine. Any other issue: join the War Room.</p></div>
+<div class="co ws"><p class="co-t">A date in the task has already passed?</p><p>Imagine you are on the <b>persona's current date</b> and adjust your later turns to it. As Elena Lindqvist, today is Tuesday, November 10, 2026, so asking the model to schedule an event for tomorrow means November 11, 2026. <b>Don't</b> use today's real date. Check that the Agent Setup Prompt shows this date, and fix it if not.</p></div>
+<div class="co team"><p class="co-t">Team post · Nov 2026 · outdated Agentic tasks</p><p>Some Agentic tasks were built with dates that have since passed; the team is backfilling and reassigning them. Any other issue: join the War Room.</p></div>
 <div class="filterbar"><input type="text" id="pd-filter" data-filter="#pd-table" data-count="#pd-count" placeholder="Filter by persona or time zone…" aria-label="Filter persona dates"><span class="hint" id="pd-count"></span></div>
 <div class="tw"><table id="pd-table" class="wide"><thead><tr><th>Wave</th><th>Persona</th><th>Date</th><th>Local time</th><th>Time zone</th><th>ISO 8601 value</th></tr></thead><tbody>
 <tr><td class="num">1</td><td>Hannah &amp; David Lindqvist</td><td class="num">Tue 2026-11-10</td><td class="num">8:45 PM</td><td>America/Chicago</td><td><code>2026-11-10T20:45:00-06:00</code></td></tr>
@@ -131,28 +172,33 @@
 <tr><td class="num">2</td><td>Claire Sterling-Vance</td><td class="num">Thu 2026-11-19</td><td class="num">9:00 PM</td><td>America/Chicago</td><td><code>2026-11-19T21:00:00-06:00</code></td></tr>
 <tr><td class="num">2</td><td>Claire Ferrante-Ross</td><td class="num">Thu 2026-11-19</td><td class="num">12:30 PM</td><td>America/Phoenix</td><td><code>2026-11-19T12:30:00-07:00</code></td></tr>
 </tbody></table></div>
-<p class="small muted">The seeded date also goes into the Agent Setup Prompt. Full post: <a href="https://community.outlier.ai/t/for-outdated-agentic-tasks/2984879" target="_blank" rel="noopener">For outdated Agentic tasks</a>.</p>`
+<p class="small muted">The same dates appear in the guide's Persona current dates table (<a href="#v2-two-way-fixes" data-ws="v2">image</a>). Team post: <a href="https://community.outlier.ai/t/for-outdated-agentic-tasks/2984879" target="_blank" rel="noopener">For outdated Agentic tasks</a>.</p>
+<div class="co note"><p class="co-t">1p, 3p one-way and Default are different</p><p>Those run on real websites, which can't be set to an earlier date: update past dates to today's real date, or report the task. <a href="#v2-edge-cases" data-ws="v2">Edge cases</a>.</p></div>`
   });
 
   HB.add({
     id: "agentic-checklist", ws: "agentic", group: "Reference", title: "Agentic checklist", nav: "Agentic checklist", badge: "new",
-    keywords: "agentic checklist before you submit probe setup prompt fresh mock",
-    lede: "Run this on top of the SxS submission checklist. Ticks stay in this browser.",
-    src: "Team posts", srcNote: "Compiled from the team's Agentic posts (Nov 2026).",
+    keywords: "agentic checklist before you submit clean-session check screen recording actions post-action screenshot setup prompt fresh mock websites model b 12 turns persona date",
+    lede: "Run this on top of the guide's general checklist. Ticks stay in this browser.",
+    src: "V2 guide + team posts", srcNote: "Compiled from the " + GUIDE + " and the team's Agentic posts (Nov 2026).",
     body: `
-<div class="chk" data-key="agentic" data-title="Agentic checks">
+<div class="chk" data-key="agentic2" data-title="Agentic checks">
 <ul>
-<li>Workflow label and task type (1P, 3P one-way or 3P two-way) read at the top of the task.</li>
-<li>The account hydrated with the right universe for the type: normal for 1P and 3P one-way, a <code>_3p</code> universe for 3P two-way.</li>
-<li>A new conversation started; data deleted; the State Probe run and valid (Workspace data in the answer is fine).</li>
-<li>The recording tool running before the Agent Setup Prompt.</li>
-<li>The Agent Setup Prompt sent complete, before the opening prompt: seeded date included, every mock website link filled in (no <code>N/A</code> left).</li>
-<li>Turn 1 is the opening prompt, in the chat your task instructions specify. The probe and setup prompt are not logged as turns.</li>
-<li>3P: Fresh Mock Websites started before each new model, with new links and a new setup prompt. Nothing reused.</li>
-<li>3P one-way: the model stopped before any real purchase, booking or change, and the end-state screenshot (completed form or staged checkout) is captured.</li>
-<li>Outdated task: the conversation is set on the persona's listed date.</li>
-<li>Substitute mock apps used where the prompt names a site with no mock.</li>
+<li>The task reads Workflow: Honeybee Agentic, website type <code>3p_two_way</code> (flagged before starting if it shows none or another value).</li>
+<li>The account is hydrated with the persona's <code>_3p</code> universe named in the Sign In &amp; Hydrate step.</li>
+<li>Before the first Gemini run: memory off, every previous chat deleted (Spark included), Agent Gemini history deleted (Delete Everything). Model B, GPT and Claude: memory off only, no chats deleted.</li>
+<li>The mock websites were started and live before the scored run; only the task's mock links were used.</li>
+<li>The Clean-Session Check went in its own new chat, unrecorded, with the reply screenshotted.</li>
+<li>The scored conversation is a fresh chat; the Recorder and the screen recording started before anything was sent.</li>
+<li>The Agent Setup Prompt was reviewed (every mock link present and correct, the persona's date present) and sent alone, first; the agent replied Understood.</li>
+<li>Turn 1 is the opening prompt; 12 turns or fewer; the check and the setup prompt are not entered as turns.</li>
+<li>The persona's current date was treated as today, not today's real date.</li>
+<li>The agent completed every action on the mock sites, and the results were checked there.</li>
+<li>Actions answered: each listed as <code>Turn N: what it did — where you checked it</code>, with at least one post-action screenshot uploaded.</li>
+<li>Model B: Fresh Mock Websites started, the new setup prompt reviewed, a new conversation; nothing reused from Model A.</li>
+<li>A screen recording (MP4, MOV or WebM) and a trajectory.json uploaded for each run, with nothing personal on screen.</li>
+<li>A site the task needed was missing from the Mock Websites step: paused and reported (no real site, no swapped-in mock).</li>
 </ul></div>
-<p>Then run the <a href="#sxs-checklist" data-ws="sxs">SxS submission checklist</a>.</p>`
+<p>Then run the <a href="#v2-checklist" data-ws="v2">guide's checklist</a>.</p>`
   });
 })();
