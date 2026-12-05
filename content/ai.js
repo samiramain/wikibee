@@ -217,7 +217,7 @@
   }
 
   /* ------------------------------------------------------------------ engines */
-  var eng = { sample: null, tools: false, ready: null, done: false };
+  var eng = { sample: null, tools: false, maxBytes: 0, ready: null, done: false };
   function inClaude() { return !!(window.claude && typeof window.claude.use === "function"); }
   function detect() {
     if (eng.ready) return eng.ready;
@@ -229,7 +229,7 @@
         if (!s) { resolve(eng); return; }
         eng.sample = s;
         var lim = typeof s.limits === "function" ? Promise.resolve().then(function () { return s.limits(); }).catch(function () { return null; }) : Promise.resolve(null);
-        lim.then(function (l) { eng.tools = !!(l && l.tools); resolve(eng); });
+        lim.then(function (l) { eng.tools = !!(l && l.tools); eng.maxBytes = l && typeof l.maxPromptBytes === "number" ? l.maxPromptBytes : 0; resolve(eng); });
       }, function () { resolve(eng); });
     });
     return eng.ready;
@@ -243,7 +243,7 @@
   function engineLabel(purpose) {
     var k = kind();
     if (k === "claude") return purpose === "deep" ? "Claude in this page · Opus 5.5 · high effort" : "Claude in this page · your Claude plan";
-    if (k === "api") return purpose === "deep" ? "Anthropic API · Opus 5.5 · max effort" : "Anthropic API · Opus 5.5";
+    if (k === "api") return purpose === "deep" ? "Anthropic API · Opus 5.5 · max effort · 1M context" : "Anthropic API · Opus 5.5";
     return "No AI engine";
   }
   function parseJSON(t) {
@@ -261,6 +261,7 @@
     if (o.onText) opt.onText = o.onText;
     if (o.signal) opt.signal = o.signal;
     if (o.purpose === "deep") { opt.model = MODEL; opt.modelTier = "complex"; opt.effort = "high"; }
+    else if (o.purpose === "read") { opt.model = MODEL; opt.modelTier = "complex"; opt.effort = "medium"; }
     else opt.modelTier = "default";
     if (o.tools && o.tools.length && eng.tools) opt.tools = o.tools;
     if (o.json) return eng.sample.json(input, opt).then(function (d) { return { data: d, engine: "claude" }; });
@@ -288,12 +289,12 @@
       var client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true });
       var stream = client.beta.messages.stream({
         model: MODEL,
-        max_tokens: o.purpose === "deep" ? 64000 : 16000,
+        max_tokens: o.purpose === "deep" ? 128000 : o.purpose === "read" ? 64000 : 16000,
         thinking: { type: "adaptive" },
-        output_config: { effort: o.purpose === "deep" ? "max" : "medium" },
+        output_config: { effort: o.purpose === "deep" ? "max" : o.purpose === "read" ? "high" : "medium" },
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
-        system: o.system,
+        system: [{ type: "text", text: o.system, cache_control: { type: "ephemeral" } }],
         messages: mergeTurns(o.turns)
       });
       if (o.signal) {
@@ -380,7 +381,7 @@
   function pdfText(file) {
     return Promise.all([loadPdf(), file.arrayBuffer()]).then(function (r) {
       return r[0].getDocument({ data: new Uint8Array(r[1]) }).promise.then(function (doc) {
-        var n = Math.min(doc.numPages, 300), out = [], i = 0;
+        var n = Math.min(doc.numPages, 1000), out = [], i = 0;
         function next() {
           if (++i > n) return out.join("\n\n") + (doc.numPages > n ? "\n[… " + (doc.numPages - n) + " more pages not read]" : "");
           return doc.getPage(i).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
@@ -409,7 +410,7 @@
   /* trajectory.json and other JSON: find conversation arrays (objects with a `role`), summarize them, keep a transcript. */
   function jsonText(name, raw) {
     var data;
-    try { data = JSON.parse(raw); } catch (e) { return { kind: "JSON (invalid)", text: String(raw).slice(0, 120000), note: "Not valid JSON: sent as text" }; }
+    try { data = JSON.parse(raw); } catch (e) { return { kind: "JSON (invalid)", text: String(raw).slice(0, 4000000), note: "Not valid JSON: sent as text" }; }
     var convos = [], models = {}, urls = {}, times = [];
     (function visit(v, path, depth) {
       if (depth > 12 || v == null) return;
@@ -448,7 +449,7 @@
         cv.items.forEach(function (m, i) {
           var meta = [m.model, m.timestamp || m.time || m.created_at || m.sent_at].filter(Boolean).join(" · ");
           var body = contentOf(m).replace(/\s+\n/g, "\n").trim();
-          if (body.length > 6000) body = body.slice(0, 6000) + " [… cut]";
+          if (body.length > 60000) body = body.slice(0, 60000) + " [… cut]";
           lines.push("[" + (i + 1) + "] " + m.role + (meta ? " (" + meta + ")" : "") + ": " + body);
         });
       });
@@ -485,13 +486,13 @@
       if (k === "claude") {
         html = '<div class="aie-row"><span class="aie-dot on"></span><b>' + esc(engineLabel(purpose)) + '</b></div>' +
           '<p class="aie-p">Uses your own Claude plan. The first ' + (purpose === "deep" ? "run" : "question") + ' asks you to allow it.' +
-          (purpose === "deep" ? " Opus 5.5 runs here at the highest effort this page can request (high); max effort needs the API option on the website version." : "") + "</p>";
+          (purpose === "deep" ? " Opus 5.5 runs here at the highest effort this page can request (high). One call carries about 250,000 characters, so longer files are read in parts first. Max effort and the full 1M-token window need the API option on the website version." : "") + "</p>";
       } else if (inClaude() && !eng.done) {
         html = '<div class="aie-row"><span class="aie-dot"></span><b>Connecting to Claude…</b></div>';
       } else {
         var has = !!getKey();
         html = '<div class="aie-row"><span class="aie-dot' + (has ? " on" : " off") + '"></span><b>' + esc(has ? engineLabel(purpose) : "AI needs Claude") + "</b></div>" +
-          '<p class="aie-p">' + (has ? "Your API key is set for this browser" + (keyRemembered() ? " (remembered on this device)" : " (until you close the tab)") + ". Calls are billed to your Anthropic Console account." :
+          '<p class="aie-p">' + (has ? "Your API key is set for this browser" + (keyRemembered() ? " (remembered on this device)" : " (until you close the tab)") + ". Calls are billed to your Anthropic Console account." + (purpose === "deep" ? " Opus 5.5 reads up to its 1M-token window in each pass, so a large task can use several hundred thousand tokens per pass." : "") :
             'Two ways: open the <a href="' + CLAUDE_COPY + '" target="_blank" rel="noopener">Claude copy of WikiBee</a>, which uses your Claude plan, or add an Anthropic API key here.') + "</p>" +
           '<details class="aie-key"' + (has ? "" : "") + '><summary>' + (has ? "Change or remove the API key" : "Use an Anthropic API key") + "</summary>" +
           '<p class="aie-p">The key stays in this browser and goes only to api.anthropic.com. Anyone using this browser profile could use it, so don\'t do this on a shared computer.</p>' +
@@ -519,6 +520,7 @@
     pageExists: pageExists, pageTitle: pageTitle, context: context,
     detect: detect, kind: kind, engineLabel: engineLabel, run: run, errorText: errorText, fatal: fatal, parseJSON: parseJSON,
     readFiles: readFiles, bytes: bytes, engineCard: engineCard,
+    maxPromptBytes: function () { return eng.maxBytes || 262144; },
     tools: function () { return !!eng.tools; }
   };
 })();
