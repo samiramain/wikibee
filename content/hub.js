@@ -24,7 +24,7 @@
 <p class="hero-k"><i class="hx"></i>Contributor hub · Honeybee project</p>
 <h1 class="pt hero-t" tabindex="-1">Wiki<span class="wb-bee">Bee</span></h1>
 <p class="hero-l">Every rule, step and check for Honeybee SxS, V2 and Agentic tasks, organized so you can find the answer in the middle of a task. Built from the official guides and the project team's latest posts.</p>
-<div class="hero-cta"><a class="btn pri" href="#start">Start here</a><a class="btn" href="#sxs-checklist">Submission checklist</a><button class="btn" type="button" data-open-search>Search the hub <kbd>/</kbd></button></div>
+<div class="hero-cta"><a class="btn pri" href="#start">Start here</a><a class="btn" href="#ask">Ask WikiBee</a><a class="btn" href="#sxs-checklist">Submission checklist</a><button class="btn" type="button" data-open-search>Search the hub <kbd>/</kbd></button></div>
 <div class="hero-pills"><a class="pill warn" data-when="downtime" href="#status"><i></i>SxS in downtime · <span data-status-text="asOf">2026-11-26</span></a><a class="pill ok" data-when="live" href="#status" hidden><i></i>SxS tasks live · <span data-status-text="asOf">2026-11-26</span></a><a class="pill" href="#v2-dec5"><i></i>5 Dec updates: probe, turns, files</a><a class="pill" href="#recorder"><i></i>Recorder v0.8.2 required</a><a class="pill" href="#updates"><i></i><b data-count-all>…</b> pages</a></div>
 </div>
 <svg class="hero-bee" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
@@ -43,6 +43,11 @@
 </g></g>
 </svg>
 </section>
+
+<h2>Ask anything</h2>
+<div class="cards">
+<a class="card" href="#ask"><span class="card-k"><i class="hx"></i>Any question</span><span class="card-t">Ask WikiBee</span><span class="card-d">Ask about any rule, step or problem. Answers come from this hub's pages and link to them.</span><span class="card-go">Ask →</span></a>
+</div>
 
 <h2>Workstreams</h2>
 <div class="wscards">
@@ -112,6 +117,16 @@
   });
 
   /* ============================== THE HIVE ============================== */
+
+  HB.add({
+    id: "ask", ws: "hub", group: "The Hive", title: "Ask WikiBee", nav: "Ask WikiBee", badge: "new",
+    keywords: "ask ai assistant chat question answer claude help bot opus",
+    lede: "Ask anything about the Honeybee project. Answers come from this hub's pages, with links to the pages they're based on.",
+    chips: [{ ws: true, html: "AI assistant" }],
+    after: function (root) { if (HB.ask) HB.ask.mount(root); },
+    body: `
+<div data-ask-root><p class="small muted">Loading Ask WikiBee…</p></div>`
+  });
 
   HB.add({
     id: "start", ws: "hub", group: "The Hive", title: "Start here", nav: "Start here",
@@ -564,7 +579,7 @@
   HB.add({
     id: "toolkit", ws: "hub", group: "Toolkit", title: "Toolkit", nav: "All tools",
     keywords: "tools checker picker builder",
-    lede: "Small tools for the moments that most often go wrong. They run in your browser; nothing you type leaves it.",
+    lede: "Small tools for the moments that most often go wrong. The checkers run in your browser; nothing you type in them leaves it.",
     body: `
 <div class="cards">
 <a class="card" href="#tool-justification"><span class="card-k"><i class="hx"></i>Steps 9, 12, 13</span><span class="card-t">Justification checker</span><span class="card-d">Length, turn citations, Model A/B naming, sub-dimensions, and impression words.</span><span class="card-go">Open →</span></a>
@@ -573,6 +588,99 @@
 <a class="card" href="#tool-file-name"><span class="card-k"><i class="hx"></i>Spark &amp; Argon</span><span class="card-t">Saved-page file name</span><span class="card-d">The exact upload name with your real IDs, ready to copy.</span><span class="card-go">Open →</span></a>
 </div>
 <p class="small muted">The checkers catch mechanical problems. The task's own lint and coherence checks are what count.</p>`
+  });
+
+  /* Page "magic": private, behind a PIN. Its script is sealed in content/magic.js (AES-GCM, key from the PIN
+     through PBKDF2-SHA-256) and is decrypted in the browser only with the right PIN; nothing here can open it.
+     tools/seal.mjs opens and reseals it. After unlocking, the derived key is kept for this tab only. */
+  var GATE = { key: "hb:gate" };
+  function u8(b64) { var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function b64(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function loadSealed() {
+    return new Promise(function (res, rej) {
+      if (HB.sealed) { res(HB.sealed); return; }
+      var s = document.createElement("script"); s.src = "content/magic.js";
+      s.onload = function () { if (HB.sealed) res(HB.sealed); else rej(new Error("missing")); };
+      s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  function pinKey(pin, sealed) {
+    var sub = crypto.subtle;
+    return sub.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return sub.deriveKey({ name: "PBKDF2", salt: u8(sealed.s), iterations: sealed.n, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+    });
+  }
+  function unseal(key, sealed) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(sealed.i) }, key, u8(sealed.c)).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  function runCode(src) {
+    if (HB.qc) return Promise.resolve();
+    try { var s = document.createElement("script"); s.textContent = src; document.head.appendChild(s); } catch (e) { /* try the next way */ }
+    if (HB.qc) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      function viaFunction() { try { (new Function(src))(); } catch (e) { /* blocked */ } if (HB.qc) res(); else rej(new Error("blocked")); }
+      try {
+        var url = URL.createObjectURL(new Blob([src], { type: "text/javascript" })), t = document.createElement("script");
+        t.src = url;
+        t.onload = function () { URL.revokeObjectURL(url); if (HB.qc) res(); else viaFunction(); };
+        t.onerror = function () { URL.revokeObjectURL(url); viaFunction(); };
+        document.head.appendChild(t);
+      } catch (e) { viaFunction(); }
+    });
+  }
+  function savedKey() { try { return sessionStorage.getItem(GATE.key) || ""; } catch (e) { return ""; } }
+  function keepKey(raw) { try { if (raw) sessionStorage.setItem(GATE.key, raw); else sessionStorage.removeItem(GATE.key); } catch (e) { /* storage blocked */ } }
+  var GATE_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
+  HB.add({
+    id: "magic", ws: "hub", group: "Toolkit", title: "magic", nav: "magic", nosearch: true,
+    after: function (root) {
+      var box = root.querySelector("[data-gate]"); if (!box) return;
+      var tries = 0, until = 0;
+      function fail(msg) { box.innerHTML = '<p class="small muted">' + msg + "</p>"; }
+      function open(src) {
+        return runCode(src).then(function () {
+          if (box.isConnected) HB.qc.render(box, { onLock: function () { keepKey(""); gate(); } });
+        }, function () { fail("This page couldn't be opened in this browser."); });
+      }
+      function gate() {
+        if (!window.crypto || !crypto.subtle) { fail("This page needs a secure (https) connection."); return; }
+        box.innerHTML = '<div class="pgate"><div class="pgate-ic" aria-hidden="true">' + GATE_ICON + '</div><p class="pgate-t">This page is locked</p>' +
+          '<form class="pgate-f"><input class="pgate-in" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN" aria-label="PIN">' +
+          '<button class="btn pri" type="submit">Unlock</button></form><p class="pgate-err" role="alert" hidden></p></div>';
+        var card = box.querySelector(".pgate"), inp = box.querySelector(".pgate-in"), btn = box.querySelector(".pgate-f .btn"), err = box.querySelector(".pgate-err");
+        box.querySelector("form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var now = Date.now(), pin = inp.value.trim();
+          if (now < until) { err.hidden = false; err.textContent = "Too many tries. Wait a moment, then try again."; return; }
+          if (!pin || btn.disabled) return;
+          btn.disabled = true; btn.textContent = "Checking…"; err.hidden = true;
+          loadSealed().then(function (sealed) {
+            return pinKey(pin, sealed).then(function (key) {
+              return unseal(key, sealed).then(function (src) {
+                return crypto.subtle.exportKey("raw", key).then(function (raw) { keepKey(b64(raw)); return open(src); });
+              });
+            });
+          }).catch(function () {
+            if (!box.isConnected) return;
+            btn.disabled = false; btn.textContent = "Unlock";
+            tries++; inp.value = ""; err.hidden = false;
+            if (tries >= 5) { until = Date.now() + 30000; tries = 0; err.textContent = "Wrong PIN. Wait 30 seconds before the next try."; }
+            else err.textContent = "Wrong PIN.";
+            card.classList.remove("pgate-shake"); void card.offsetWidth; card.classList.add("pgate-shake");
+          });
+        });
+        setTimeout(function () { if (inp.isConnected) inp.focus(); }, 60);
+      }
+      var raw = savedKey();
+      if (raw && window.crypto && crypto.subtle) {
+        box.innerHTML = '<p class="small muted">Opening…</p>';
+        loadSealed().then(function (sealed) {
+          return crypto.subtle.importKey("raw", u8(raw), { name: "AES-GCM" }, false, ["decrypt"]).then(function (key) { return unseal(key, sealed); }).then(open);
+        }).catch(function () { keepKey(""); gate(); });
+      } else gate();
+    },
+    body: `
+<div data-gate></div>`
   });
 
   HB.add({
@@ -967,6 +1075,8 @@ Attaches the document as a file rather than pasting it into the reply.</textarea
     lede: "What changed in this hub, newest first. For changes to the project itself, see Team updates.",
     body: `
 <div class="clar">
+<article class="clar-i"><div class="clar-d">2026-12-05</div><div><h3>Ask WikiBee<span class="newb">v6</span></h3>
+<p><a href="#ask">Ask WikiBee</a> answers questions about the project from this hub's pages and links to them. In the Claude copy of the hub it uses your own Claude plan; on the website you can add your own Anthropic API key. Without either, it falls back to search.</p></div></article>
 <article class="clar-i"><div class="clar-d">2026-12-05</div><div><h3>Updates as of 5 Dec</h3>
 <p>Folded in the team's answers of 5 Dec, with a new page that lists all eight: the State Probe now runs in the scored chat after the recorder starts, Default is 3 to 10 turns and V2 and Agentic 3 to 12, placeholders become real file names, Aspirational files come from the workspace, Traffic tasks get a substitute file, Agentic recordings are MP4 or MOV for both models, "No Rubric" is batch-specific, and the recorder is v0.8.2. Each changed page says what the new rule replaced.</p></div></article>
 <article class="clar-i"><div class="clar-d">2026-12-01</div><div><h3>The official V2 guide, page by page<span class="newb">v5</span></h3>

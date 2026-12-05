@@ -569,6 +569,68 @@ ul.tight li{margin:4px 0}
 .pblock-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--sunk);font:650 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .pblock pre{margin:0;padding:14px 16px;font:500 12.5px/1.65 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:none;border:0}
 .fillin{background:var(--honey-soft);color:var(--honey-ink);border-radius:5px;padding:1px 5px;font-weight:650}
+/* AI engine card */
+.aie{border:1px solid var(--line);border-radius:12px;background:var(--sunk);padding:10px 14px;margin:0 0 14px;font-size:13.5px}
+.aie-row{display:flex;align-items:center;gap:8px}
+.aie-row b{font:650 13.5px/1.3 var(--f-body);color:var(--ink)}
+.aie-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.aie-dot.on{background:var(--ok)}.aie-dot.off{background:var(--warn)}
+.aie-p{margin:6px 0 0;color:var(--ink-2);line-height:1.5}
+.aie-key{margin-top:8px}.aie-key summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.aie-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.aie-in{flex:1 1 220px;min-width:0;font:500 13.5px/1.3 var(--f-mono);padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink)}
+.aie-rem{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13px}
+/* Ask WikiBee */
+.ask{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;margin:4px 0 10px}
+.ask .aie{margin:12px 16px 0}
+.ask-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.ask-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;clip-path:var(--hex);background:var(--honey-soft);color:var(--honey-ink)}
+.ask-ht{flex:1;min-width:0}.ask-ht b{display:block;font:700 15.5px/1.25 var(--f-display);color:var(--ink)}
+.ask-sub{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
+.ask-log{display:flex;flex-direction:column;gap:14px;padding:16px;min-height:180px;max-height:min(62vh,640px);overflow-y:auto;overscroll-behavior:contain}
+.ask-empty p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ask-chip{font:600 12.5px/1.3 var(--f-body);padding:7px 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left}
+.ask-chip:hover{border-color:var(--honey-mark);background:var(--honey-soft)}
+.ask-msg{display:flex;flex-direction:column;gap:6px;max-width:100%;min-width:0}
+.ask-msg.me{align-items:flex-end}
+.ask-b{border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere;max-width:100%;min-width:0}
+.ask-msg.me .ask-b{background:var(--honey-soft);border:1px solid var(--honey-mark);max-width:86%;white-space:pre-wrap}
+.ask-msg.ai .ask-b{background:var(--bg);border:1px solid var(--line)}
+.ask-b p{margin:0 0 8px}.ask-b>:last-child{margin-bottom:0}
+.ask-b ul,.ask-b ol{margin:6px 0 8px;padding-left:1.25em}.ask-b li{margin:3px 0}
+.ask-b h4{font:700 14px/1.3 var(--f-display);margin:10px 0 6px}
+.ask-b code{font:500 12.5px/1.4 var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.ask-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 12px/1.4 var(--f-body);color:var(--muted)}
+.ask-tag{display:inline-flex;align-items:center;max-width:100%;padding:3px 8px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);color:var(--ink-2);overflow-wrap:anywhere}
+a.ask-tag{text-decoration:none}a.ask-tag:hover{border-color:var(--honey-mark);color:var(--ink)}
+.ask-think{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px}
+.ask-dots{display:inline-flex;gap:3px;align-items:center}
+.ask-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3;animation:askdot 1.2s infinite}
+.ask-dots i:nth-child(2){animation-delay:.2s}.ask-dots i:nth-child(3){animation-delay:.4s}
+@keyframes askdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ask-err{color:var(--bad);font-size:13.5px}
+.ask-res{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.ask-res a{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.ask-res a:hover{border-color:var(--honey-mark)}
+.ask-res b{display:block;font-size:13.5px}.ask-res span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.ask-off{border:1px dashed var(--honey-mark);background:var(--honey-soft);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.ask-form{display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.ask-in{width:100%;min-height:52px;max-height:220px;resize:vertical;font:500 15px/1.5 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px}
+.ask-in:focus{outline:2px solid var(--honey-mark);outline-offset:1px}
+.ask-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ask-hint{flex:1;min-width:0;font:500 12px/1.3 var(--f-body);color:var(--muted)}
+.ask-note{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+/* PIN gate */
+.pgate{max-width:420px;margin:28px auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:26px 22px;text-align:center}
+.pgate-ic{width:54px;height:50px;margin:0 auto 12px;display:grid;place-items:center;clip-path:var(--hex);background:var(--honey-soft);color:var(--honey-ink)}
+.pgate-t{margin:0 0 14px;font:700 17px/1.3 var(--f-display);color:var(--ink)}
+.pgate-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pgate-in{width:170px;max-width:100%;font:600 18px/1.2 var(--f-mono);letter-spacing:.3em;text-align:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pgate-in:focus{outline:2px solid var(--honey-mark);outline-offset:1px}
+.pgate-err{margin:12px 0 0;font-size:13.5px;color:var(--bad)}
+.pgate-shake{animation:pgshake .35s}
+@keyframes pgshake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .emo{font-size:20px;width:60px;text-align:center}
 .qcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
 .qc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px;text-decoration:none!important;color:var(--ink)!important;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -734,6 +796,10 @@ ul.tight li{margin:4px 0}
     <a class="top-status" data-when="downtime" href="#status" title="Project status: Honeybee SxS is in downtime"><i></i><span>SxS downtime</span></a>
     <a class="top-status live" data-when="live" href="#status" title="Project status: Honeybee SxS has tasks" hidden><i></i><span>SxS live</span></a>
     <span class="top-upd" id="topUpd"></span>
+    <a class="tbtn" id="askBtn" href="#ask" title="Ask WikiBee: questions about the project, answered from the hub">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+      <span>Ask</span>
+    </a>
     <a class="tbtn" id="contactBtn" href="#contact" title="Who to contact: the project team, office hours, where to ask">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.9A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>
       <span>Contact</span>
@@ -806,6 +872,8 @@ window.HB = {
 <script src="content/shared.js" onerror="HB.failed.push('shared guides')"></script>
 <script src="content/v2.js" onerror="HB.failed.push('V2')"></script>
 <script src="content/agentic.js" onerror="HB.failed.push('Agentic')"></script>
+<script src="content/ai.js" onerror="HB.failed.push('AI')"></script>
+<script src="content/ask.js" onerror="HB.failed.push('Ask WikiBee')"></script>
 <script>
 (function () {
   "use strict";
@@ -928,6 +996,7 @@ window.HB = {
       '<div class="doc-body" id="docBody">' + (p.body || "") + "</div>" +
       (p.srcNote ? '<p class="srcline">' + p.srcNote + "</p>" : "") + helpStrip + pn;
     var cb = $("#contactBtn"); if (cb) { if (p.id === "contact") cb.setAttribute("aria-current", "page"); else cb.removeAttribute("aria-current"); }
+    var ab = $("#askBtn"); if (ab) { if (p.id === "ask") ab.setAttribute("aria-current", "page"); else ab.removeAttribute("aria-current"); }
     enhance(doc, p);
     applyStatus(doc);
     if (typeof p.after === "function") { try { p.after(doc, HB); } catch (e) { console.error(e); } }
@@ -1043,7 +1112,7 @@ window.HB = {
   /* ---------- search ---------- */
   var index = null;
   function buildIndex() {
-    index = pages.filter(function (p) { return !p.hidden; }).map(function (p) {
+    index = pages.filter(function (p) { return !p.hidden && !p.nosearch; }).map(function (p) {
       var t = document.createElement("template"); t.innerHTML = p.body || "";
       var heads = $$("h2,h3", t.content).map(function (h) { return h.textContent.trim().toLowerCase(); });
       var text = (textOf(p.lede) + " " + t.content.textContent).replace(/\s+/g, " ").trim();

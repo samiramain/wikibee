@@ -16,10 +16,14 @@ The owner sends updates as pasted community posts, daily threads, PDFs, screensh
 | `content/v2.js`, `content/agentic.js` | V2 and Agentic: the official "Honeybee V2 New Guidelines" (one guide for Default, V2 and Agentic; doc link in `v2.js`) plus team posts |
 | `content/shared.js` | Account Hydration, Eval Sandbox, Writing Rubrics |
 | `content/hub.js` | Home, The Hive (start, status, contact, help, subscriptions, recorder, troubleshooting, examples), Toolkit, Library (media, links, updates, sources) |
+| `content/ai.js` | Shared AI layer: hub pages as a searchable knowledge base, Claude engines (the artifact `sample` capability in the Claude copy; an optional Anthropic API key elsewhere, SDK pinned at 1.12.0 from jsDelivr), file reading (PDF via pdf.js, JSON/trajectory.json, HTML, text), safe Markdown |
+| `content/ask.js` | Ask WikiBee (page `ask`) |
+| `content/magic.js` | The private page `magic` (Toolkit), sealed with AES-GCM under a key derived from its PIN; the gate in `hub.js` opens it in the browser. Only the owner has the PIN. To change the page: `node tools/seal.mjs open <file outside the repo>`, edit, then `node tools/seal.mjs close <file>`. Never commit the plaintext or the PIN, and don't describe the page in the repo, on the site or in commit messages. Keep it out of search (`nosearch: true`) and Ask WikiBee. |
 | `index.html` | Shell: styles, navigation, search, theme switch, bee animations, page registry |
 | `img/`, `media/` | WebP screenshots and the walkthrough video |
 | `tools/check.js` | Full site check (Playwright) |
 | `tools/build_artifact.py` | Builds `.artifact/index.html` for the claude.ai copy |
+| `tools/seal.mjs` | Opens and reseals `content/magic.js` (asks for the PIN) |
 
 Pages are registered with `HB.add({ id, ws, group, title, nav, num, badge, lede, chips, src, srcNote, keywords, body, after })`. `ws` is `sxs`, `v2`, `agentic`, `shared` or `hub`; pages appear in the sidebar in registration order, grouped by `group`. `body` is an HTML string in a template literal. Ids are plain hash names (letters, digits, hyphens), linked as `href="#id"`.
 
@@ -40,4 +44,4 @@ Pages are registered with `HB.add({ id, ws, group, title, nav, num, badge, lede,
 
 1. `node tools/check.js` must print `ALL CHECKS PASSED`.
 2. Commit, then `git push origin main`. GitHub Pages redeploys in one to two minutes.
-3. Claude copy: run `python3 tools/build_artifact.py`, then publish `.artifact/index.html` with the Artifact tool, `url` set to the artifact link above, `root` set to the repository folder, and `files` listing the changed `content/`, `img/` or `media/` files.
+3. Claude copy: run `python3 tools/build_artifact.py`, then publish `.artifact/index.html` with the Artifact tool, `url` set to the artifact link above, `root` set to the repository folder, and `files` listing the changed `content/`, `img/` or `media/` files. The copy declares `capabilities: {sample: {}, downloads: true}` for Ask WikiBee and the private page; leave `capabilities` out of routine publishes so the stored declaration carries forward.
