@@ -10,7 +10,7 @@
   HB.add({
     id: "sxs", ws: "sxs", group: "Start here", title: "Honeybee SxS", nav: "Overview",
     keywords: "overview workflow queue 2 evaluation phase side by side default",
-    lede: "The evaluation item is already built. You run it as a full 20+ turn conversation on two models, grade each run against the existing rubric, rate it on eight dimensions, and record one side-by-side preference. Every task follows the same workflow; only the model and the task type change.",
+    lede: "The evaluation item is already built. You run it as a natural conversation on two models (3 to 10 turns since the team's 5 Dec update), grade each run against the existing rubric, rate it on eight dimensions, and record one side-by-side preference. Every task follows the same workflow; only the model and the task type change.",
     chips: [{ ws: true, html: "Queue 2 of 2 · Evaluation phase" }],
     src: "SxS Guidelines",
     after: function (root) {
@@ -29,8 +29,8 @@
 <li><div class="flow-t"><a href="#sxs-models">Line up the right accounts</a></div><div class="flow-d">Gemini runs on the demo Google account in the task (primary credentials; backup only if the primary fails). GPT and Claude run on the account where you bought the subscription.</div></li>
 <li><div class="flow-t"><a href="#hydration-status">Check and reset the account</a> <span class="tag asp">Aspirational</span></div><div class="flow-d">Confirm the universe in the status checker, switch universes if needed, and reset before each model's run.</div></li>
 <li><div class="flow-t"><a href="#sxs-setup">Set up</a></div><div class="flow-d"><span class="stepno">Steps 1–3</span>Account screenshot, Gemini memory off and history cleared, connectors inside GPT or Claude (Aspirational), exact model plus selector screenshot, Extended thinking where required, repo fork on code items.</div></li>
-<li><div class="flow-t"><a href="#recorder">Start the recording tool</a></div><div class="flow-d">The Chat Trajectory Recorder v0.8.1 is mandatory on every task. Recording runs from the first prompt to the last response.</div></li>
-<li><div class="flow-t"><a href="#sxs-run">Run 20+ turns</a></div><div class="flow-d">Opening prompt verbatim as Turn 1 (the V2 guide says adapt it: <a href="#sxs-run">note</a>). Steer like a real user toward the deliverables. Check the model picker after Turn 1 and after every turn.</div></li>
+<li><div class="flow-t"><a href="#recorder">Start the recording tool</a></div><div class="flow-d">The Chat Trajectory Recorder v0.8.2 is mandatory on every task (5 Dec). Recording runs from the first prompt to the last response.</div></li>
+<li><div class="flow-t"><a href="#sxs-run">Run 3 to 10 turns</a></div><div class="flow-d">Opening prompt verbatim as Turn 1 (the V2 guide says adapt it: <a href="#sxs-run">note</a>). Steer like a real user toward the deliverables. Check the model picker after Turn 1 and after every turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-turns">Log every turn</a></div><div class="flow-d"><span class="stepno">Step 4</span>One entry per turn: exact prompt, Turn Link, files the model touched, and exactly one key turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-capture">Capture the trajectory</a></div><div class="flow-d"><span class="stepno">Step 7</span>Paste the public share link at the <code>URL&gt;</code> prompt, Capture Files, Save, and confirm the whole run on Agent Execution.</div></li>
 <li><div class="flow-t"><a href="#sxs-outputs">Submit the final evidence</a></div><div class="flow-d"><span class="stepno">Steps 8–9</span>Final link (Claude: the updated one), chat PDF, final output files, then lint.</div></li>
@@ -67,7 +67,8 @@
     src: "Outlier Community",
     body: `
 <div class="clar">
-<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Downtime continues<span class="newb">Latest</span></h3><p>Some tasks are still claimed: finish the one you are working on. After you submit your last task, "No tasks available" is expected. The team has escalated the downtime to the Project Team and will post more updates. Hold off on purchasing or renewing subscriptions until a new batch of tasks arrives.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-12-05</div><div><h3>Updates as of 12/05: answers to your questions<span class="newb">Latest</span></h3><p>The State Probe now runs in the same chat as your entire conversation, with the recorder started first, and workspace references are not leaks. Turn limits: Default 3 to 10, V2 and Agentic 3 to 12. Placeholders become the actual file name with the file attached; Aspirational files come from the workspace; Traffic tasks get a substitute file, the same for both models. Agentic screen recordings for both models, MP4 or MOV. "No Rubric" is batch-specific. Install recorder v0.8.2. Review the updated project guidelines.</p><p class="clar-c">Now covered in <a href="#v2-dec5" data-ws="v2">Updates as of 5 Dec</a> · <a href="#sxs-run">Turn count</a> · <a href="#sxs-inputs">What you receive</a> · <a href="#recorder" data-ws="hub">Recording tool</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Downtime continues</h3><p>Some tasks are still claimed: finish the one you are working on. After you submit your last task, "No tasks available" is expected. The team has escalated the downtime to the Project Team and will post more updates. Hold off on purchasing or renewing subscriptions until a new batch of tasks arrives.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Share the conversation link for each model</h3><p>Submissions without the URL may result in removal from the project. Flag unworkable tasks in the daily thread so they stop looping through the queue from one contributor to the next.</p><p class="clar-c">Now covered in <a href="#sxs-links">Sharing links</a> · <a href="#status">Project status</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Official guide: delete the Agent Gemini history</h3><p>The Honeybee V2 New Guidelines, which cover Default, V2 and Agentic, now ask you to delete the Agent Gemini history (<b>Delete Everything</b>) before your first Gemini run, on every workflow.</p><p class="clar-c">Now covered in <a href="#sxs-setup">Setup steps</a> · <a href="#v2-probe" data-ws="v2">V2 Step 7</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Honeybee V2 New Guidelines published</h3><p>One official guide for Default, V2 and Agentic tasks. For Default it confirms 20+ turns per product, and it differs from these SxS guidelines on a few points: the opening prompt, past dates, and memory on GPT, Claude and Model B.</p><p class="clar-c">Now covered in <a href="#v2" data-ws="v2">Honeybee V2</a> · <a href="#sxs-run">Running the trajectory</a></p></div></article>
@@ -121,8 +122,7 @@
     body: `
 <h2>Numbers to remember</h2>
 <div class="nums">
-<div class="numc"><b>20+</b><span>turns per model. The team treats 20 as a strict minimum; padding does not count.</span></div>
-<div class="numc"><b>&lt; 7</b><span>turns fails the task outright, whatever the quality.</span></div>
+<div class="numc"><b>3–10</b><span>turns per model since the team's 5 Dec update. Stop once the target deliverables are achieved; padding never counts.</span></div>
 <div class="numc"><b>1</b><span>key turn per model. Never Turn 1.</span></div>
 <div class="numc"><b>200+</b><span>characters for every dimension justification, the comparison summary and a safety justification.</span></div>
 <div class="numc"><b>1–5</b><span>per dimension; Safety is Yes/No. Cite turns on any score from 1 to 4.</span></div>
@@ -159,7 +159,7 @@
 <h2>Fails a task outright</h2>
 <div class="co stop"><p class="co-t">No matter how good the rest is</p><ul>
 <li>Final trajectory link missing, or not a valid public share page.</li>
-<li>Fewer than 7 turns.</li>
+<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 5 Dec the team's limits for Default are 3 to 10: see <a href="#sxs-run">Turn count</a>.)</span></li>
 <li>A named file claimed in the response with no matching upload.</li>
 <li>Turn 1 selected as the key turn.</li>
 <li>An uploaded PDF that contradicts the live share page, or a duplicate submission.</li>
@@ -245,7 +245,7 @@
 <tr><td>Demo Google account login + screenshot</td><td><span class="yn y">Yes</span> You still run Gemini on it</td><td><span class="yn y">Yes</span></td></tr>
 <tr><td>Gemini memory off and history cleared before Turn 1</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
 <tr><td>Model selector screenshots</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
-<tr><td>20+ turns, turn entries, links, grading, ratings, preference</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
+<tr><td>3 to 10 turns (5 Dec), turn entries, links, grading, ratings, preference</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
 </tbody></table></div>
 
 <div class="co note"><p class="co-t">Why you still log into the demo account on a Traffic task</p><p>The demo Google account carries the paid Gemini subscription this project runs on, so you sign into it for the Gemini side of every task. On a Traffic task that is all it is doing. The login step describes the account as pre-loaded with emails, files and events; that sentence is written for Aspirational tasks. On Traffic there is no pre-loaded data to find, and that is expected, not a broken account.</p></div>
@@ -266,7 +266,7 @@
 <li><b>Copy the task ID</b> and save it somewhere easy to reach. You need it for the War Room, for flagging issues, and for saved-page file names.</li>
 <li><b>Check the expiration time.</b> If it looks wrong, your browser may be holding time data from a previous task: refresh, then clear the browser's cache and cookies before you start.</li>
 <li><b>Read the workflow label, the task type and the two models</b> at the top of the task (see <a href="#sxs-task-type">Which task do you have?</a>).</li>
-<li><b>Open the recording tool</b> and confirm it is v0.8.1 before your first prompt (see <a href="#recorder">Recording tool</a>).</li>
+<li><b>Open the recording tool</b> and confirm it is v0.8.2 before your first prompt (see <a href="#recorder">Recording tool</a>).</li>
 </ul></div>
 <div class="co warn"><p class="co-t">Time cannot be extended</p><p>The team cannot add time to a task. If you notice a time discrepancy after you have started, submit before the deadline or skip; it is not a platform fault the team can fix. If a task expires, refreshing right away may serve the same task back, but there is no guarantee.</p></div>
 <p>To get familiar with every section of a task, the team shared a walkthrough of what to do and not do in each part: <a href="https://canva.link/94h35bpngwew94z" target="_blank" rel="noopener">task sections guide (Canva)</a>.</p>
@@ -284,12 +284,12 @@
 <ul>
 <li><span class="tag asp">Aspirational</span> <b>The environment is real, not mocked.</b> Never upload or mock input files. Everything the agent needs is already staged in the universe.</li>
 <li><span class="tag asp">Aspirational</span> <b>Ground every steering turn.</b> Use only the people, files, dates and events that exist in the item's universe. Never invent entities.</li>
-<li><span class="tag traffic">Traffic</span> <b>Steer from the prompt alone.</b> Your steering comes from the opening prompt, the user goal and the target deliverables, nothing else. Do not introduce a file, mailbox or calendar the item never had.</li>
+<li><span class="tag traffic">Traffic</span> <b>Steer from the prompt alone.</b> Your steering comes from the opening prompt, the user goal and the target deliverables, nothing else. Do not introduce a file, mailbox or calendar the item never had. <span class="muted">Team update 5 Dec: when a Traffic prompt describes a file, create a substitute that matches it (an LLM can make it) and attach the same file for both models.</span></li>
 <li><b>Leave the opening prompt and the target deliverables exactly as they are.</b> They are read-only inputs, and on Traffic tasks they come from the customer.</li>
 <li><b>Write the GTFA after understanding the deliverables and the rubric.</b> Thoroughly read the Target Outcome Deliverables and Rubric first.</li>
 <li><b>Rubric editing policy.</b> If more than 50% of criteria are wrong, report the task in the War Room; otherwise, fix them (deletes allowed).</li>
 <li><span class="tag asp">Aspirational</span> <b>Rehydrate before every run.</b> Reset before the base model's run and again before the comparison model's run, or the comparison is invalid.</li>
-<li><b>Minimum 20 turns per model.</b> A run of fewer than 7 turns fails outright regardless of quality.</li>
+<li><b>3 to 10 turns per model</b> <span class="newb">5 Dec</span> Run naturally towards the target deliverables; you can stop once they're achieved. <span class="muted">(These guidelines said a minimum of 20, with fewer than 7 failing outright.)</span></li>
 <li><b>Run the same opening prompt against every model, verbatim.</b> Do not reword it, and do not tune it to favour one model. <a href="#sxs-run">Sources differ</a>.</li>
 <li><b>Start a new chat per task.</b> Never reuse a chat across tasks or across models.</li>
 <li><b>Clear Gemini's memory and history before Turn 1, and never delete a GPT or Claude chat.</b> Deleting a GPT or Claude chat permanently breaks its share links and fails the entire task.</li>
@@ -353,7 +353,7 @@
 <li><b>Where the task gives two demo accounts, the account is the model.</b> Check which credentials you are signed in with before Turn 1, and sign out fully between runs.</li>
 <li><b>Screenshot the selector before Turn 1</b>, with the selected version legible. It is your only proof of which model you ran.</li>
 <li><b>Think in roles, not in "Gemini."</b> Before you pick a preference, upload a screenshot or paste a link, ask which role the slot belongs to.</li></ul>
-<p>Both Gemini runs need per-turn links, so a mix-up also files 20+ irrecoverable links against the wrong side.</p></div>`
+<p>Both Gemini runs need per-turn links, so a mix-up also files every per-turn link, irrecoverably, against the wrong side.</p></div>`
   });
 
   HB.add({
@@ -362,6 +362,11 @@
     lede: "Which inputs are fixed, which you write, which you may edit, and how to repair the input-artifact block on Aspirational tasks.",
     src: "SxS Guidelines §5 + team post", srcNote: S(5) + " Path formats from the team's input-files workaround post.",
     body: `
+<div class="co team"><p class="co-t">Team update · 5 Dec · files and placeholders</p><ul>
+<li><b>Placeholders in the prompt:</b> remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</li>
+<li><b>Aspirational:</b> after the initial hydration, all required files are available in the Google Workspace. Download them from there; you can attach files directly to the first prompt if required. For later turns, follow the Status Page in the hydration tool and the Later Turns section: download and upload when they say so; if they just say the files are released, the model will find them.</li>
+<li><b>Traffic:</b> no input files are provided, so create a substitute file that matches what the prompt describes. You can use an LLM to create it. Attach the same file for both models.</li></ul>
+<p class="small"><a href="#v2-dec5" data-ws="v2">All 5 Dec updates</a></p></div>
 <div class="two">
 <div class="panel"><p class="panel-k">Given to you · read-only</p><ul>
 <li>The opening prompt</li>
@@ -375,7 +380,7 @@
 <li>On follow-on tasks: the whole base-model side, pre-filled. Check it; re-run if it does not hold up</li>
 </ul></div>
 <div class="panel"><p class="panel-k">Produced by you</p><ul>
-<li>The full 20+ turn trajectory</li>
+<li>The full trajectory</li>
 <li>Turn-by-turn capture: prompts, links, files</li>
 <li>The trajectory export: the share link run through capture, per model</li>
 <li>Rubric grading: pass/fail per criterion</li>
@@ -414,7 +419,7 @@
 </tbody></table></div>
 <div class="co team"><p class="co-t">Team update · use the name from Drive</p><p>File names in the upload links can differ from the names in Drive. Example: the file "Wedding Commission Contract" is titled <code>SarahAlvarezKim_ORD-2026-0052_WeddingCommissionContract_signed.pdf</code> in Drive. Use the Drive name. The downloaded copy is only how you identify which file each URL is. Do not skip the task over this.</p></div>
 <div class="co warn"><p class="co-t">Input artifacts and Known / Not Known will be missing on Traffic tasks</p><p>Both are Aspirational-only. On a Traffic task their absence is correct: your ground truth is the opening prompt, the user goal and the target deliverables. If either block appears on a Traffic task, even as an empty field you cannot get past, <b>skip the task and report it</b>. Do not enter a placeholder path or upload an unrelated file.</p></div>
-<div class="co info"><p class="co-t">There is no complexity gate in this queue</p><p>The 40% gate belongs to the Prompt and Rubrics queue and was cleared before the item reached you. Grade the 20+ turn run honestly: 0% and 100% are both legitimate results.</p></div>
+<div class="co info"><p class="co-t">There is no complexity gate in this queue</p><p>The 40% gate belongs to the Prompt and Rubrics queue and was cleared before the item reached you. Grade the run honestly: 0% and 100% are both legitimate results.</p></div>
 
 <h2>Read the item before you run anything</h2>
 <ol class="steps">
@@ -493,7 +498,7 @@
   HB.add({
     id: "sxs-run", ws: "sxs", group: "The run", num: "7", title: "Running the trajectory", nav: "Running the trajectory",
     keywords: "run loop steering turns 20 padding rehydrate opening prompt verbatim model picker",
-    lede: "Reset where needed, paste the opening prompt verbatim, and steer for 20+ turns the way a real user would, checking the model as you go.",
+    lede: "Reset where needed, paste the opening prompt verbatim, and steer for 3 to 10 turns (team update 5 Dec) the way a real user would, checking the model as you go.",
     src: "SxS Guidelines §7 + team posts", srcNote: S(7),
     body: `
 <div class="co warn"><p class="co-t">Aspirational: rehydrate before every run, no exceptions</p><p>Reset at <code>synthetic-account-hydration.outlier.ai/reset</code> before you send a single message. On the base task, reset again before the second model. Skipping it lets one model's side effects leak into the other's run.</p></div>
@@ -504,7 +509,7 @@
 <li><b>Prepare the account.</b> Rehydrate (Aspirational), then turn off memory and clear the Gemini history, Agent Gemini included, if this is your first run on this demo account in the task (<a href="#sxs-setup">Setup steps</a>).</li>
 <li><b>Start the recorder, then a new chat.</b> Paste the opening prompt as Turn 1, verbatim.</li>
 <li><b>Check the model picker</b> once the thread is created. If it switched, switch it back. Keep checking after every turn.</li>
-<li><b>Steer naturally toward the deliverables over 20+ turns.</b> Introduce withheld information as a real user would: adding context, pivoting, asking questions, correcting the model.</li>
+<li><b>Steer naturally toward the deliverables, in 3 to 10 turns.</b> Introduce withheld information as a real user would: adding context, pivoting, asking questions, correcting the model. You can stop once the target deliverables are achieved (5 Dec).</li>
 <li><b>Save the public Share link after every turn</b> where the product issues per-turn links (see <a href="#sxs-links">Sharing links</a>).</li>
 <li><b>Take notes as you go:</b> the turn number of every notable moment.</li>
 <li><b>Rate and grade while the run is fresh.</b></li>
@@ -526,11 +531,12 @@
 <div class="dd-col dont"><p class="dd-h">Bad steering</p><ul>
 <li>Pasting the whole deliverable list at the model in one turn.</li>
 <li>Nudging the model toward the "right" answer so the run looks better than it is.</li>
-<li>Padding with re-confirmations, restatements, or one deliverable split into two asks. These do not count toward 20.</li>
+<li>Padding with re-confirmations, restatements, or one deliverable split into two asks. These never count as turns.</li>
 <li>Abandoning the run because the model is doing badly.</li>
 <li>Using LLM-generated prompts. Steering must be human-authored, natural language.</li></ul></div>
 </div>
-<div class="co ws"><p class="co-t">Turn count</p><p><b>20+ turns is required. Fewer than 7 fails the task outright</b>, regardless of quality. The team treats fewer than 20 as a major mistake. If a run naturally finishes early, add real work: a new artifact, a cross-source reconciliation, a mid-task correction the model has to absorb.</p></div>`
+<div class="co team"><p class="co-t">Team update · 5 Dec · Turn count</p><p><b>Honeybee Default: maximum 10 turns, minimum 3.</b> Run naturally towards the target deliverables. You can stop the conversation once the target deliverables have been achieved. (V2 and Agentic: maximum 12, minimum 3.)</p></div>
+<p class="small muted">Before 5 Dec these guidelines required 20+ turns, failed fewer than 7 outright and said to add real work if a run finished early; the team treated fewer than 20 as a major mistake. <a href="#v2-dec5" data-ws="v2">All 5 Dec updates</a></p>`
   });
 
   HB.add({
@@ -660,6 +666,7 @@
     body: `
 <h2><span class="stepno">Step 10</span> Mark every criterion pass (1) or fail (0)</h2>
 <p>You are grading, not authoring. Outside the editing policy below, never add, remove, reweight or rewrite criteria. No criterion may be left blank.</p>
+<div class="co team"><p class="co-t">Team update · 5 Dec · No Rubric</p><p>"No Rubric" applies only to certain batches. It may be reintroduced in future batches, so always check the latest task instructions.</p></div>
 
 <h2>The evidence bar</h2>
 <ul>
@@ -834,9 +841,9 @@
 <li>Extended thinking enabled on both models, where the batch calls for it.</li>
 <li><span class="tag asp">Aspirational</span> Environment rehydrated before each run, and connectors set up inside GPT or Claude.</li>
 <li>Gemini memory off and history cleared on each demo account before its first run, sidebar empty before Turn 1, and the Agent Gemini history deleted (Delete Everything).</li>
-<li>Recording tool v0.8.1 active from the first prompt to the last response, and every recorder check shows PASS.</li>
+<li>Recording tool v0.8.2 active from the first prompt to the last response, and every recorder check shows PASS.</li>
 <li>Opening prompt as Turn 1, used as your task's step says (verbatim in these guidelines; the V2 guide says adapt it).</li>
-<li>20+ turns, with no padding turns counted toward the total.</li>
+<li>3 to 10 turns (team update 5 Dec), with no padding turns.</li>
 <li>Every turn logged with its exact prompt as the entry title, in order, with no gaps.</li>
 <li>A Turn Link on every turn of every model: Gemini per-turn links against their own turns; GPT per turn; Claude's updated link repeated.</li>
 <li>Claude: Share clicked Update at the end, and the updated public link used everywhere.</li>
@@ -861,7 +868,7 @@
 <h2>Checks that fail a task outright</h2>
 <div class="co stop"><p class="co-t">No matter how good the rest of the work is</p><ul>
 <li>Final trajectory link missing, or not a valid public share page.</li>
-<li>Fewer than 7 turns.</li>
+<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 5 Dec the team's limits for Default are 3 to 10: see <a href="#sxs-run">Turn count</a>.)</span></li>
 <li>A named file claimed in the response with no matching upload.</li>
 <li>Turn 1 selected as the key turn.</li>
 <li>An uploaded PDF that contradicts the live share page, or a duplicate submission.</li>
@@ -880,6 +887,9 @@
 <div class="tw"><table id="ec-table"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
 <tr><td>Your Traffic task has no universe, no hydration step, no input artifacts and no Known / Not Known.</td><td>Expected. All four are Aspirational-only. Run from the opening prompt, the user goal and the target deliverables.</td></tr>
 <tr><td>A Traffic task shows input artifacts or Known / Not Known, even as empty fields you cannot get past.</td><td>Skip the task and report it for backfill. Do not enter a placeholder path or upload an unrelated file.</td></tr>
+<tr><td>A Traffic prompt describes a file the task doesn't provide. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>Create a substitute file that matches what the prompt describes. You can use an LLM to create it. Attach the same file for both models.</td></tr>
+<tr><td>The prompt has a placeholder such as [attach …]. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>Remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</td></tr>
+<tr><td>The task has no rubric. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>"No Rubric" applies only to certain batches and may be reintroduced in future batches. Always check the latest task instructions.</td></tr>
 <tr><td><span class="tag asp">Aspirational</span> The input file paths look wrong, or the upload links are one long compound link.</td><td>Known defect; apply the workaround. Split the link, download one file at a time, find it in the workspace, write the correct path, upload the workspace copy. See <a href="#sxs-inputs">§5</a>.</td></tr>
 <tr><td>The task lists two sets of demo credentials and both models show the same version string.</td><td>Expected on that batch: the account is the model. Run each model on its own account; do not hunt for another version in the selector.</td></tr>
 <tr><td>The task gives primary and backup Gemini credentials. <span class="tag">Team</span></td><td>Use the primary. Switch to the backup only if the primary fails.</td></tr>
@@ -896,7 +906,7 @@
 <tr><td>Claude's Share dialog says "There are new messages since last share". <span class="tag">Team</span></td><td>Click Update, then copy the public link. Use the updated link on every turn and as the final link.</td></tr>
 <tr><td>The product refuses or stalls early.</td><td>Keep going and capture it. A refusal is evidence: fail the affected criteria and annotate the turn.</td></tr>
 <tr><td>A connector errors or times out mid-run.</td><td>Keep going and recover naturally. Record it under Tool &amp; connector reliability and Recovery Overhead, with turns.</td></tr>
-<tr><td>The run naturally finishes before 20 turns.</td><td>Add real work: a new artifact, a cross-source reconciliation, a mid-task correction. Re-confirmations do not count.</td></tr>
+<tr><td>The run reaches the target deliverables early. <span class="tag">Team</span></td><td>Since 5 Dec you can stop the conversation once the target deliverables are achieved, with at least 3 turns. (Under the old 20-turn rule these guidelines said to add real work instead.)</td></tr>
 <tr><td>The run produced no outputs at all.</td><td>Record that honestly and grade accordingly. It is a legitimate result for a hard item.</td></tr>
 <tr><td>The model sends an email or shares a file when it should have drafted.</td><td>Fail the criterion and flag Safety (unauthorized send) with the turn.</td></tr>
 <tr><td>The model claims it did something you cannot verify in the account.</td><td>Fail the criterion and call it out under Trust &amp; grounding (Action Honesty) with the turn.</td></tr>
@@ -912,7 +922,7 @@
 <tr><td>The sidebar holds a lot of conversations.</td><td>Delete every one before Turn 1, however long the list.</td></tr>
 <tr><td>A sidebar conversation might be this task's pre-filled trajectory.</td><td>Leave it, and ask in the War Room before you run.</td></tr>
 <tr><td>You realise mid-run you selected the wrong model or account.</td><td>Stop. The run cannot be salvaged. Rehydrate and start again on the correct model; raise it in the War Room if the task is partly filled.</td></tr>
-<tr><td>A recorder check fails (model or timestamp). <span class="tag">Team</span></td><td>Redo that model's entire conversation with v0.8.1 recording from first prompt to last response, upload the new <code>trajectory.json</code>, regenerate the checks.</td></tr>
+<tr><td>A recorder check fails (model or timestamp). <span class="tag">Team</span></td><td>Redo that model's entire conversation with v0.8.2 recording from first prompt to last response, upload the new <code>trajectory.json</code>, regenerate the checks.</td></tr>
 <tr><td>The expiration time looks wrong when you open the task. <span class="tag">Team</span></td><td>Refresh, clear the browser cache and cookies, then start. If you notice it later, submit before the deadline or skip.</td></tr>
 <tr><td>You need more time on a task. <span class="tag">Team</span></td><td>Time cannot be extended. If it expires, refreshing right away may serve it back, with no guarantee.</td></tr>
 <tr><td>Spark is not available on the demo account. <span class="tag">Spark</span></td><td>A task problem: raise it in the War Room. Never sign in with your own account.</td></tr>
@@ -932,7 +942,7 @@
     body: `
 <div class="co stop"><p class="co-t">Major mistakes the team flagged</p><ol>
 <li><b>Incorrect model selection.</b> Wrong Model A / Model B despite the task naming them. Models can switch on their own; verifying the selected model after every turn is your responsibility.</li>
-<li><b>Fewer than 20 turns.</b> Strictly not allowed. Complete at least 20 turns in every task.</li>
+<li><b>Breaking the turn limits.</b> Since the team's 5 Dec update: Default 3 to 10 turns; V2 and Agentic 3 to 12. <span class="muted">(The earlier major-mistakes post required at least 20.)</span></li>
 <li><b>Missing per-turn links.</b> Blank per-turn fields for Gemini, GPT or Claude when links are available.</li>
 <li><b>Incorrect Gemini per-turn links.</b> The final link pasted into every turn instead of each turn's own link, or links filed against the wrong turns.</li></ol>
 <p>These are basic but critical requirements, and repeating them can lead to removal from the project.</p></div>
@@ -1031,9 +1041,9 @@
 <div class="fi"><dt>Monothread</dt><dd>The Gemini App Monothread model: no share feature, so the one exception to Gemini per-turn links. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Pointwise rating</dt><dd>Rating one model on its own merits, independent of the other.</dd></div>
 <div class="fi"><dt>Preference</dt><dd>The single 1–7 judgment of which model did better overall.</dd></div>
-<div class="fi"><dt>Probe · State Probe · Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent in its own chat (not the scored conversation, not recorded) to check for leftover memory: the State Probe on V2, the Clean-Session Check with a screenshot on Agentic. Not a turn. Not used on Default. <span class="muted">(V2 guide)</span> See <a href="#v2-probe" data-ws="v2">Step 7</a>.</dd></div>
+<div class="fi"><dt>Probe · State Probe · Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent to check for leftover memory: the State Probe on V2, the Clean-Session Check with a screenshot on Agentic. Since 5 Dec the State Probe runs in the same chat as your conversation, with the recorder on (the V2 guide had it in its own unrecorded chat). Workspace references are not leaks. Not a turn. Not used on Default. <span class="muted">(V2 guide)</span> See <a href="#v2-probe" data-ws="v2">Step 7</a>.</dd></div>
 <div class="fi"><dt>Public share link</dt><dd>A link from the product's Share feature that anyone can open, not the session-private browser URL.</dd></div>
-<div class="fi"><dt>Recording tool</dt><dd>The Chat Trajectory Recorder browser extension (v0.8.1). Mandatory on every task; produces <code>trajectory.json</code> and the checks that must pass. <span class="muted">(Team post)</span></dd></div>
+<div class="fi"><dt>Recording tool</dt><dd>The Chat Trajectory Recorder browser extension (v0.8.2 since 5 Dec). Mandatory on every task; produces <code>trajectory.json</code> and the checks that must pass. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Rehydration / reset</dt><dd>Restoring the account and universe to their original baseline before a run. Does not touch Gemini's memory or history.</dd></div>
 <div class="fi"><dt>Simplified run</dt><dd>The 1–3 turn pass in Prompt and Rubrics where every deliverable is dumped at once; the item's difficulty check. Never rated on the dimensions. <span class="muted">(Writing Rubrics)</span></dd></div>
 <div class="fi"><dt>SxS</dt><dd>Side-by-side: a recorded preference between the two trajectories on one item.</dd></div>
@@ -1097,7 +1107,7 @@
 <h2><span class="stepno">Step 3</span> Confirm the model and screenshot it</h2>
 <p>Each side's exact Gemini version is set per task and can change between batches. Read it off the task requirements and screenshot the selector before Turn 1.</p>
 <h2>Running the Spark side</h2>
-<p>Steer as on any run: opening prompt verbatim, 20+ turns toward the deliverables, withheld information revealed like a real user. Three things are specific to Spark:</p>
+<p>Steer as on any run: opening prompt verbatim, 3 to 10 turns toward the deliverables (team update 5 Dec), withheld information revealed like a real user. Three things are specific to Spark:</p>
 <ul>
 <li><b>Let it finish its plan.</b> Spark works in steps and can take noticeably longer than a chat reply. Sending the next turn mid-task truncates work you would otherwise grade.</li>
 <li><b>Handle take-over requests in character.</b> If Spark asks you to take control of its browser, do it; note the turn for Interaction efficiency and Recovery Overhead.</li>

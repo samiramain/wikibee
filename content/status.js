@@ -13,5 +13,5 @@ HB.status = {
   asOf: "2026-11-30",
   thread: "https://community.outlier.ai/t/daily-issues-thread-november-30-2026/2986301",
   threadDate: "2026-11-30",
-  updated: "2026-12-01"
+  updated: "2026-12-05"
 };

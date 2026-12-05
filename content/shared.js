@@ -49,7 +49,7 @@
     id: "hydration-status", ws: "shared", group: "Account Hydration", title: "Status checker & switching universes", nav: "Status checker", badge: "new",
     keywords: "status checker /status switch universes select your task later turns which task are you working on mid hydration error empty account manual wipe v2 rehydration release download later-turn files",
     lede: "Before an Aspirational task, check which universe the account is on. Reset if it is right; switch if it is wrong; set up from scratch if the checker shows an error.",
-    src: "Team posts", srcNote: "From the team's hydration FAQ and the 'Match your prompt: select your task' post (Nov 2026). The V2 later-turn files section is from the Honeybee V2 New Guidelines (2026-11-30), Step 4.",
+    src: "Team posts", srcNote: "From the team's hydration FAQ and the 'Match your prompt: select your task' post (Nov 2026). The V2 later-turn files section is from the Honeybee V2 New Guidelines (2026-11-30), Step 4, and the team's Updates as of 12/05 post (2026-12-05).",
     body: `
 <h2>Step 1: check the account</h2>
 <p>Copy the address you are about to use (the task's demo account for Gemini, or your subscription account for GPT and Claude) and paste it into the status checker. It shows the current state and the universe assigned to the account.</p>
@@ -83,6 +83,7 @@
 <tr><td>you to attach them</td><td><b>Download</b> the files and upload them into the chat yourself.</td></tr>
 </tbody></table></div>
 <p>Input Context says which files each turn needs. On mid-hydration universes, pick your task first (above).</p>
+<div class="co team"><p class="co-t">Team update · 5 Dec · input files</p><p>After the initial hydration, all required files are available in the Google Workspace: download them from there, and attach files directly to the first prompt if required. For later turns, follow this Status Page and the Later Turns section. If they tell you to download a file and upload it to the chat, do so. If they just say the files are released, the model will be able to locate them: no need to attach.</p></div>
 <figure class="shot"><img src="img/hyd-status-later-turns.webp" alt="The hydration tool's Status page: turns 4 to 10 are left; release turns 5, 6 and 9 into the account and download the files for turns 4, 7, 8 and 10; the workspace is ready; Turn 2 items are released" width="1261" height="799" loading="lazy"><figcaption><b>The Status page on a V2 task:</b> which turns to <i>Release</i>, and which to download and attach. Demo address blacked out.</figcaption></figure>
 <p class="small">The guide's video on rehydrating V2 tasks is in the required pre-task step of V2 tasks and in the Honeybee Outlier Community channel. <a href="#v2-step-accounts" data-ws="v2">V2 Step 4</a>.</p>
 
@@ -373,7 +374,7 @@
 <h2>Where the rubric sits in the pipeline</h2>
 <div class="tw"><table class="plain"><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody>
 <tr><td><b>Prompt and Rubrics</b><br><span class="muted small">The rubric author</span></td><td>Define the intent and opening prompt, work the task live on more than one model, fix the target outcome, write the rubric. The rubric is independently reviewed.</td></tr>
-<tr><td><b>Honeybee SxS</b><br><span class="muted small">Someone else</span></td><td>Runs each product for 20+ turns, rates the dimensions, scores the rubric against every run, records a preference.</td></tr>
+<tr><td><b>Honeybee SxS</b><br><span class="muted small">Someone else</span></td><td>Runs each product for a set number of turns (3 to 10 on Default since the team's 5 Dec update), rates the dimensions, scores the rubric against every run, records a preference.</td></tr>
 </tbody></table></div>
 <div class="co ws"><p class="co-t">The grader never saw the author's reasoning</p><p>A criterion cannot lean on anything that stayed in the author's head. If you cannot say where a number came from, neither can they.</p></div>
 
