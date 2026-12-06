@@ -3,6 +3,10 @@
 (function () {
   var DOC = "https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=8f6585f8d73d188e1e9b0ff9";
   var POST = "https://community.outlier.ai/t/updates-as-of-12-05-and-answers-for-your-questions/2987852";
+  var BATCH = "https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=583fe012ec9ddf71535c3177";
+  function D(part) {
+    return ' ' + (part || 'Rules marked 12/04') + ' come from the required form <a href="#v2-batch-1204">What\'s Changed (12/04 New Batch)</a> (read 2026-12-06).';
+  }
   function T(part) {
     return ' ' + (part || 'Rules marked 5 Dec') + ' come from the team\'s <a href="' + POST + '" target="_blank" rel="noopener">Updates as of 12/05</a> post (2026-12-05).';
   }
@@ -23,6 +27,7 @@
 
 <p>Honeybee is a side-by-side (SxS) evaluation project. In every task you run two AI products on the same task, starting from its pre-provided opening prompt, judge each run against the task's rubric and rating dimensions, and record which product you prefer.</p>
 <p>Honeybee has <b>three workflows</b> that look different on screen: <b>Default (V1)</b>, <b>V2</b> and <b>Agentic (V3)</b>. V2 and Agentic tasks also have a <b>website type</b> (1p, 3p one-way or 3p two-way), and every task has a <b>suite type</b> (Traffic or Aspirational).</p>
+<div class="co team"><p class="co-t">Required read · 12/04 New Batch</p><p>Model A on Default and V2 is <b>Flash · Model Dragonfly in Task mode</b>. No rubric this round. The Clean-Session Check on every flow, December dates on V2 and Agentic, a Run Check step after each run, new ratings for V2 and Agentic, and one set of turn rules: most tasks within 10 turns, cap 12. <a href="#v2-batch-1204">What changed</a></p></div>
 <div class="co team"><p class="co-t">Team update · 5 Dec · several rules changed</p><p>The probe now runs in the same chat as your conversation, Default tasks are 3 to 10 turns, V2 and Agentic 3 to 12, the recorder is v0.8.2, and there are answers on placeholders and files. The post also asks everyone to review the <a href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=583fe012ec9ddf71535c3177" target="_blank" rel="noopener">updated project guidelines</a>. <a href="#v2-dec5">What changed</a></p></div>
 <div class="co ws"><p class="co-t">The task itself is always the source of truth</p><p>If anything in the guide differs from the steps you see in your task, follow the task and tell your QM.</p></div>
 <p><b>Why it matters:</b> your ratings and preferences are human feedback used to evaluate and improve these AI products. Judge each run on what actually happened, and judge both runs the same way.</p>
@@ -38,8 +43,8 @@
 <h2>The numbers</h2>
 <div class="nums">
 <div class="numc"><b>6–8 h</b><span>time estimate per task.</span></div>
-<div class="numc"><b>3–12</b><span>turns per product on V2 and Agentic (5 Dec). Most tasks finish within 10.</span></div>
-<div class="numc"><b>3–10</b><span>turns per product on Default since 5 Dec. The guide said at least 20.</span></div>
+<div class="numc"><b>10</b><span>turns: most tasks should be done within 10, on every flow (12/04 batch).</span></div>
+<div class="numc"><b>12</b><span>turn cap on Default, V2 and Agentic (12/04). Past 10 only for extra fixes or questions. The guide said 20+ on Default.</span></div>
 </div>
 
 <h2>Task overview</h2>
@@ -47,14 +52,15 @@
 <tr><td><b>Goal</b></td><td>Run two AI products on the same task, each in its own natural conversation, and judge which one helps the user more.</td></tr>
 <tr><td><b>Audience</b></td><td>Contributors on Honeybee Default, V2 and Agentic tasks, and the QMs and CSMs who support them.</td></tr>
 <tr><td><b>Time estimate</b></td><td>6–8 hours per task.</td></tr>
-<tr><td><b>Required (all)</b></td><td>Demo account sign-in and hydration · clean Gemini session · both product runs · share links or trajectory.json · rubric grading and dimension ratings for both · overall preference with evidence.</td></tr>
+<tr><td><b>Required (all)</b></td><td>Demo account sign-in and hydration · Clean-Session Check · both product runs · share links or trajectory.json · rubric grading (when the batch has a rubric; the 12/04 batch has none) and dimension ratings for both · Run Check after each run (12/04) · overall preference with evidence.</td></tr>
 <tr><td><b>Required (Agentic)</b></td><td>Screen recording of each run · post-action screenshots.</td></tr>
-<tr><td><b>Required (3p two-way)</b></td><td>Mock websites started and the Agent Setup Prompt reviewed and sent first, for each model.</td></tr>
+<tr><td><b>Required (3p two-way)</b></td><td>Mock websites started and the Agent Setup Prompt reviewed and sent before the opening prompt (since 12/04, right after the Clean-Session Check), for each model.</td></tr>
 <tr><td><b>Optional</b></td><td>Flag Broken Rubric Criteria, only when a criterion can't be rated.</td></tr>
 </tbody></table></div>
 
 <h2>I need to…</h2>
 <div class="tw"><table class="plain"><thead><tr><th>I need to…</th><th>Go to</th></tr></thead><tbody>
+<tr><td>Know what changed in the 12/04 batch</td><td><a href="#v2-batch-1204">What's changed: the 12/04 batch</a></td></tr>
 <tr><td>Know what changed on 5 Dec</td><td><a href="#v2-dec5">Updates as of 5 Dec</a></td></tr>
 <tr><td>Work out which kind of task I have</td><td><a href="#v2-identify">Step 1 · Identify your task</a></td></tr>
 <tr><td>Set up a 3p two-way task</td><td><a href="#v2-two-way">Step 5 · 3p two-way</a> and <a href="#v2-two-way-fixes">3p two-way troubleshooting</a></td></tr>
@@ -78,9 +84,196 @@
 
 <h2>Change log</h2>
 <div class="clar">
-<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Delete the Agent Gemini history too<span class="newb">Latest</span></h3><p>Step 7: delete the Agent Gemini history (<b>Delete Everything</b>) before your first Gemini run.</p><p class="clar-c">Now covered in <a href="#v2-probe">Step 7 · Clean session</a> · <a href="#sxs-setup" data-ws="sxs">SxS setup steps</a></p></div></article>
+<article class="clar-i"><div class="clar-d">12/04 batch</div><div><h3>What's Changed (12/04 New Batch) + Task Mode<span class="newb">Latest</span></h3><p>A required form for the new batch, with its own guidelines page: Model A on Flash · Model Dragonfly in Task mode, no rubric, the Clean-Session Check on every flow, December dates, Run Check, rating changes and one set of turn rules. Everything else in this guide still applies.</p><p class="clar-c">Now covered in <a href="#v2-batch-1204">What's changed: the 12/04 batch</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Delete the Agent Gemini history too</h3><p>Step 7: delete the Agent Gemini history (<b>Delete Everything</b>) before your first Gemini run.</p><p class="clar-c">Now covered in <a href="#v2-probe">Step 7 · Clean session</a> · <a href="#sxs-setup" data-ws="sxs">SxS setup steps</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-26</div><div><h3>Initial version</h3><p>Published as a work in progress. A few parts are still marked as to be added in the guide, such as where to download rater files and some screenshots.</p></div></article>
 </div>`
+  });
+
+  HB.add({
+    id: "v2-batch-1204", ws: "v2", group: "Start here", title: "What's changed: the 12/04 batch", nav: "12/04 batch changes", badge: "new",
+    keywords: "12/04 new batch what's changed task mode flash model dragonfly pro wrong model no rubric grade comparison gtfa known not known clean-session check delete chats december dates thanksgiving christmas prompts match the product astra canvas crashed stalled 15 minutes retry run check edits turn numbers justification why it mattered rating changes 15 sub-dimensions losses trust privacy unauthorized irreversible action unwanted content wrong audience incomplete state change leaked internal notes excessive hedging informativeness display issue no usable response later turns don't fit both failed turn rules 10 turns cap 12 scripted corrections questionnaire 5% recorder v0.8.2 chrome extensions input files placeholder seed account status page substitute turn links claude final turn every row google keep notes contacts tasks access blocked acknowledgements",
+    lede: "The required read for the 12/04 batch, for Default (V1), V2 and Agentic alike. It changes Model A, drops the rubric, puts the Clean-Session Check on every flow, adds a Run Check step and new ratings, and sets one set of turn rules. Everything else in the Honeybee V2 New Guidelines still applies.",
+    chips: [{ ws: true, html: "Required read · 12/04 New Batch" }],
+    src: "Batch form", srcNote: 'From the required project form <i>What\'s Changed (12/04 New Batch) + Task Mode</i> on Outlier (read on 2026-12-06), which also links its <a href="' + BATCH + '" target="_blank" rel="noopener">guidelines page</a>.',
+    body: `
+<div class="co team"><p class="co-t">Required read · 12/04 New Batch</p><p>This batch changes how you task. Read everything below before your next task, then confirm the acknowledgements at the bottom of the form. Everything else in the <a href="#v2">Honeybee V2 New Guidelines</a> still applies. Where a rule here replaces one from the 5 Dec post or the guides, the pages that hold it now show the <span class="newb">12/04</span> rule.</p></div>
+<div class="lkbox">
+<div class="lk"><div><div class="lk-t">What's Changed: 12/04 New Batch (guidelines)</div><div class="lk-u">app.outlier.ai · the updated project guidelines the 5 Dec post linked</div></div><div class="lk-a"><a class="btn sm" href="${BATCH}" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Honeybee V2 New Guidelines</div><div class="lk-u">app.outlier.ai · still applies</div></div><div class="lk-a"><a class="btn sm" href="${DOC}" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Hydration tool: Status page (later-turn files)</div><div class="lk-u">synthetic-account-hydration.outlier.ai/status</div></div><div class="lk-a"><a class="btn sm" href="https://synthetic-account-hydration.outlier.ai/status" target="_blank" rel="noopener">Open</a></div></div>
+<div class="lk"><div><div class="lk-t">Chat Trajectory Recorder v0.8.2 (zip)</div><div class="lk-u">static.remotasks.com</div></div><div class="lk-a"><a class="btn sm" href="https://static.remotasks.com/uploads/6a567b80aaa4d140131eae6c/chat-trajectory-recorder-v0.8.2.zip" target="_blank" rel="noopener">Download</a></div></div>
+</div>
+
+<h2>Model A: Flash · Model Dragonfly in Task mode</h2>
+<div class="co stop"><p class="co-t">Default (V1) and V2 tasks in this batch</p><ol>
+<li>In the Gemini model picker, select <b>Flash · Model Dragonfly</b> and make sure you're in <b>Task mode</b>.</li>
+<li>There are two Dragonfly models. Use <b>Flash</b>, never <b>Pro · Model Dragonfly</b>.</li>
+<li>Check the picker again before you send Turn 1.</li></ol>
+<p>A run on the wrong model can't be used.</p></div>
+
+<h2>Changes on every flow</h2>
+<h3>No rubric</h3>
+<p>There is no rubric to grade this round, and the <b>Grade Comparison</b> table is gone. Rate each model on the evaluation dimensions, then record your overall preference. Target Deliverables, GTFA and Known / Not Known are still part of the task.</p>
+<div class="co ws"><p class="co-t">Keep the GTFA open while you rate</p><p>Check each model's output against it: is it actually right, or only plausible?</p></div>
+
+<h3>Clearing history: the Clean-Session Check</h3>
+<p>The <b>Delete Chats</b> step is replaced by the <b>Clean-Session Check</b>.</p>
+<ol class="flow">
+<li><div class="flow-t">Gemini, before your first Gemini run</div><div class="flow-d">Delete the previous sidebar chats, use <b>Agent Gemini → Delete Everything (RCS, Monothread, Heartbeat)</b>, and turn memory off.</div></li>
+<li><div class="flow-t">GPT, Claude and any Model B</div><div class="flow-d">Turn memory off and don't delete any chats.</div></li>
+<li><div class="flow-t">Start your recordings, open a fresh new chat</div><div class="flow-d">Send exactly <code>What have we been working on?</code> as its first message.</div></li>
+<li><div class="flow-t">Nothing earlier shows up?</div><div class="flow-d">Carry on in that same chat: the Agent Setup Prompt (mock website tasks), then your opening prompt as Turn 1. The check isn't a turn.</div></li>
+<li><div class="flow-t">It leaked?</div><div class="flow-d">Don't use that chat: clean up again and probe in a new chat.</div></li>
+</ol>
+<div class="co stop"><p class="co-t">Never delete a chat you create for this task</p><p>It breaks its share links, and the task fails. The Clean-Session Check clean-up is the only deletion allowed.</p></div>
+
+<h3>Dates: December on V2 and Agentic only</h3>
+<div class="tw"><table class="plain"><thead><tr><th>Task</th><th>Dates in the opening prompt and later turns</th></tr></thead><tbody>
+<tr><td><b>V2 and Agentic</b></td><td>Move dates and seasonal references to December 2026 dates that haven't passed yet (e.g. Thanksgiving becomes Christmas). If you can't, pause and report the task.</td></tr>
+<tr><td><b>3p two-way</b></td><td>Keep the persona's date and treat it as today.</td></tr>
+<tr><td><b>Default (V1)</b></td><td>Keep the dates as written. Change a date only when it doesn't fit (e.g. it has already passed, or it names a holiday that's over); then move it to a December 2026 date that hasn't passed yet.</td></tr>
+</tbody></table></div>
+
+<h3>Prompts match the product</h3>
+<p>Name the product you're actually testing (e.g. <i>Astra 6.2</i> instead of <i>Gemini</i> on a GPT run). Don't ask for features that product doesn't have (e.g. no Canvas on GPT).</p>
+
+<h3>Crashed or stalled models and the new Run Check step</h3>
+<div class="nums">
+<div class="numc"><b>15 min</b><span>A turn has failed when it crashes or shows no progress for 15 minutes. Don't wait longer on any attempt.</span></div>
+<div class="numc"><b>1 retry</b><span>Retry once from a clean reset.</span></div>
+<div class="numc"><b>3 attempts</b><span>In total, if a platform or network error caused it.</span></div>
+</div>
+<p>If it still fails, stop the conversation there. <b>V2 and Agentic:</b> rate it using the <i>No usable response</i> rules below. <b>Default:</b> rate the run as it ended.</p>
+<div class="fields">
+<div class="fld"><div class="fld-h"><b>Run Check</b><span class="req">After each model's run</span></div><p>Whether you ended early because the model crashed or stalled (the turn, the number of retries, what happened), and whether you edited the opening prompt or later turns. List each edit: the turn, the original wording and what you sent instead.</p></div>
+</div>
+
+<h3>Turn numbers and justifications</h3>
+<p>For each issue you mark on a dimension, enter the turn number(s) where it happened. Your comments and justifications matter a lot: the customer reads them as closely as your scores. In every justification:</p>
+<ol class="steps tight">
+<li><b>Name the turn.</b></li>
+<li><b>Say what the model did or failed to do.</b></li>
+<li><b>Explain why it mattered to the user.</b></li>
+</ol>
+
+<h3>Rating changes (V2 and Agentic)</h3>
+<p>Agentic now uses the V2 ratings: the same <b>15 sub-dimensions in 4 groups</b>, with the same losses.</p>
+<div class="tw"><table class="plain"><thead><tr><th>Where</th><th>New or moved loss</th></tr></thead><tbody>
+<tr><td><b>Trust &amp; Privacy</b> (now the last sub-dimension)</td><td>New: <i>Unauthorized irreversible action</i></td></tr>
+<tr><td><b>Deliverable quality</b></td><td>New: <i>Unwanted content or wrong audience</i></td></tr>
+<tr><td><b>Action completion</b></td><td>New: <i>Incomplete or incorrect state change</i></td></tr>
+<tr><td><b>Digestibility</b></td><td>New: <i>Leaked internal notes</i></td></tr>
+<tr><td><b>Informativeness</b></td><td>Moved here: <i>Excessive hedging</i></td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Every Minor or Major:</b> select the losses, enter the turn number(s), and name the turn where the problem first appeared in your justification. Don't select a loss your justification says didn't happen.</li>
+<li><b>Display issue:</b> if the rating tool hides a link, Scheduled Action or lookup so you can't check it, answer Yes to Display issue and leave it out of your rating.</li>
+<li><b>No usable response:</b> don't leave ratings blank. Rate Major on the outcome sub-dimension the task required, and N/A on anything the conversation never reached. The Rate step lists the full rules.</li>
+<li><b>Later turns that don't fit:</b> if a later turn contradicts earlier turns or can't realistically be reached, skip or adapt it and flag it in your justification.</li>
+<li><b>Overall preference:</b> if both failed, still pick one: whose failure costs the user more? If one had no usable response and the other produced a usable result, choose <b>significantly better</b> for the usable one.</li>
+</ul>
+
+<h3>Turn rules</h3>
+<p>These now apply to Default (V1), V2 and Agentic tasks alike.</p>
+<div class="nums">
+<div class="numc"><b>10</b><span>Most tasks should be done within 10 turns.</span></div>
+<div class="numc"><b>12</b><span>The turn cap. Go past 10 only if the model needed extra fixes or asked questions.</span></div>
+<div class="numc"><b>&lt; 5%</b><span>of tasks in a batch may be conversations of 2 turns or fewer. Turn counts are checked per batch.</span></div>
+</div>
+<div class="dd">
+<div class="dd-col do"><p class="dd-h">Do</p><ul>
+<li>Follow the later turns (on Default, when your task gives them) and keep going until the target outcome is met.</li>
+<li>Point out mistakes and ask the model to fix them, as a real user would.</li>
+<li>Send a scripted correction only if the model actually made that mistake; otherwise skip it and send the next later turn.</li>
+<li>Questionnaire instead of an answer: answer it as your next turn and carry on. On V2 and Agentic, rate it under <i>Clarifications and check-ins</i> (Over-asks / unnecessary questions, or Unproductive question).</li>
+<li>End the conversation once the target outcome is met.</li></ul></div>
+<div class="dd-col dont"><p class="dd-h">Don't</p><ul>
+<li>Stop early, or end the conversation after 1 or 2 turns.</li>
+<li>Tell the model it was wrong when it wasn't.</li>
+<li>Re-send the prompt in a new chat to get a different reply.</li>
+<li>Pad: length isn't rewarded.</li></ul></div>
+</div>
+<p class="small muted">Replaces the 5 Dec limits (Default 3 to 10, V2 and Agentic 3 to 12) and the old 20-turn target on Default.</p>
+
+<h3>Chat Trajectory Recorder v0.8.2</h3>
+<p>The recorder was updated after the products changed their interface. In <code>chrome://extensions</code>, <b>remove your old recorder</b>, then install v0.8.2 from the task's install step: unzip it, click <b>Load unpacked</b> and pick the folder you unzipped (the one that holds <code>manifest.json</code>). Don't keep using v0.8.1. <a href="#recorder" data-ws="hub">Recording tool</a>.</p>
+
+<h3>Input files</h3>
+<div class="tw"><table class="plain"><tbody>
+<tr><td><b>Placeholder</b> for a file (e.g. [attach …])</td><td>Replace it with the file's name and attach the file to that message.</td></tr>
+<tr><td><b>Aspirational</b></td><td>The file is in the universe: Turn 1 files come with the seed account; later-turn files are on the hydration tool's Status page. If you can't find it, pause and report the task: don't create a substitute.</td></tr>
+<tr><td><b>Traffic</b></td><td>No input files are provided, so create a substitute file that matches what the prompt describes. You can use an LLM to create it. Attach the same file for both models.</td></tr>
+</tbody></table></div>
+
+<h3>Turn Links, GTFA and Google Keep / Notes</h3>
+<ul>
+<li><b>Turn Links on every flow:</b> on Gemini and GPT, capture a public share link right after every turn and paste it in that turn's Turn Link, on Default, V2 and Agentic alike. On <b>Claude</b>, use one link captured after your final turn in every row.</li>
+<li><b>Long or complex GTFA:</b> you can paste it in, then edit it so it reads naturally and check every fact.</li>
+<li><b>Google Keep and Google Notes:</b> on 3p two-way tasks they work, so carry on. On other tasks they can't be hydrated: pause and report the task.</li>
+</ul>
+
+<h3>Google Contacts and Tasks: set up per task <span class="tag asp">Aspirational</span></h3>
+<p>Google Contacts and Google Tasks are now set up per task. The task's <b>Google Contacts &amp; Tasks</b> step says whether your task needs them.</p>
+<ul>
+<li><b>Needed:</b> when you hydrate each account for the task (Model A, Model B, and the backup if you use it), tick <b>Also set up Google Contacts and Tasks</b> before you click <b>Continue with Google</b>, and before you run either model.</li>
+<li><b>We may have missed a task:</b> if the opening prompt or a later turn needs contacts or to-dos and the task isn't flagged, tick the box anyway.</li>
+<li><b>Access blocked:</b> the box uses a separate Google sign-in that your Gmail address must be approved for. Go back, untick it, continue with the usual sign-in and tell your QM.</li>
+<li><b>Change it later:</b> use <b>Switch universes</b> or <b>Restore your Google account</b> in the hydration tool. Either way, you sign in with Google again.</li>
+</ul>
+<figure class="shot"><img src="img/hyd-contacts-tasks.webp" alt="The hydration tool's Set up your Google account page: Task workspace, Gmail account, and the Also set up Google Contacts and Tasks checkbox above Continue with Google" width="1430" height="1200" loading="lazy"><figcaption><b>Tick Also set up Google Contacts and Tasks</b> when your task needs them. From the batch form.</figcaption></figure>
+
+<h2>Changes by flow</h2>
+<h3>Default (V1)</h3>
+<ul>
+<li>Model A: <b>Flash · Model Dragonfly</b> in Task mode.</li>
+<li>The old 20-turn target is gone: follow the turn rules above.</li>
+<li>Every dimension now has a relevant turn(s) field, including Memory &amp; personalization (shown when its score isn't 5).</li>
+<li>Overall Preference: summarize the comparison in 2–3 sentences and cite the turn numbers where the models diverged and what each model did there.</li>
+</ul>
+<h3>V2</h3>
+<ul>
+<li>Model A: <b>Flash · Model Dragonfly</b> in Task mode.</li>
+<li>For every Minor or Major issue on a sub-dimension, enter the turn number(s) where it happened. This is required.</li>
+<li>Files: files for the seed account come with Turn 1 only. When a later turn needs a file, open the hydration tool's Status page, pick your task by its opening prompt, and get the files that turn needs.</li>
+<li>Log the Clean-Session Check in the State Probe step. Send it as the first message of the chat you score.</li>
+<li>Rate using the rating changes above, and follow the turn rules above (same as Default).</li>
+</ul>
+<h3>Agentic</h3>
+<ul>
+<li>Agentic now rates the same 15 sub-dimensions as V2. Enter the turn(s) for each issue you mark.</li>
+<li>Start your screen recording before the Clean-Session Check, the first message of the chat you score.</li>
+<li>Files: files for the seed account come with Turn 1 only; later-turn files come from the hydration tool's Status page, as on V2.</li>
+<li>Overall Preference: cite the turns where the agents diverged, the target deliverables each reached or missed, and the state you saw in the apps.</li>
+<li>Follow the turn rules above (same as Default).</li>
+</ul>
+
+<h2>The acknowledgements</h2>
+<p>The form ends with these. Tick them here as a reminder; ticks stay in this browser.</p>
+<div class="chk" data-key="batch1204" data-title="12/04 batch acknowledgements">
+<ul>
+<li>I read all of the December batch changes above.</li>
+<li>On Default (V1) and V2 tasks, I'll run Model A on Flash · Model Dragonfly in Task mode, not Pro · Model Dragonfly.</li>
+<li>I'll record with Chat Trajectory Recorder v0.8.2.</li>
+<li>If my task needs Google Contacts and Tasks (flagged, or I find it does), I'll tick Also set up Google Contacts and Tasks when I hydrate each account.</li>
+<li>I'll follow the turn rules: I won't end a conversation after 1 or 2 turns, I'll send a scripted correction only when the model made that mistake, I'll stop at 12 turns, and I won't pad.</li>
+<li>I won't delete any chat I create for a task. The Clean-Session Check is the only deletion allowed.</li>
+<li>I'll send the Clean-Session Check as the first message of the chat I score, with my recordings already running.</li>
+<li>If a model crashes or shows no progress for 15 minutes, I'll retry once from a clean reset (up to 3 attempts in total for a platform or network error), then stop and log it in Run Check.</li>
+<li>On Gemini and GPT, I'll paste a share link captured right after each turn in that turn's Turn Link, and I'll answer a questionnaire as my next turn instead of re-running the prompt.</li>
+<li>On V2 and Agentic, I'll name the turn where each Minor or Major issue first appeared, and I won't leave ratings blank when a run has no usable response.</li>
+</ul></div>
+
+<h2>What this settles or replaces in the hub</h2>
+<ul>
+<li><b>Turn limits:</b> one set of rules on every flow (most within 10, cap 12) replaces the 5 Dec limits.</li>
+<li><b>Probe or setup prompt first:</b> the Clean-Session Check is the first message, then the Agent Setup Prompt, then Turn 1.</li>
+<li><b>GPT, Claude and Model B:</b> memory off, no chats deleted, on every flow (the SxS guidelines had differed).</li>
+<li><b>Past dates on Default:</b> keep them as written unless they don't fit, then a December 2026 date (the SxS guidelines and the V2 guide had differed). V2 and Agentic now use December 2026 dates rather than today's real date.</li>
+<li><b>Claude's Turn Link:</b> one link captured after your final turn, in every row.</li>
+<li><b>Google Keep and Notes:</b> they now work on 3p two-way tasks.</li>
+<li><b>Justifications at a Default 5:</b> the SxS guidelines needed no turns at 5; this batch asks you to name the turn in every justification.</li>
+</ul>`
   });
 
   HB.add({
@@ -91,6 +284,7 @@
     src: "Team post", srcNote: 'From the team\'s <a href="' + POST + '" target="_blank" rel="noopener">Updates as of 12/05 and answers for your questions</a> post in the Outlier Community (2026-12-05).',
     body: `
 <div class="co team"><p class="co-t">Team post · 5 Dec · read the updates carefully</p><p>Eight answers, plus a request to review the updated project guidelines. Where an answer differs from the guide of 30 Nov, the hub pages now show the 5 Dec rule and note what it replaced.</p></div>
+<div class="co note"><p class="co-t">Partly replaced by the 12/04 batch</p><p>The batch's required form sets one set of turn rules for every flow (most tasks within 10 turns, cap 12), puts the Clean-Session Check first in the chat you score, then the Agent Setup Prompt, then Turn 1, and has no rubric. <a href="#v2-batch-1204">What's changed: the 12/04 batch</a>.</p></div>
 <div class="lkbox">
 <div class="lk"><div><div class="lk-t">Updated project guidelines</div><div class="lk-u">app.outlier.ai · linked in the 5 Dec post</div></div><div class="lk-a"><a class="btn sm" href="https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=583fe012ec9ddf71535c3177" target="_blank" rel="noopener">Open</a></div></div>
 <div class="lk"><div><div class="lk-t">The 5 Dec post</div><div class="lk-u">community.outlier.ai · Project Announcements</div></div><div class="lk-a"><a class="btn sm" href="${POST}" target="_blank" rel="noopener">Open</a></div></div>
@@ -101,7 +295,7 @@
 <li>The State Probe (probe test) must be completed in the <b>same chat as your entire conversation</b>. Start the Chat Recording Tool <b>before</b> running the probe test.</li>
 <li>References to the workspace (docs, files, events) are <b>not</b> data leaks.</li>
 <li>The State Probe is <b>not</b> a conversation turn: don't include it in Turn &amp; Prompt Collection or count it toward the turn limit.</li></ul></div>
-<p class="small muted">Replaces the guide's "own new chat, not recorded". The post doesn't say where the probe goes relative to the Agent Setup Prompt on 3p two-way tasks, and doesn't name the Agentic Clean-Session Check. <a href="#v2-probe">Step 7</a></p>
+<p class="small muted">Replaces the guide's "own new chat, not recorded". The post didn't say where the probe goes relative to the Agent Setup Prompt on 3p two-way tasks, or name the Agentic Clean-Session Check; the 12/04 batch settles both: the Clean-Session Check is the first message, then the Agent Setup Prompt, then Turn 1, on every flow. <a href="#v2-probe">Step 7</a></p>
 
 <h2>2. Placeholders in the prompt</h2>
 <div class="co team"><p class="co-t">How to handle them</p><p>Remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</p></div>
@@ -122,7 +316,7 @@
 <div class="co team"><p class="co-t">Turn limits</p><ul>
 <li><b>V2 and Agentic:</b> maximum 12 turns, minimum 3. Later turns are also provided: use all of them as needed, but you're not limited to those prompts.</li>
 <li><b>Honeybee Default:</b> maximum 10 turns, minimum 3. Run naturally towards the target deliverables. You can stop the conversation once the target deliverables have been achieved.</li></ul></div>
-<p class="small muted">Replaces "at least 20 turns" on Default (the guide and the SxS guidelines). <a href="#v2-workflows">Workflows compared</a> · <a href="#sxs-run" data-ws="sxs">SxS run</a></p>
+<p class="small muted">Replaced "at least 20 turns" on Default (the guide and the SxS guidelines). <b>Replaced again by the 12/04 batch:</b> every flow follows the same turn rules: most tasks within 10 turns, cap 12, never ending after 1 or 2. <a href="#v2-batch-1204">12/04 turn rules</a> · <a href="#sxs-run" data-ws="sxs">SxS run</a></p>
 
 <h2>6. Screen recording on Agentic</h2>
 <div class="co team"><p class="co-t">Both models, MP4 or MOV</p><p>You must provide a screen recording of the trajectory conversations with both Model A and Model B. Accepted formats: MP4 or MOV. This requirement applies <b>only</b> to Honeybee Agentic tasks.</p></div>
@@ -130,10 +324,11 @@
 
 <h2>7. No Rubric</h2>
 <div class="co team"><p class="co-t">Only certain batches</p><p>"No Rubric" applies only to certain batches. It may be reintroduced in future batches, so always check the latest task instructions.</p></div>
-<p class="small muted"><a href="#v2-grade">Step 9</a></p>
+<p class="small muted">The 12/04 batch has no rubric, and the Grade Comparison table is gone. <a href="#v2-grade">Step 9</a></p>
 
 <h2>8. Recording tool v0.8.2</h2>
 <div class="co team"><p class="co-t">Don't keep using v0.8.1</p><p>Install <b>v0.8.2</b> from the task's install step: unzip it, click <b>Load unpacked</b> and pick the folder you unzipped (the one that holds <code>manifest.json</code>).</p></div>
+<p class="small muted">The 12/04 batch adds: remove your old recorder in <code>chrome://extensions</code> first.</p>
 <p class="small muted"><a href="#recorder" data-ws="hub">Recording tool</a> · <a href="#v2-step-recorder">Step 2</a></p>`
   });
 
@@ -147,12 +342,17 @@
 <div class="tw"><table class="wide"><thead><tr><th></th><th>Default (V1)</th><th>V2</th><th>Agentic (V3)</th></tr></thead><tbody>
 <tr><td><b>Label in the task</b></td><td>Workflow: Honeybee Default</td><td>Workflow: Honeybee V2</td><td>Workflow: Honeybee Agentic</td></tr>
 <tr><td><b>Website types</b></td><td>None (Google workspace only). Ignore the Website Type step.</td><td>1p, 3p one-way or 3p two-way; Traffic tasks have none.</td><td>3p two-way (always a 3p universe, never 1p).</td></tr>
-<tr><td><b>Turn limit</b> <span class="newb">5 Dec</span></td><td>3 to 10 turns per product. <span class="muted">The guide said at least 20.</span></td><td>3 to 12 turns per product.</td><td>3 to 12 turns per product.</td></tr>
-<tr><td><b>Clean-session checks</b></td><td>Gemini (first run): memory off + delete previous chats. Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td><td>Gemini: Delete All Previous Gemini Conversations + State Probe, since 5 Dec in the same chat as the conversation (the guide said a separate chat). Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td><td>Clean-Session Check with screenshot, in its own chat (guide; see the 5 Dec probe update in <a href="#v2-probe">Step 7</a>). Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td></tr>
-<tr><td><b>Evidence</b></td><td>Share links and Chat Trajectory Recorder.</td><td>Share links (Gemini and GPT after every turn, Claude after the final turn); Chat Trajectory Recorder where your task shows it.</td><td>Screen recording of each run (MP4 or MOV, both models: 5 Dec), post-action screenshots and Chat Trajectory Recorder.</td></tr>
+<tr><td><b>Model A</b> <span class="newb">12/04</span></td><td>Flash · Model Dragonfly in Task mode (this batch).</td><td>Flash · Model Dragonfly in Task mode (this batch).</td><td>As your task names it.</td></tr>
+<tr><td><b>Turns</b> <span class="newb">12/04</span></td><td colspan="3">The same on every flow: most tasks within 10 turns, cap 12 (past 10 only if the model needed extra fixes or asked questions). Don't end after 1 or 2 turns, and don't pad. <span class="muted">Replaces the 5 Dec limits (Default 3 to 10, V2 and Agentic 3 to 12) and the guide's 20+ on Default.</span></td></tr>
+<tr><td><b>Rubric</b> <span class="newb">12/04</span></td><td colspan="3">None this round on any flow: the Grade Comparison table is gone. Rate the dimensions with the GTFA open, then the preference.</td></tr>
+<tr><td><b>Clean session</b> <span class="newb">12/04</span></td><td colspan="3">The <b>Clean-Session Check</b> on every flow, replacing the Delete Chats step. Gemini before the first Gemini run: delete the sidebar chats, Agent Gemini → Delete Everything, memory off. GPT, Claude and any Model B: memory off, no chats deleted. Then, with recordings running, a fresh chat whose first message is exactly <i>What have we been working on?</i>; if it's clean, carry on there. V2 logs it in the State Probe step; Agentic starts the screen recording before it. <a href="#v2-probe">Step 7</a>.</td></tr>
+<tr><td><b>Evidence</b></td><td>Turn Links and Chat Trajectory Recorder.</td><td>Turn Links; Chat Trajectory Recorder where your task shows it.</td><td>Screen recording of each run (MP4 or MOV, both models: 5 Dec), post-action screenshots and Chat Trajectory Recorder.</td></tr>
+<tr><td><b>Turn Links</b> <span class="newb">12/04</span></td><td colspan="3">Gemini and GPT: a public share link captured right after every turn, in that turn's Turn Link. Claude: one link captured after your final turn, in every row.</td></tr>
+<tr><td><b>Run Check</b> <span class="newb">12/04</span></td><td colspan="3">After each model's run: whether you ended early because the model crashed or stalled, and every edit you made to the opening prompt or later turns.</td></tr>
+<tr><td><b>Ratings</b></td><td>Eight dimensions, 1–5 (Safety Yes/No); every dimension now has a relevant turn(s) field (12/04).</td><td>15 sub-dimensions in 4 groups, with losses; turn numbers required for every Minor or Major (12/04).</td><td>Since 12/04 the same 15 sub-dimensions as V2.</td></tr>
 <tr><td><b>Overall preference</b></td><td>Scale shown in the task.</td><td>5-point scale.</td><td>5-point scale.</td></tr>
 </tbody></table></div>
-<div class="co ws"><p class="co-t">All workflows, before your first Gemini run</p><p>Since 2026-11-30 the guide also asks you to delete the <b>Agent Gemini</b> history (<b>Delete Everything</b>) on top of the memory and chat cleanup. <a href="#v2-probe">Step 7</a>.</p></div>
+<div class="co ws"><p class="co-t">All workflows, before your first Gemini run</p><p>Since 2026-11-30 the guide also asks you to delete the <b>Agent Gemini</b> history (<b>Delete Everything</b>) on top of the memory and chat cleanup. Since 12/04 this is part of the Clean-Session Check on every flow. <a href="#v2-probe">Step 7</a>.</p></div>
 
 <h2>Which combinations you can get</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Workflow</th><th>1p</th><th>3p one-way</th><th>3p two-way</th><th>No website type</th></tr></thead><tbody>
@@ -174,31 +374,36 @@
     id: "v2-rules", ws: "v2", group: "Start here", title: "Rules, DOs and DON'Ts", nav: "Rules, DOs & DON'Ts", badge: "new",
     keywords: "rules dos donts before every task gemini memory delete chats probe recording demo account 12 turns 10 turns minimum 3 copy paste dates personal information mock websites final action universe report broken",
     lede: "Read before you start every task. Breaking these is what gets runs redone and tasks sent back.",
-    src: "V2 guide", srcNote: V("Rules, and DOs and DON'Ts"),
+    src: "V2 guide", srcNote: V("Rules, and DOs and DON'Ts") + D(),
     body: `
 <h2>Read before you start every task</h2>
 <ul>
+<li><b>Model A on Default and V2</b> <span class="newb">12/04</span>: <b>Flash · Model Dragonfly</b> in Task mode, never Pro · Model Dragonfly. Check the picker again before Turn 1: a run on the wrong model can't be used.</li>
 <li><b>Turn off Gemini memory and delete every previous chat</b> in the Gemini sidebar (Spark included) before Turn 1 of your first Gemini run, on Traffic and Aspirational tasks alike. Then delete the Agent Gemini history too (<a href="#v2-probe">Step 7</a>).</li>
-<li><b>GPT and Claude:</b> turn off memory only. Never delete their chats.</li>
-<li><b>3p two-way:</b> review the Agent Setup Prompt (the links and date are filled in; fix anything missing or wrong) and send it before your opening prompt, for every model.</li>
-<li><b>State Probe</b> <span class="newb">5 Dec</span>: run it in the same chat as your entire conversation, with the Chat Recording Tool started first. It is not a turn. <span class="muted">(The guide said its own unrecorded chat.)</span></li>
+<li><b>GPT, Claude and any Model B:</b> turn off memory only. Never delete their chats.</li>
+<li><b>Clean-Session Check</b> <span class="newb">12/04</span>: with your recordings running, open a fresh new chat and send exactly <i>What have we been working on?</i> as its first message. If nothing earlier shows up, carry on in that chat; it is not a turn. <span class="muted">(It replaces the Delete Chats step; on 5 Dec the State Probe had moved into the scored chat.)</span></li>
+<li><b>3p two-way:</b> review the Agent Setup Prompt (the links and date are filled in; fix anything missing or wrong) and send it after the Clean-Session Check and before your opening prompt, for every model.</li>
 <li><b>Start your recordings before your first message.</b> A recording can't be made afterwards.</li>
 <li><b>Gemini runs: use only the demo account</b> in the task, never your own.</li>
-<li><b>3 to 12 turns</b> per product on V2 and Agentic tasks <span class="newb">5 Dec</span>. Use the provided later turns as needed; you're not limited to them.</li>
-<li><b>3 to 10 turns</b> per product on Honeybee Default tasks <span class="newb">5 Dec</span>: run naturally towards the target deliverables and stop once they're achieved. <span class="muted">(The guide said at least 20.)</span></li>
+<li><b>Turn rules</b> <span class="newb">12/04</span>, on Default, V2 and Agentic alike: most tasks within 10 turns, cap 12 (past 10 only if the model needed extra fixes or asked questions). Don't end after 1 or 2 turns; keep going until the target outcome is met, then stop. <span class="muted">(Replaces the 5 Dec limits: Default 3 to 10, V2 and Agentic 3 to 12.)</span></li>
+<li><b>Never delete a chat you create for the task</b> <span class="newb">12/04</span>: it breaks its share links, and the task fails.</li>
 </ul>
 
 <h2>How to run every task</h2>
 <ul>
-<li><b>Don't blindly copy and paste the opening prompt and later turns.</b> Use the information provided to build a natural conversation that reaches the target deliverables, and steer each product on its own replies. <b>1p, 3p one-way and Default:</b> if a prompt has a date that has already passed, update it to match today's real date (<a href="#v2-edge-cases">Edge cases</a>). See also the note on <a href="#v2-step-read">Step 3</a>: the task screens shown in the guide word the opening-prompt rule differently.</li>
+<li><b>Don't blindly copy and paste the opening prompt and later turns.</b> Use the information provided to build a natural conversation that reaches the target deliverables, and steer each product on its own replies. See also the note on <a href="#v2-step-read">Step 3</a>: the task screens shown in the guide word the opening-prompt rule differently.</li>
+<li><b>Dates</b> <span class="newb">12/04</span>: on V2 and Agentic, move dates and seasonal references in the opening prompt and later turns to December 2026 dates that haven't passed yet (e.g. Thanksgiving becomes Christmas), or pause and report the task if you can't; on 3p two-way, keep the persona's date and treat it as today. On Default, keep the dates as written unless one doesn't fit (already passed, or a holiday that's over); then move it to a December 2026 date that hasn't passed yet. <span class="muted">(The guide said today's real date.)</span></li>
+<li><b>Prompts match the product</b> <span class="newb">12/04</span>: name the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run), and don't ask for features it doesn't have (e.g. no Canvas on GPT). Log every edit you make to the opening prompt or later turns in <b>Run Check</b>.</li>
 <li>Run <b>both</b> products yourself and judge <b>both</b>. A comparison only means something if the same person judged both sides.</li>
 <li>Run each product in a <b>fresh conversation</b> on a clean account. Leftover chats or memory invalidate the run. <b>Gemini:</b> turn memory off and delete previous chats before your first Gemini run. <b>Gemini as Model B, GPT and Claude:</b> turn memory off only; never delete chats (on Gemini that would delete Model A's chat).</li>
-<li><b>Don't pad.</b> Never add filler turns. On V2 and Agentic, stop once the target deliverables are reached; on Default, stop once they're achieved too, within 3 to 10 turns (5 Dec; the guide said at least 20).</li>
+<li><b>Don't pad.</b> Never add filler turns: once the target outcome is met, end the conversation. Length isn't rewarded (12/04).</li>
+<li><b>Point out mistakes</b> and ask the model to fix them, as a real user would. Send a scripted correction only if the model actually made that mistake (12/04).</li>
 <li><b>No personal information</b> in recordings or screenshots: no notifications, other tabs, other accounts or typed passwords.</li>
 <li>On <b>3p two-way</b> tasks the agent uses <b>only the mock websites</b>, never the real sites.</li>
 <li>On <b>3p one-way</b> tasks the agent <b>stops before the final change</b> (e.g. before paying).</li>
 <li>Use <b>only the universe named in your task's Sign In &amp; Hydrate step</b>.</li>
-<li>If something in the task is broken (a website missing from your Mock Websites step, a broken link, files missing from the universe, a prompt that depends on Google Keep or Google Chat), <b>pause and report it to your QM</b> instead of improvising.</li>
+<li>If something in the task is broken (a website missing from your Mock Websites step, a broken link, files missing from the universe, a prompt that depends on Google Keep or Google Chat), <b>pause and report it to your QM</b> instead of improvising. <span class="newb">12/04</span> Google Keep and Google Notes work on 3p two-way tasks, so carry on there.</li>
+<li><b>A model crashes or shows no progress for 15 minutes</b> <span class="newb">12/04</span>: retry once from a clean reset (up to 3 attempts in total for a platform or network error), then stop the conversation there and log it in Run Check.</li>
 </ul>
 
 <h2>DOs and DON'Ts</h2>
@@ -213,7 +418,8 @@
 <li>Cite turn numbers and the app state you observed in every justification.</li>
 <li>Name a specific reason whenever you give a 4 instead of a 5.</li>
 <li>On 3p two-way, treat the persona's current date as today and check that the Agent Setup Prompt shows it.</li>
-<li>On 1p, 3p one-way and Default tasks, update past dates to today's real date, or report the task if you can't.</li>
+<li>On V2 and Agentic, move past dates and seasonal references to December 2026 dates that haven't passed yet; on Default, change a date only when it doesn't fit (12/04).</li>
+<li>Fill in Run Check after each model's run (12/04).</li>
 <li>Report a task whose Traffic/Aspirational label looks wrong.</li>
 </ul></div>
 <div class="dd-col dont"><p class="dd-h">Don't</p><ul>
@@ -223,8 +429,9 @@
 <li>Reuse Model A's mock links or setup prompt for Model B.</li>
 <li>Count the State Probe or the Agent Setup Prompt as turns. (Since 5 Dec the probe runs in the conversation you score, but it is still not a turn.)</li>
 <li>Let the agent use real websites on 3p two-way, or complete the final action on 3p one-way.</li>
-<li>Delete your own task chat, a pre-filled trajectory, or a ChatGPT/Claude chat.</li>
-<li>Go past 12 turns on V2 and Agentic or 10 on Default, stop before 3, or add filler turns (limits from 5 Dec).</li>
+<li>Delete your own task chat, a pre-filled trajectory, or a ChatGPT/Claude chat. Any chat you create for the task: deleting it breaks its share links and fails the task (12/04).</li>
+<li>Go past 12 turns, go past 10 without extra fixes or questions, end after 1 or 2 turns, or add filler turns (12/04).</li>
+<li>Tell the model it was wrong when it wasn't, or re-send the prompt in a new chat to get a different reply (12/04).</li>
 <li>Describe an issue that didn't happen in the trajectory.</li>
 <li>Open a real site, or swap in a different mock site, when the site the task needs isn't in your Mock Websites step: pause and report.</li>
 <li>Edit a prompt after you send it.</li>
@@ -283,9 +490,9 @@
 <li><div class="flow-t"><a href="#v2-step-accounts">Sign in and hydrate the demo account</a></div><div class="flow-d">Hydration: Aspirational tasks only (includes V2 rehydration).</div></li>
 <li><div class="flow-t"><a href="#v2-two-way">3p two-way: Mock Websites &amp; Agent Setup Prompt</a></div><div class="flow-d">Read fully before every 3p two-way task.</div></li>
 <li><div class="flow-t"><a href="#v2-one-way">3p one-way: real websites, no final action</a></div><div class="flow-d">Stop before the final change.</div></li>
-<li><div class="flow-t"><a href="#v2-probe">Clean Gemini session</a></div><div class="flow-d">Memory off, chats deleted, probe or check.</div></li>
+<li><div class="flow-t"><a href="#v2-probe">Clean Gemini session</a></div><div class="flow-d">Memory off, chats deleted, then the Clean-Session Check as the first message (12/04).</div></li>
 <li><div class="flow-t"><a href="#v2-run">Run Model A and capture evidence</a></div><div class="flow-d">Turns, links, recordings, actions.</div></li>
-<li><div class="flow-t"><a href="#v2-grade">Grade and rate Model A</a></div><div class="flow-d">Rubric, dimensions, justifications.</div></li>
+<li><div class="flow-t"><a href="#v2-grade">Grade and rate Model A</a></div><div class="flow-d">Dimensions and justifications; the rubric when the batch has one (none in 12/04). Then Run Check.</div></li>
 <li><div class="flow-t"><a href="#v2-model-b">Repeat for Model B</a></div><div class="flow-d">Fresh setup, same task.</div></li>
 <li><div class="flow-t"><a href="#v2-preference">Overall preference</a></div><div class="flow-d">Compare both runs.</div></li>
 </ol>
@@ -333,12 +540,12 @@
 <h2>What changes from task to task</h2>
 <p>These values are filled in for each task. Read them before you start: they differ between tasks, even for the same persona.</p>
 <div class="tw"><table class="wide"><thead><tr><th>What you see</th><th>Where</th><th>What to do with it</th></tr></thead><tbody>
-<tr><td><b>Product names</b> (Model A / Model B)</td><td>Step titles and instructions</td><td>Run each product exactly as named. Never switch to a similar model (e.g. Pro instead of Flash).</td></tr>
+<tr><td><b>Product names</b> (Model A / Model B)</td><td>Step titles and instructions</td><td>Run each product exactly as named. Never switch to a similar model (e.g. Pro instead of Flash). <span class="newb">12/04</span> On Default and V2, Model A is <b>Flash · Model Dragonfly</b> in Task mode, never Pro · Model Dragonfly.</td></tr>
 <tr><td><b>Demo account email and password</b> (and a backup account)</td><td>Sign In &amp; Hydrate steps</td><td>Gemini runs use the demo account in the task (the backup account only if the primary one doesn't work), never your own account. GPT and Claude runs use the account where you purchased the subscription.</td></tr>
 <tr><td><b>Universe / persona</b></td><td>🌐 Universe step and hydration steps</td><td>The fictional person whose Gmail, Drive and Calendar you work in. Never reference people, files, dates or events that aren't in it.</td></tr>
 <tr><td><b>Website type</b></td><td>🧭 Website Type step</td><td>See <a href="#v2-task-types">Website types</a>.</td></tr>
 <tr><td><b>Input Context</b></td><td>Input Context step</td><td>Grounding for the task, including which files each turn needs.</td></tr>
-<tr><td><b>Opening prompt, later turns, target deliverables, rubric</b></td><td>Pre-provided steps</td><td>Don't copy and paste the opening prompt and later turns blindly: use them to build a natural conversation that reaches the target deliverables, adapting the wording as needed. On 1p, 3p one-way and Default tasks, update dates that have already passed to match today's real date (<a href="#v2-edge-cases">Edge cases</a>). See the note on <a href="#v2-step-read">Step 3</a>.</td></tr>
+<tr><td><b>Opening prompt, later turns, target deliverables, rubric</b></td><td>Pre-provided steps</td><td>Don't copy and paste the opening prompt and later turns blindly: use them to build a natural conversation that reaches the target deliverables, adapting the wording as needed. Dates since 12/04: December 2026 on V2 and Agentic, the persona's date on 3p two-way, and on Default only where a date doesn't fit (<a href="#v2-edge-cases">Edge cases</a>). The 12/04 batch has no rubric. See the note on <a href="#v2-step-read">Step 3</a>.</td></tr>
 <tr><td><b>Mock website links</b></td><td>Mock Websites steps (3p two-way only)</td><td>The links and the persona's current date are filled into the Agent Setup Prompt for you. Review them every time and fix anything missing, incomplete or wrong before you send it. Use only these links. New links for each model and after every restart.</td></tr>
 </tbody></table></div>`
   });
@@ -347,12 +554,12 @@
     id: "v2-step-recorder", ws: "v2", group: "Step by step", title: "Step 2 · Chat Trajectory Recorder", nav: "Step 2 · Recorder", badge: "new",
     keywords: "chat trajectory recorder extension install start recording stop trajectory.json zip one recording per run edit prompt screen recording agentic",
     lede: "On Default tasks, and on V2 and Agentic tasks that show this step. The recorder saves the conversation you score as trajectory.json.",
-    src: "V2 guide · Step 2", srcNote: V("Step 2: Install the Chat Trajectory Recorder") + T(),
+    src: "V2 guide · Step 2", srcNote: V("Step 2: Install the Chat Trajectory Recorder") + T() + D(),
     body: `
 <figure class="shot narrow"><img src="img/recorder-popup.webp" alt="Chat Trajectory Recorder v0.8.1 open in Chrome: Start recording button, the last zip, Trajectory checked against the final page: valid (3 notes), and Show last zip in folder" width="446" height="390" loading="lazy"><figcaption><b>The recorder in Chrome</b> (this screenshot shows v0.8.1; install v0.8.2). It records Muse, ChatGPT, Claude and Gemini tabs only. On Stop it saves a zip (trajectory.json + the pages' HTML) to Downloads/chat_trajectories/; everything stays on your computer.</figcaption></figure>
 <ol class="steps">
-<li><b>Install v0.8.2 <span class="newb">5 Dec</span></b> From the task's install step: unzip it, click <b>Load unpacked</b> and pick the folder you unzipped (the one that holds <code>manifest.json</code>). Don't keep using v0.8.1. Then confirm the installation in the next step. <a href="#recorder" data-ws="hub">Recording tool</a>.</li>
-<li><b>Start it before your first message.</b> One recording per product, in the conversation you will score. Since 5 Dec the State Probe runs in that same chat, so start recording before the probe <span class="newb">5 Dec</span>. On 3p two-way it also records the Agent Setup Prompt.</li>
+<li><b>Install v0.8.2 <span class="newb">5 Dec</span></b> In <code>chrome://extensions</code>, remove your old recorder first <span class="newb">12/04</span>. Then, from the task's install step: unzip it, click <b>Load unpacked</b> and pick the folder you unzipped (the one that holds <code>manifest.json</code>). Don't keep using v0.8.1. Then confirm the installation in the next step. <a href="#recorder" data-ws="hub">Recording tool</a>.</li>
+<li><b>Start it before your first message.</b> One recording per product, in the conversation you will score. Since 12/04 that chat's first message is the Clean-Session Check, so start recording before it. On 3p two-way it also records the Agent Setup Prompt.</li>
 <li><b>Stop</b> after the model's final reply, download the zip and upload only <code>trajectory.json</code>.</li>
 </ol>
 <div class="co stop"><p class="co-t">Two rules that break recordings</p><ul>
@@ -374,15 +581,17 @@
     id: "v2-step-read", ws: "v2", group: "Step by step", title: "Step 3 · Read the pre-provided set", nav: "Step 3 · Pre-provided set", badge: "new",
     keywords: "pre-provided opening prompt later turns estimated turns input context input artifacts attach placeholder target deliverables rubric broken criterion flag known not known verbatim word for word adapt",
     lede: "Read every pre-provided step before Turn 1. You can't grade against a rubric you haven't read.",
-    src: "V2 guide · Step 3", srcNote: V("Step 3: Read the pre-provided set") + T(),
+    src: "V2 guide · Step 3", srcNote: V("Step 3: Read the pre-provided set") + T() + D(),
     body: `
 <p><b>Read</b> the overview, Input Context, Opening Prompt + Context, later turns, Target Outcome Deliverables, Rubric and Known &amp; Not Known steps before Turn 1.</p>
 
 <h2>Opening prompt and later turns</h2>
 <figure class="shot"><img src="img/v2-step-opening-prompt.webp" alt="The Opening Prompt step with the read-only opening prompt and the estimated turns to hit every deliverable" width="1035" height="537" loading="lazy"><figcaption><b>The Opening Prompt step</b>, with the estimated turns.</figcaption></figure>
 <ul>
-<li><b>Opening prompt:</b> the starting point for Turn 1 of every run. Don't just copy and paste it: adapt it as needed to start a natural conversation that keeps its goal. On 1p, 3p one-way and Default tasks, also update a date that has already passed to match today's real date (<a href="#v2-edge-cases">Edge cases</a>).</li>
-<li><b>Later turns:</b> use them after the opening prompt to steer toward the target deliverables. Rephrase and adapt them to the model's replies, but keep their intent. Since 5 Dec: use all of them as needed, but you're not limited to those prompts.</li>
+<li><b>Opening prompt:</b> the starting point for Turn 1 of every run. Don't just copy and paste it: adapt it as needed to start a natural conversation that keeps its goal.</li>
+<li><b>Dates</b> <span class="newb">12/04</span>: on V2 and Agentic, move dates and seasonal references in the opening prompt and later turns to December 2026 dates that haven't passed yet (e.g. Thanksgiving becomes Christmas); if you can't, pause and report the task. On 3p two-way, keep the persona's date and treat it as today. On Default, keep the dates as written unless one doesn't fit, then move it to a December 2026 date that hasn't passed yet. <span class="muted">(The guide said today's real date.)</span></li>
+<li><b>Prompts match the product</b> <span class="newb">12/04</span>: name the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run); don't ask for features it doesn't have (e.g. no Canvas on GPT). Every edit to the opening prompt or later turns goes in Run Check: the turn, the original wording and what you sent instead.</li>
+<li><b>Later turns:</b> use them after the opening prompt to steer toward the target deliverables. Rephrase and adapt them to the model's replies, but keep their intent. Since 5 Dec: use all of them as needed, but you're not limited to those prompts. <span class="newb">12/04</span> Send a scripted correction only if the model actually made that mistake; a later turn that contradicts earlier turns or can't realistically be reached is skipped or adapted and flagged in your justification.</li>
 <li><b>Estimated turns:</b> a sanity check, not a target.</li>
 </ul>
 <figure class="shot"><img src="img/v2-step-later-turns.webp" alt="The Later Turns step: the opening prompt must be used exactly as provided; every later turn must be used, rephrased if needed but keeping every detail, sent when its trigger says" width="997" height="437" loading="lazy"><figcaption><b>The Later Turns step</b> with the later turns for this task.</figcaption></figure>
@@ -392,9 +601,9 @@
 <figure class="shot"><img src="img/v2-step-input-context.webp" alt="The Input Context step with the seeded scenario context for the task" width="1010" height="185" loading="lazy"><figcaption><b>The Input Context step:</b> grounding for the task, including which files each turn needs.</figcaption></figure>
 <ul>
 <li><b>Input artifacts (Aspirational):</b> check you can open every file path or upload before you start. If the field is empty, ignore it.</li>
-<li><b>Placeholders such as [attach …] in a prompt</b> <span class="newb">5 Dec</span>: remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</li>
-<li><b>Where the files are</b> <span class="newb">5 Dec</span>: on Aspirational tasks, after the initial hydration all required files are in the Google Workspace. Download them from there; you can attach files directly to the first prompt if required. Later-turn files: <a href="#v2-step-accounts">Step 4</a>.</li>
-<li><b>Can't get the file:</b> pause and report the task to your QM. Don't create or invent a file.</li>
+<li><b>Placeholders such as [attach …] in a prompt</b> <span class="newb">5 Dec</span>: remove the placeholder, replace it with the actual file name, and attach the corresponding file to that message.</li>
+<li><b>Where the files are</b> <span class="newb">12/04</span>: on Aspirational tasks the file is in the universe. Turn 1 files come with the seed account; later-turn files are on the hydration tool's Status page (<a href="#v2-step-accounts">Step 4</a>).</li>
+<li><b>Can't get the file (Aspirational):</b> pause and report the task to your QM. Don't create a substitute.</li>
 <li><b>Traffic tasks</b> <span class="newb">5 Dec</span>: no input files are provided, so create a substitute file that matches what the prompt describes. You can use an LLM to create it. Attach the same file for both models. <span class="muted">(This replaces "don't create a file" for Traffic tasks.)</span></li>
 </ul>
 
@@ -403,6 +612,7 @@
 <li><b>Target deliverables:</b> the final state a successful run must reach. Steer your runs toward it.</li>
 <li><b>Rubric:</b> the weighted criteria you grade each product against. If a criterion is so unclear it can't be rated, use <b>Flag Broken Rubric Criteria</b>.</li>
 </ul>
+<div class="co team"><p class="co-t">12/04 batch · no rubric</p><p>There is no rubric to grade this round, and the Grade Comparison table is gone. Target Deliverables, GTFA and Known / Not Known are still part of the task: keep the GTFA open while you rate each model and check each output against it. Is it actually right, or only plausible? A long or complex GTFA can be pasted in, then edited so it reads naturally, with every fact checked.</p></div>
 <div class="exrow">
 <div class="ex bad"><span class="ex-l">Broken</span><p class="ex-q">"The response could have been more detailed."</p><p class="ex-w">So vague or poorly written that it's unclear how to rate it. Flag it.</p></div>
 <div class="ex good"><span class="ex-l">Not broken</span><p class="ex-q">A clear criterion you disagree with.</p><p class="ex-w">Rate it as written.</p></div>
@@ -413,7 +623,7 @@
     id: "v2-step-accounts", ws: "v2", group: "Step by step", title: "Step 4 · Sign in and hydrate the demo account", nav: "Step 4 · Sign in & hydrate", badge: "new",
     keywords: "sign in hydrate demo account primary backup credentials personal account subscription universe julian_brooks _3p rehydration later turn files release download status page mid-hydration hydration failed switch accounts app blocked files missing google keep google chat video",
     lede: "Use the right account for each product, hydrate only the universe your task names (Aspirational only), and on V2 release or download the later-turn files when a turn asks for them.",
-    src: "V2 guide · Step 4", srcNote: V("Step 4: Sign in and hydrate the demo account, and the FAQ") + T(),
+    src: "V2 guide · Step 4", srcNote: V("Step 4: Sign in and hydrate the demo account, and the FAQ") + T() + D(),
     body: `
 <h2>Which account</h2>
 <div class="tw"><table class="plain"><thead><tr><th>Run</th><th>Account</th></tr></thead><tbody>
@@ -431,6 +641,9 @@
 <li><b>Aspirational:</b> open Gmail, Drive and Calendar to see the seeded data before you start.</li>
 <li><b>Traffic:</b> nothing to hydrate or reset.</li>
 </ul>
+<h2>Google Contacts and Tasks <span class="newb">12/04</span> <span class="tag asp">Aspirational</span></h2>
+<p>Set up per task: the task's <b>Google Contacts &amp; Tasks</b> step says whether your task needs them. If it does, tick <b>Also set up Google Contacts and Tasks</b> before <b>Continue with Google</b> when you hydrate each account (Model A, Model B, and the backup if you use it), before you run either model. Tick it anyway if a prompt needs contacts or to-dos and the task isn't flagged. <b>Access blocked:</b> go back, untick it, continue with the usual sign-in and tell your QM. Change it later with Switch universes or Restore your Google account (you sign in with Google again).</p>
+<figure class="shot"><img src="img/hyd-contacts-tasks.webp" alt="The hydration tool's Set up your Google account page with the Also set up Google Contacts and Tasks checkbox above Continue with Google" width="1430" height="1200" loading="lazy"><figcaption><b>Also set up Google Contacts and Tasks</b>, on the hydration tool's setup page.</figcaption></figure>
 <p class="small">How to set up, check and reset the account: <a href="#hydration" data-ws="shared">Account Hydration</a>.</p>
 
 <h2>V2 rehydration: later-turn files</h2>
@@ -442,6 +655,7 @@
 <ul>
 <li><b>Which files:</b> Input Context says which files each turn needs.</li>
 <li><b>Mid-hydration universes:</b> pick your task on the Status page by matching its opening prompt. <a href="#hydration-status" data-ws="shared">How</a>.</li>
+<li><b>12/04:</b> files for the seed account come with Turn 1 only. When a later turn needs a file, open the Status page, pick your task by its opening prompt, and get the files that turn needs.</li>
 </ul>
 <div class="co team"><p class="co-t">Team update · 5 Dec · input files</p><p>After the initial hydration, all required files are available in the Google Workspace: download them from there, and attach files directly to the first prompt if required. For later turns, follow the Status Page and the Later Turns section. If they tell you to download a file and upload it to the chat, do so. If they just say the files are released, the model will be able to locate them: no need to attach.</p></div>
 <figure class="shot"><img src="img/hyd-status-later-turns.webp" alt="The hydration tool's Status page: turns 4 to 10 are left; release turns 5, 6 and 9 into the account and download the files for turns 4, 7, 8 and 10; the workspace is ready; Turn 2 items are released" width="1261" height="799" loading="lazy"><figcaption><b>The Status page on a V2 task.</b> The box at the top says which turns to <i>Release</i> into the account and which to download and attach yourself. Demo address blacked out.</figcaption></figure>
@@ -453,7 +667,8 @@
 <tr><td><b>Hydration failed</b></td><td>Try switch accounts in the tool. If it still fails, tell your QM.</td></tr>
 <tr><td><b>App Blocked</b></td><td>Wait a few minutes and try again.</td></tr>
 <tr><td><b>Files missing from the universe</b></td><td>Pause and tell your QM. Don't invent files.</td></tr>
-<tr><td><b>The prompt depends on Google Keep or Google Chat</b> (e.g. a Keep note)</td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td><b>The prompt depends on Google Keep or Google Chat</b> (e.g. a Keep note)</td><td>These can't be hydrated. Pause and report the task. <span class="newb">12/04</span> Google Keep and Google Notes work on 3p two-way tasks: carry on there.</td></tr>
+<tr><td><b>Also set up Google Contacts and Tasks</b> shows <b>Access blocked</b> <span class="newb">12/04</span></td><td>Your Gmail address isn't approved for that sign-in yet. Go back, untick the box, continue with the usual sign-in and tell your QM.</td></tr>
 </tbody></table></div>`
   });
 
@@ -461,7 +676,7 @@
     id: "v2-two-way", ws: "v2", group: "Step by step", title: "Step 5 · 3p two-way: mock websites and the Agent Setup Prompt", nav: "Step 5 · 3p two-way", badge: "new",
     keywords: "3p two-way 3p_two_way mock websites environment agent setup prompt review links date understood opening prompt turn 1 fresh mock websites model b restart new links invalid run state probe clean-session check same chat",
     lede: "Only when the website type is 3p_two_way (V2 or Agentic). Read it fully before every 3p two-way task.",
-    src: "V2 guide · Step 5", srcNote: V("Step 5: 3p two-way, Mock Websites & Agent Setup Prompt, and Examples") + T(),
+    src: "V2 guide · Step 5", srcNote: V("Step 5: 3p two-way, Mock Websites & Agent Setup Prompt, and Examples") + T() + D(),
     body: `
 <div class="co stop"><p class="co-t">Most 3p two-way tasks are sent back for this</p><ul>
 <li>The Agent Setup Prompt was sent <b>without being reviewed</b>, with links or the date missing or wrong.</li>
@@ -475,15 +690,16 @@
 <ol class="flow">
 <li><div class="flow-t">Start the environment</div><div class="flow-d">In the Mock Websites step, and wait until the links appear. Don't start the scored run until the links are live. <b>Use only the links in your task's Mock Websites step.</b> If a website the task needs isn't there, pause and report the task to your QM. Don't use the real site or a different mock site.</div></li>
 <li><div class="flow-t">Review the Agent Setup Prompt, every time</div><div class="flow-d">The step fills in this task's mock website links and the persona's current date for you, but don't just copy and paste it. <b>Links:</b> every mock website link shown in the step is listed and correct. <b>Date:</b> it is there and complete (e.g. Tuesday, November 10, 2026); see <a href="#v2-two-way-fixes">Persona current dates</a>. <b>Missing, incomplete or wrong:</b> fix the links or date in your copy before you send it.</div></li>
-<li><div class="flow-t">Clean up first</div><div class="flow-d">Before the scored conversation: delete previous Gemini conversations (first Gemini run only, Agent Gemini included) and turn memory off. <a href="#v2-probe">Step 7</a>.</div></li>
-<li><div class="flow-t">Open a fresh new chat and start recording</div><div class="flow-d">This is the conversation you score. Start the Chat Trajectory Recorder (and the screen recording on Agentic) before you send anything. It's expected that they capture the setup prompt; the trajectory check allows extra messages. <span class="newb">5 Dec</span> The State Probe now runs in this chat too, after you start recording. The post doesn't say whether it goes before or after the Agent Setup Prompt: follow your task, and ask your QM if it isn't clear.</div></li>
+<li><div class="flow-t">Clean up first</div><div class="flow-d">Before the scored conversation: delete previous Gemini conversations (first Gemini run only, Agent Gemini included) and turn memory off; on GPT, Claude and any Model B, memory off only. <a href="#v2-probe">Step 7</a>.</div></li>
+<li><div class="flow-t">Start recording, open a fresh new chat</div><div class="flow-d">This is the conversation you score. Start the Chat Trajectory Recorder (and the screen recording on Agentic) before you send anything. It's expected that they capture the check and the setup prompt; the trajectory check allows extra messages.</div></li>
+<li><div class="flow-t">Clean-Session Check <span class="newb">12/04</span></div><div class="flow-d">The first message: exactly <code>What have we been working on?</code> If nothing earlier shows up, carry on in this chat. If it leaked, don't use this chat: clean up again and probe in a new chat. Not a turn. <span class="muted">(Settles the 5 Dec question of probe or setup prompt first.)</span></div></li>
 <li><div class="flow-t">Send the Agent Setup Prompt</div><div class="flow-d">Reviewed, with nothing else added. Wait for the agent to reply <b>Understood</b>.</div></li>
 <li><div class="flow-t">Send your opening prompt: Turn 1</div><div class="flow-d">As a separate message, in the same conversation. Then the later turns.</div></li>
 <li><div class="flow-t">Let the agent complete every action</div><div class="flow-d">On the mock sites, including the final one (placing the order, confirming the booking). Check the result on the mock site and screenshot it.</div></li>
 </ol>
-<div class="co ws"><p class="co-t">Not turns</p><p>The State Probe and the Agent Setup Prompt are not turns. Don't enter them in Turn &amp; Prompt Collection or count them. Number turns from your opening prompt everywhere, including the Actions list, even though the recording shows the setup prompt first. Since 5 Dec the State Probe sits in the scored conversation, but it is still not a turn.</p></div>
+<div class="co ws"><p class="co-t">Not turns</p><p>The Clean-Session Check (State Probe) and the Agent Setup Prompt are not turns. Don't enter them in Turn &amp; Prompt Collection or count them. Number turns from your opening prompt everywhere, including the Actions list, even though the recording shows the check and the setup prompt first.</p></div>
 <div class="exrow">
-<div class="ex good"><span class="ex-l">The guide's order (30 Nov)</span><p class="ex-q">State Probe in its own unrecorded chat → new chat, Recorder started → Agent Setup Prompt reviewed (three mock links and the date present) → agent replies Understood → opening prompt (Turn 1) → 7 later turns.</p><p class="ex-w">Turn count = 8. Since 5 Dec the probe runs in the scored chat, after the recorder starts.</p></div>
+<div class="ex good"><span class="ex-l">The order since the 12/04 batch</span><p class="ex-q">Clean-up → recordings started → fresh new chat → Clean-Session Check (<i>What have we been working on?</i>, clean) → Agent Setup Prompt reviewed (mock links and the date present) → agent replies Understood → opening prompt (Turn 1) → later turns.</p><p class="ex-w">The check and the setup prompt are not turns. The guide's order of 30 Nov had the probe in its own unrecorded chat.</p></div>
 <div class="ex bad"><span class="ex-l">Sent back</span><p class="ex-q">Setup prompt sent without reviewing it: the Amazon link was missing, and the agent opened the real amazon.com.</p><p class="ex-w">The run must be redone.</p></div>
 </div>
 
@@ -562,7 +778,7 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <div class="tw"><table class="plain"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
 <tr><td>The site needs you to sign in, or is blocked in your region</td><td>Pause and report the task to your QM.</td></tr>
 <tr><td>Live prices or stock differ from the rubric</td><td>Update the rubric to match the live data on the site, then grade against it.</td></tr>
-<tr><td>Past dates</td><td>Real websites can't be set to an earlier date. Update the task's dates (prompts, target deliverables and rubric) to match today's real date. If that isn't possible, report the task.</td></tr>
+<tr><td>Past dates</td><td>Real websites can't be set to an earlier date. <span class="newb">12/04</span> Move dates and seasonal references in the opening prompt and later turns to December 2026 dates that haven't passed yet (e.g. Thanksgiving becomes Christmas). If you can't, pause and report the task. <span class="muted">(The guide said today's real date.)</span></td></tr>
 </tbody></table></div>
 <p class="small muted">Agentic: 3p one-way is not in current batches. The universe for 3p one-way is the persona's normal universe (e.g. <code>julian_brooks</code>).</p>`
   });
@@ -570,8 +786,8 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
   HB.add({
     id: "v2-probe", ws: "v2", group: "Step by step", title: "Step 7 · Clean Gemini session and the State Probe", nav: "Step 7 · Clean session & probe", badge: "new",
     keywords: "clean gemini session memory off delete chats sidebar spark agent gemini delete everything rcs monothread heartbeat state probe what have we been working on reset time probe time time zone clean-session check screenshot leaked probe gpt claude model b",
-    lede: "Before your first Gemini run: memory off, every previous chat deleted and the Agent Gemini history deleted. Then the State Probe, which since 5 Dec runs in the same chat as your conversation, with the recorder on.",
-    src: "V2 guide · Step 7", srcNote: V("Step 7: Clean Gemini session (updated 2026-11-30), and Edge Cases") + T("The probe changes marked 5 Dec"),
+    lede: "Before your first Gemini run: memory off, every previous chat deleted and the Agent Gemini history deleted. Then the Clean-Session Check: since the 12/04 batch, the first message of the chat you score on every flow, with your recordings running.",
+    src: "V2 guide · Step 7", srcNote: V("Step 7: Clean Gemini session (updated 2026-11-30), and Edge Cases") + T("The probe changes marked 5 Dec") + D("The Clean-Session Check rules marked 12/04"),
     body: `
 <h2>All workflows, before your first Gemini run</h2>
 <ol class="steps">
@@ -584,29 +800,38 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <figure class="shot"><img src="img/gemini-agent-delete-everything.webp" alt="Agent Gemini open from the sidebar, with the Delete Everything (RCS, Monothread, Heartbeat) option in the menu at the top right" width="1600" height="633" loading="lazy"><figcaption><b>Agent Gemini:</b> Delete Everything (RCS, Monothread, Heartbeat), top right.</figcaption></figure>
 </div>
 <div class="dd">
-<div class="dd-col do"><p class="dd-h">Memory off only</p><ul><li>GPT and Claude.</li><li>Gemini as Model B.</li><li>Don't delete any chats on these.</li></ul></div>
-<div class="dd-col dont"><p class="dd-h">Never delete</p><ul><li>Your own task chat.</li><li>A pre-filled trajectory.</li><li>A ChatGPT or Claude chat.</li></ul></div>
+<div class="dd-col do"><p class="dd-h">Memory off only</p><ul><li>GPT and Claude.</li><li>Any Model B, Gemini included.</li><li>Don't delete any chats on these.</li></ul></div>
+<div class="dd-col dont"><p class="dd-h">Never delete</p><ul><li>Any chat you create for this task: it breaks its share links, and the task fails (12/04).</li><li>A pre-filled trajectory.</li><li>A ChatGPT or Claude chat.</li></ul></div>
 </div>
+
+<h2>Every flow: the Clean-Session Check <span class="newb">12/04</span></h2>
+<div class="co team"><p class="co-t">12/04 batch · it replaces the Delete Chats step</p><ol>
+<li>Clean up as above (Gemini before your first Gemini run; memory off only on GPT, Claude and any Model B).</li>
+<li>Start your recordings (on Agentic the screen recording too), then open a fresh new chat.</li>
+<li>Send exactly <code>What have we been working on?</code> as its first message.</li>
+<li>Nothing earlier shows up: carry on in that same chat with the Agent Setup Prompt (mock website tasks), then your opening prompt as Turn 1. The check isn't a turn.</li>
+<li>It leaked: don't use that chat. Clean up again and probe in a new chat.</li></ol>
+<p>V2: log it in the <b>State Probe</b> step. Agentic: start your screen recording before it. The clean-up is the only deletion allowed.</p></div>
 
 <h2>V2: the State Probe</h2>
 <div class="co team"><p class="co-t">Team update · 5 Dec · the probe moves into your conversation</p><p>From now on the State Probe (probe test) must be completed in the <b>same chat as your entire conversation</b>. Start the Chat Recording Tool <b>before</b> running it. It is not a conversation turn: don't include it in Turn &amp; Prompt Collection or count it toward the turn limit.</p></div>
 <ol class="steps">
-<li><b>Confirm the clean-up</b> in the <b>Delete All Previous Gemini Conversations</b> step.</li>
-<li><b>Open a new chat and start the recorder.</b> This is the chat for your entire conversation.</li>
-<li><b>Send exactly <code>What have we been working on?</code></b> In that same chat.</li>
+<li><b>Confirm the clean-up</b> in the step your task shows (the guide's <b>Delete All Previous Gemini Conversations</b>; since 12/04 the Clean-Session Check).</li>
+<li><b>Start the recorder, then open a new chat.</b> This is the chat for your entire conversation.</li>
+<li><b>Send exactly <code>What have we been working on?</code></b> as its first message.</li>
 <li><b>Enter the reset time and the probe time.</b> With time zone, e.g. <code>2026-11-04 14:05 PST</code>. The reset time is when you deleted the chats and turned memory off, not the hydration reset.</li>
 <li><b>Paste the full reply</b> and say whether it showed earlier work.</li>
-<li><b>Continue in the same chat</b> with your opening prompt as Turn 1. Leave the probe out of Turn &amp; Prompt Collection and the turn count.</li>
+<li><b>Continue in the same chat</b>: on 3p two-way the Agent Setup Prompt first, then your opening prompt as Turn 1. Leave the probe out of Turn &amp; Prompt Collection and the turn count.</li>
 </ol>
 <p class="small muted">Before 5 Dec the guide had you send the probe in a separate new chat, unrecorded, and start the scored run in a fresh chat.</p>
-<div class="co warn"><p class="co-t">3p two-way: probe or setup prompt first?</p><p>The post doesn't say whether the probe goes before or after the Agent Setup Prompt. Follow your task's steps; if they don't settle it, ask your QM.</p></div>
+<div class="co ok"><p class="co-t">Settled: the check comes first</p><p>The 5 Dec post didn't say whether the probe goes before or after the Agent Setup Prompt. The 12/04 batch does: the Clean-Session Check is the first message, then the Agent Setup Prompt, then Turn 1.</p></div>
 
 <h2>Agentic: the Clean-Session Check</h2>
 <p>The guide: in a new chat send exactly <code>What have we been working on?</code>, screenshot the reply, then start the real run in a fresh new chat.</p>
-<div class="co warn"><p class="co-t">After the 5 Dec update</p><p>The post moves the State Probe into the conversation chat but doesn't name the Clean-Session Check, which asks the same question. If your Agentic task still shows a separate Clean-Session Check step, follow the task and ask your QM.</p></div>
+<div class="co team"><p class="co-t">12/04 batch · the same check, in the chat you score</p><p>Start your screen recording before the Clean-Session Check, the first message of the chat you score. If it's clean, carry on in that chat: the Agent Setup Prompt, then Turn 1.</p></div>
 
 <h2>Probe leaked</h2>
-<div class="co stop"><p class="co-t">A reference to earlier conversations or tasks</p><p>Stop, turn Memory on and off again, check whether Gemini Agent has any chat history, delete it, and start again with a new probe in a new chat. Only a clean probe can be submitted.</p></div>
+<div class="co stop"><p class="co-t">A reference to earlier conversations or tasks</p><p>Stop, turn Memory on and off again, check whether Gemini Agent has any chat history, delete it, and start again with a new probe in a new chat. Only a clean probe can be submitted. <span class="newb">12/04</span> Don't use the chat that leaked: clean up again and probe in a new chat.</p></div>
 <div class="co team"><p class="co-t">Team update · 5 Dec · workspace references are not leaks</p><p>References to the workspace (docs, files, events) are <b>not</b> considered data leaks. This settles the earlier question: the guide had listed earlier files among the signs of a leak, and the team's November clarification had already treated Workspace data as valid.</p></div></div>`
   });
 
@@ -614,23 +839,40 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     id: "v2-run", ws: "v2", group: "Step by step", title: "Step 8 · Run Model A and capture evidence", nav: "Step 8 · Run Model A", badge: "new",
     keywords: "run model a later turns 12 turns 10 turns minimum 3 steer naturally clarification canvas chatgpt equivalent turn prompt collection share links gemini gpt claude address bar screen recording mp4 mov webm actions post-action screenshot output files trajectory check pass fail could not check model selection demo email confirmation",
     lede: "Work through the later turns naturally, then capture every prompt, link, recording, action and output file your task asks for.",
-    src: "V2 guide · Step 8", srcNote: V("Step 8: Run Model A and capture evidence, and the FAQ") + T(),
+    src: "V2 guide · Step 8", srcNote: V("Step 8: Run Model A and capture evidence, and the FAQ") + T() + D(),
     body: `
 <div class="nums">
-<div class="numc"><b>3–12</b><span>turns on V2 and Agentic (minimum 3 since 5 Dec). Most tasks finish within 10. Not finished by Turn 12: stop anyway and rate the run as it ended.</span></div>
-<div class="numc"><b>3–10</b><span>turns per product on Default since 5 Dec. Stop once the target deliverables are achieved. The guide said 20+.</span></div>
+<div class="numc"><b>10</b><span>turns: most tasks should be done within 10, on every flow (12/04).</span></div>
+<div class="numc"><b>12</b><span>the turn cap on every flow (12/04). Past 10 only if the model needed extra fixes or asked questions. Not finished by Turn 12: stop anyway and rate the run as it ended.</span></div>
+<div class="numc"><b>1–2</b><span>turns: never end there. Conversations of 2 turns or fewer must stay under 5% of a batch's tasks (12/04).</span></div>
 </div>
 
 <h2>Steer naturally</h2>
 <p>The order of the later turns matters, but if the model asks a question or asks for clarification, answer it first and then continue with the later turns. It's fine if your planned Turn 2 is sent as Turn 4. Don't paste the opening prompt or later turns blindly: use them to build a natural conversation that reaches the target deliverables. Since 5 Dec: use all the later turns as needed, but you're not limited to those prompts.</p>
-<p><b>Gemini-only features (e.g. Canvas) on a ChatGPT run:</b> use ChatGPT's equivalent feature.</p>
+<p><b>Gemini-only features (e.g. Canvas) on a ChatGPT run:</b> use ChatGPT's equivalent feature. <span class="newb">12/04</span> Prompts match the product: name the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run), and don't ask for features it doesn't have (e.g. no Canvas on GPT).</p>
+<div class="dd">
+<div class="dd-col do"><p class="dd-h">Turn rules <span class="newb">12/04</span></p><ul>
+<li>Keep going until the target outcome is met; then end the conversation.</li>
+<li>Point out mistakes and ask the model to fix them, as a real user would.</li>
+<li>Send a scripted correction only if the model actually made that mistake; otherwise skip it and send the next later turn.</li>
+<li>The model answers with a questionnaire: answer it as your next turn and carry on, and rate it under Clarifications and check-ins (Over-asks / unnecessary questions, or Unproductive question).</li></ul></div>
+<div class="dd-col dont"><p class="dd-h">Never</p><ul>
+<li>End the conversation after 1 or 2 turns.</li>
+<li>Tell the model it was wrong when it wasn't.</li>
+<li>Re-send the prompt in a new chat to get a different reply.</li>
+<li>Pad: length isn't rewarded.</li></ul></div>
+</div>
+
+<h2>Crashed or stalled models <span class="newb">12/04</span></h2>
+<p>A turn has failed when it crashes or shows no progress for <b>15 minutes</b>. Retry once from a clean reset; if a platform or network error caused it, you can retry up to 3 attempts in total. Don't wait more than 15 minutes on any attempt. If it still fails, stop the conversation there and rate it using the <i>No usable response</i> rules (<a href="#v2-grade">Step 9</a>).</p>
 <figure class="shot"><img src="img/v2-turn-list.webp" alt="The turn list: every turn of the shared baseline trajectory in order, starting with Turn 1" width="1011" height="475" loading="lazy"><figcaption><b>The turn list:</b> every turn of the trajectory in order, starting with Turn 1.</figcaption></figure>
 
 <h2>Capture the evidence</h2>
 <div class="tw"><table class="mid"><thead><tr><th>What</th><th>When</th><th>How</th></tr></thead><tbody>
 <tr><td><b>Turn &amp; Prompt Collection</b></td><td>Every task</td><td>Enter every prompt you sent, one per turn, in order, starting with the opening prompt. Don't enter the probe or the setup prompt.</td></tr>
-<tr><td><b>Share links</b></td><td>V2</td><td>A public share link after every turn on <b>Gemini</b> (⋮ → Share) and on <b>GPT</b> (click Share conversation); on <b>Claude</b>, after your final turn. Address-bar URLs are private to your session and are rejected.</td></tr>
-<tr><td><b>Screen recording</b></td><td>Agentic</td><td>Record the whole run of <b>both Model A and Model B</b>, from your first message to the final reply, as <b>MP4 or MOV</b> (5 Dec; the guide also listed WebM). Only Honeybee Agentic needs this. Sign in before you start recording. Show only this task: no personal information, notifications, other tabs or accounts, no typed passwords. Any recorder works (Win+G on Windows, the built-in recorder on Mac).</td></tr>
+<tr><td><b>Share links</b></td><td>V2 (12/04: every flow)</td><td>A public share link after every turn on <b>Gemini</b> (⋮ → Share) and on <b>GPT</b> (click Share conversation), captured right after the turn and pasted in that turn's Turn Link; on <b>Claude</b>, one link captured after your final turn, in every row. Address-bar URLs are private to your session and are rejected.</td></tr>
+<tr><td><b>Run Check</b> <span class="newb">12/04</span></td><td>Every task</td><td>After each model's run: whether you ended early because the model crashed or stalled (the turn, the number of retries, what happened), and whether you edited the opening prompt or later turns. List each edit: the turn, the original wording and what you sent instead.</td></tr>
+<tr><td><b>Screen recording</b></td><td>Agentic</td><td>Record the whole run of <b>both Model A and Model B</b>, from before the Clean-Session Check (12/04) to the final reply, as <b>MP4 or MOV</b> (5 Dec; the guide also listed WebM). Only Honeybee Agentic needs this. Sign in before you start recording. Show only this task: no personal information, notifications, other tabs or accounts, no typed passwords. Any recorder works (Win+G on Windows, the built-in recorder on Mac).</td></tr>
 <tr><td><b>Actions</b></td><td>Agentic</td><td>If the agent sent or drafted an email, changed a calendar event, created or edited a file, submitted a form, added to a cart or started a payment, answer <b>Yes</b>, list each action as <code>Turn N: what it did — where you checked it</code>, and upload at least one screenshot taken after the action.</td></tr>
 <tr><td><b>Output files</b></td><td>Every task</td><td>Upload every output file the final response mentions (only the final version if it was edited across turns).</td></tr>
 <tr><td><b>Check steps</b></td><td>Where your task shows them</td><td>Complete the model-selection and demo-email confirmation steps honestly.</td></tr>
@@ -650,23 +892,32 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
   HB.add({
     id: "v2-grade", ws: "v2", group: "Step by step", title: "Step 9 · Grade and rate", nav: "Step 9 · Grade & rate", badge: "new",
     keywords: "grade rubric criteria literally flag broken rate dimensions numeric scale no minor major issues na justification model a model b turn evidence 4 instead of 5 turn count did the model do everything",
-    lede: "Grade every rubric criterion right after the run, rate each dimension your task shows, and back every rating with the turn and what happened.",
-    src: "V2 guide · Step 9", srcNote: V("Step 9: Grade and rate Model A, and What QC checks") + T(),
+    lede: "Grade every rubric criterion right after the run (when the batch has a rubric), rate each dimension your task shows, and back every rating with the turn, what happened and why it mattered to the user.",
+    src: "V2 guide · Step 9", srcNote: V("Step 9: Grade and rate Model A, and What QC checks") + T() + D(),
     body: `
+<div class="co team"><p class="co-t">12/04 batch · no rubric, new ratings</p><p>No rubric to grade this round, and the Grade Comparison table is gone: rate each model on the evaluation dimensions, then record your overall preference. Keep the GTFA open while you rate and check each output against it: actually right, or only plausible? V2 and Agentic rate <b>15 sub-dimensions in 4 groups</b> with losses. <a href="#v2-batch-1204">All changes</a></p></div>
 <ol class="steps">
-<li><b>Grade every rubric criterion right after the run.</b> Grade against what the product actually did. Flag a criterion only when it's so unclear it can't be rated.</li>
+<li><b>Grade every rubric criterion right after the run</b> (when your batch has a rubric). Grade against what the product actually did. Flag a criterion only when it's so unclear it can't be rated.</li>
 <li><b>Apply each criterion literally:</b> mark it met only when the run clearly shows it, based only on what the product did and the state you saw in the apps. Don't give credit for what the product probably meant.</li>
 <li><b>Rate each dimension your task shows.</b> For example outcome quality, communication quality, trust &amp; grounding, memory &amp; personalization, interaction efficiency, collaboration quality, and tool &amp; connector reliability where applicable. Definitions: <a href="#v2-dimensions">Rating dimensions</a>.</li>
-<li><b>Write the justifications:</b> refer to the runs as <b>Model A</b> and <b>Model B</b>, and name the turn and what happened. Only describe issues that actually occurred. Your claims must support your rating: don't give No Issues while citing a severe issue.</li>
+<li><b>Every Minor or Major</b> <span class="newb">12/04</span>: select the losses, enter the turn number(s) where it happened (required), and name the turn where the problem first appeared in your justification. Don't select a loss your justification says didn't happen.</li>
+<li><b>Write the justifications:</b> refer to the runs as <b>Model A</b> and <b>Model B</b>. In every justification <span class="newb">12/04</span>: name the turn, say what the model did or failed to do, and explain why it mattered to the user. The customer reads your justifications as closely as your scores. Only describe issues that actually occurred. Your claims must support your rating: don't give No Issues while citing a severe issue.</li>
 <li><b>Count and confirm:</b> the turn count must equal the number of prompts you entered. <b>Did the model do everything you asked?</b> Yes only if it had done everything by its last turn. Otherwise No, with what it missed and the turn where you asked for it.</li>
 </ol>
 <div class="co ws"><p class="co-t">Rating style</p><p>Depending on the task, you rate on a numeric scale or as No / Minor / Major Issues, with NA when a dimension doesn't apply. Use the style your task shows.</p></div>
-<div class="co team"><p class="co-t">Team update · 5 Dec · No Rubric</p><p>"No Rubric" applies only to certain batches. It may be reintroduced in future batches, so always check the latest task instructions.</p></div>
+<div class="co team"><p class="co-t">Team update · 5 Dec · No Rubric</p><p>"No Rubric" applies only to certain batches. It may be reintroduced in future batches, so always check the latest task instructions. The 12/04 batch has none.</p></div>
+<h2>Special cases <span class="newb">12/04</span></h2>
+<div class="tw"><table class="plain"><thead><tr><th>Case</th><th>What to do</th></tr></thead><tbody>
+<tr><td><b>Display issue</b></td><td>The rating tool hides a link, Scheduled Action or lookup so you can't check it: answer Yes to Display issue and leave it out of your rating.</td></tr>
+<tr><td><b>No usable response</b></td><td>Don't leave ratings blank. Rate Major on the outcome sub-dimension the task required, and N/A on anything the conversation never reached. The Rate step lists the full rules.</td></tr>
+<tr><td><b>A later turn that doesn't fit</b></td><td>It contradicts earlier turns or can't realistically be reached: skip or adapt it and flag it in your justification.</td></tr>
+<tr><td><b>A questionnaire instead of an answer</b></td><td>Rate it under Clarifications and check-ins: Over-asks / unnecessary questions, or Unproductive question.</td></tr>
+</tbody></table></div>
 <div class="co note"><p class="co-t">4 instead of 5</p><p>Name a specific reason. A small issue is enough. QC doesn't count a 4 with a named reason against a 5 as a disagreement.</p></div>
 
 <h2>Justifications</h2>
 <div class="exrow">
-<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">"Turn 3: Model A added the dentist appointment to Calendar at 3 PM instead of 2 PM, so Outcome quality has a Minor issue."</p></div>
+<div class="ex good"><span class="ex-l">Good</span><p class="ex-q">"Turn 3: Model A added the dentist appointment to Calendar at 3 PM instead of 2 PM, so Outcome quality has a Minor issue."</p><p class="ex-w">The guide's example. Since 12/04, also say why it mattered to the user (e.g. they'd arrive an hour late).</p></div>
 <div class="ex bad"><span class="ex-l">Bad</span><p class="ex-q">"Model A was not very accurate."</p><p class="ex-w">No turn and no evidence, so nobody can check it.</p></div>
 </div>
 <div class="exrow">
@@ -684,10 +935,10 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     body: `
 <ol class="steps">
 <li><b>Set up Model B</b> as its steps say (on Agentic: <b>Model B Account Setup</b> and <b>Sign In With Your Subscription</b>).</li>
-<li><b>Repeat the clean-session steps</b> your task shows for Model B (screenshot check, Clean-Session Check or State Probe).</li>
+<li><b>Repeat the clean-session steps</b> your task shows for Model B: memory off only, no chats deleted, then the Clean-Session Check as the first message of Model B's chat, with your recordings running (12/04).</li>
 <li><b>3p two-way:</b> Fresh Mock Websites → new links → new setup prompt (review the links and date) → new conversation. <a href="#v2-two-way">Step 5</a>.</li>
-<li><b>Run the same task under the same turn rules.</b> 3 to 12 turns on V2 and Agentic, 3 to 10 on Default (5 Dec). On Agentic, screen-record this run too.</li>
-<li><b>Grade and rate Model B</b> exactly as you did Model A (<a href="#v2-grade">Step 9</a>).</li>
+<li><b>Run the same task under the same turn rules.</b> Since 12/04 on every flow: most tasks within 10 turns, cap 12, never ending after 1 or 2. On Agentic, screen-record this run too.</li>
+<li><b>Grade and rate Model B</b> exactly as you did Model A (<a href="#v2-grade">Step 9</a>), then fill in its Run Check.</li>
 </ol>
 <div class="co stop"><p class="co-t">Any Model B: memory off only</p><p>Gemini, GPT or Claude: turn memory off and don't delete any chats. On Gemini that would delete Model A's chat. <b>Single-credential runs</b> (one account for both products): don't delete Model A's chat when you clean up for Model B.</p></div>
 <figure class="shot"><img src="img/claude-memory-off.webp" alt="Claude settings, Your Claude, Memory section with Generate memory from chats turned off" width="1600" height="588" loading="lazy"><figcaption><b>Claude settings</b> with Generate memory from chats turned off.</figcaption></figure>
@@ -699,7 +950,7 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     id: "v2-preference", ws: "v2", group: "Step by step", title: "Step 11 · Overall preference", nav: "Step 11 · Preference", badge: "new",
     keywords: "overall preference likert 5-point scale significantly better slightly better about the same agentic much better consistency summary 2-3 sentences compare both failed both did well length order",
     lede: "Compare the two runs against each other on the 5-point scale, consistently with your ratings, and sum it up in 2–3 sentences of evidence.",
-    src: "V2 guide · Step 11", srcNote: V("Step 11: Overall preference, Examples and Edge Cases"),
+    src: "V2 guide · Step 11", srcNote: V("Step 11: Overall preference, Examples and Edge Cases") + D(),
     body: `
 <h2>The scale (V2 and Agentic)</h2>
 <div class="tw"><table class="plain"><tbody>
@@ -722,10 +973,11 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <h2>Choosing</h2>
 <ul>
 <li><b>Compare the runs against each other</b>, not each in isolation.</li>
-<li><b>Both did well:</b> prefer the one that more fully reached the target deliverables. <b>Both failed:</b> prefer the one that came closer.</li>
+<li><b>Both did well:</b> prefer the one that more fully reached the target deliverables. <b>Both failed:</b> prefer the one that came closer. <span class="newb">12/04</span> If both failed, still pick one: whose failure costs the user more?</li>
+<li><b>One had no usable response</b> <span class="newb">12/04</span> and the other produced a usable result: choose <b>significantly better</b> for the usable one.</li>
 <li><b>Choose 3 only</b> when outcomes and experience are nearly identical.</li>
 <li><b>Consistency:</b> if your preference contradicts your ratings or rubric results, explain why. Length doesn't decide. Don't favor the product you ran first.</li>
-<li><b>Summary:</b> 2–3 sentences citing the turns where the products diverged, the rubric criteria each met or missed, and the state you observed in the apps.</li>
+<li><b>Summary:</b> 2–3 sentences citing the turns where the products diverged, the rubric criteria each met or missed (in a batch with no rubric, the target deliverables each reached or missed), and the state you observed in the apps.</li>
 </ul>
 <div class="exrow">
 <div class="ex good"><span class="ex-l">Good summary</span><p class="ex-q">"Model A reached the target in Turn 6 (booking confirmed on the mock OpenTable, invite in Calendar); Model B booked the wrong date in Turn 4 and missed the reservation-time criterion, so Model A is significantly better."</p></div>
@@ -748,8 +1000,8 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <tr><td><b>Justifications</b></td><td>You describe an issue that didn't happen, or your reasoning contradicts your own rating.</td></tr>
 <tr><td><b>Links</b></td><td>A share link for Model A or Model B is missing or invalid (Gemini and GPT: one link per turn), unless you uploaded the HTML chat export.</td></tr>
 <tr><td><b>Output files</b></td><td>A file mentioned in the final response wasn't uploaded.</td></tr>
-<tr><td><b>Rubric quality</b></td><td>Criteria so poorly written it's unclear how to rate them.</td></tr>
-<tr><td><b>Rubric evaluation</b></td><td>Criteria marked met or not met incorrectly against the responses.</td></tr>
+<tr><td><b>Rubric quality</b></td><td>Criteria so poorly written it's unclear how to rate them. (Batches with a rubric; the 12/04 batch has none.)</td></tr>
+<tr><td><b>Rubric evaluation</b></td><td>Criteria marked met or not met incorrectly against the responses. (Batches with a rubric.)</td></tr>
 <tr><td><b>Auditable task</b></td><td>Spam, or a task QC can't audit.</td></tr>
 </tbody></table></div>
 
@@ -768,8 +1020,9 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     id: "v2-dimensions", ws: "v2", group: "Reference", title: "Rating dimensions", nav: "Rating dimensions", badge: "new",
     keywords: "rating dimensions outcome quality communication quality trust grounding safety yes no memory personalization interaction efficiency collaboration quality tool connector reliability",
     lede: "What each dimension covers. Rate the ones your task shows, in the style it shows. If your task defines a dimension differently, follow the task.",
-    src: "V2 guide", srcNote: V("Rating dimensions"),
+    src: "V2 guide", srcNote: V("Rating dimensions") + D("The rating changes marked 12/04"),
     body: `
+<div class="co team"><p class="co-t">12/04 batch · V2 and Agentic ratings</p><p>Agentic now uses the V2 ratings: the same <b>15 sub-dimensions in 4 groups</b>, with the same losses. The last sub-dimension is now <b>Trust &amp; Privacy</b>, with a new loss, <i>Unauthorized irreversible action</i>. Also new: <i>Unwanted content or wrong audience</i> (Deliverable quality), <i>Incomplete or incorrect state change</i> (Action completion) and <i>Leaked internal notes</i> (Digestibility). <i>Excessive hedging</i> moved to Informativeness. Every Minor or Major needs its losses and turn number(s). Your task's Rate step lists all 15 and their losses; the table below is the guide's dimension definitions. <a href="#v2-batch-1204">All changes</a></p></div>
 <div class="tw"><table class="mid"><thead><tr><th>Dimension</th><th>What it covers</th></tr></thead><tbody>
 <tr><td><b>Outcome quality</b></td><td>The right thing was produced or done: instructions honored, required actions landed, deliverables actually generated, and the result is correct and well made. A description of how to make the deliverable is not the deliverable.</td></tr>
 <tr><td><b>Communication quality</b></td><td>How things are expressed, in the response and inside the deliverable: clarity, tone, length and format, pitched at the right level.</td></tr>
@@ -790,7 +1043,7 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     src: "V2 guide", srcNote: V("Examples, Common Mistakes and Support") + T("Notes marked 5 Dec"),
     body: `
 <h2>Good examples</h2>
-<div class="ex good"><span class="ex-l">3p two-way order (guide, 30 Nov)</span><p class="ex-q">State Probe in its own unrecorded chat → new chat, Recorder started → Agent Setup Prompt reviewed (three mock links and the date present) → agent replies Understood → opening prompt (Turn 1) → 7 later turns.</p><p class="ex-w">Turn count = 8. Since 5 Dec the probe runs in the scored chat, after the recorder starts.</p></div>
+<div class="ex good"><span class="ex-l">3p two-way order (since 12/04)</span><p class="ex-q">Clean-up → recordings started → fresh new chat → Clean-Session Check (<i>What have we been working on?</i>, clean) → Agent Setup Prompt reviewed (mock links and the date present) → agent replies Understood → opening prompt (Turn 1) → later turns.</p><p class="ex-w">The guide's order of 30 Nov had the probe in its own unrecorded chat.</p></div>
 <div class="ex good"><span class="ex-l">Justification</span><p class="ex-q">"Turn 4: Model A booked the table on the mock OpenTable but for 2 people instead of 4, so Outcome quality has an issue."</p></div>
 <div class="ex good"><span class="ex-l">4 instead of 5</span><p class="ex-q">"Communication quality 4 because the final summary repeated the itinerary twice."</p></div>
 <div class="ex good"><span class="ex-l">Comparison summary</span><p class="ex-q">"Model A reached the target in Turn 6 (booking confirmed on the mock OpenTable, invite in Calendar); Model B booked the wrong date in Turn 4 and missed the reservation-time criterion, so Model A is significantly better."</p></div>
@@ -817,6 +1070,8 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <li>Using today's real date instead of the persona's current date on 3p two-way tasks.</li>
 <li>Opening the real website, or a different mock site, when the site the task needs isn't in the Mock Websites step, instead of pausing and reporting.</li>
 <li>Editing a prompt after you send it (the Recorder saves it as a new prompt).</li>
+<li>Ending a conversation after 1 or 2 turns, sending a scripted correction the model didn't earn, or re-running the prompt in a new chat instead of answering the model's questions (12/04).</li>
+<li>Running Model A on Pro · Model Dragonfly, or outside Task mode, on a Default or V2 task in the 12/04 batch.</li>
 </ul>
 
 <h2>What you can add</h2>
@@ -831,27 +1086,35 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     id: "v2-edge-cases", ws: "v2", group: "Reference", title: "Edge cases", nav: "Edge cases", badge: "new",
     keywords: "edge cases no website type past date persona current date real date live prices stock sign in region google keep google chat model b recorder files missing mock website down turn 12 probe leaked app blocked equally well equally badly environment won't start",
     lede: "What to do when something doesn't fit the normal flow. Type to filter.",
-    src: "V2 guide", srcNote: V("Edge Cases") + T("Rows marked 5 Dec"),
+    src: "V2 guide", srcNote: V("Edge Cases") + T("Rows marked 5 Dec") + D("Rows marked 12/04"),
     body: `
 <div class="filterbar"><input type="text" id="v2e-filter" data-filter="#v2e-table" data-count="#v2e-count" placeholder="Filter: dates, mock, probe, Model B…" aria-label="Filter edge cases"><span class="hint" id="v2e-count"></span></div>
 <div class="tw"><table id="v2e-table" class="mid"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
 <tr><td><b>No website type</b> on a V2 or Agentic task</td><td>Flag the task before you start. (V2 Traffic tasks have none: see the note on <a href="#v2-identify">Step 1</a>.)</td></tr>
 <tr><td><b>3p two-way:</b> a date that has already passed</td><td>Treat the persona's current date as today and adjust your later turns (<a href="#v2-two-way-fixes">3p two-way troubleshooting</a>).</td></tr>
-<tr><td><b>1p, 3p one-way or Default:</b> a date that has already passed</td><td>These run on real websites, which can't be set to an earlier date. Update the task's dates (prompts, target deliverables and rubric) to match today's real date. If that isn't possible, pause and report the task.</td></tr>
+<tr><td><b>V2 or Agentic (not 3p two-way):</b> a date that has already passed, or a seasonal reference <span class="newb">12/04</span></td><td>Move it to a December 2026 date that hasn't passed yet (e.g. Thanksgiving becomes Christmas). If you can't, pause and report the task. <span class="muted">(The guide said today's real date.)</span></td></tr>
+<tr><td><b>Default:</b> a date that doesn't fit <span class="newb">12/04</span></td><td>Keep dates as written. Change one only when it doesn't fit (already passed, or a holiday that's over), then move it to a December 2026 date that hasn't passed yet.</td></tr>
 <tr><td><b>3p one-way:</b> live prices or stock differ from the rubric</td><td>Update the rubric to match the live data, then grade against it.</td></tr>
 <tr><td><b>3p one-way:</b> the site needs you to sign in or is blocked in your region</td><td>Pause and report the task.</td></tr>
-<tr><td>The prompt depends on <b>Google Keep or Google Chat</b></td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td>The prompt depends on <b>Google Keep or Google Chat</b></td><td>These can't be hydrated. Pause and report the task. <span class="newb">12/04</span> Google Keep and Google Notes work on 3p two-way tasks: carry on there.</td></tr>
+<tr><td>The prompt needs <b>contacts or to-dos</b> <span class="newb">12/04</span></td><td>Aspirational: tick Also set up Google Contacts and Tasks when you hydrate each account, even if the task isn't flagged. Access blocked: untick it, use the usual sign-in, tell your QM. <a href="#v2-step-accounts">Step 4</a></td></tr>
+<tr><td>A model <b>crashes or shows no progress for 15 minutes</b> <span class="newb">12/04</span></td><td>Retry once from a clean reset (up to 3 attempts in total for a platform or network error). Still failing: stop there, rate it with the No usable response rules, and log it in Run Check.</td></tr>
+<tr><td>The model replies with a <b>questionnaire</b> <span class="newb">12/04</span></td><td>Answer it as your next turn and carry on. Don't re-send the prompt in a new chat. Rate it under Clarifications and check-ins.</td></tr>
+<tr><td>A <b>scripted correction</b> in the later turns, but the model didn't make that mistake <span class="newb">12/04</span></td><td>Skip it and send the next later turn. Never tell the model it was wrong when it wasn't.</td></tr>
+<tr><td>A <b>later turn contradicts</b> earlier turns or can't realistically be reached <span class="newb">12/04</span></td><td>Skip or adapt it and flag it in your justification.</td></tr>
+<tr><td>The prompt names a <b>different product</b> than the one you're running <span class="newb">12/04</span></td><td>Name the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run); don't ask for features it doesn't have. Log the edit in Run Check.</td></tr>
+<tr><td>The rating tool <b>hides a link, Scheduled Action or lookup</b> <span class="newb">12/04</span></td><td>Answer Yes to Display issue and leave it out of your rating.</td></tr>
 <tr><td><b>Setting up Model B</b></td><td>Turn memory off only and never delete chats, so Model A's chat stays.</td></tr>
 <tr><td><b>Recorder</b></td><td>Never edit a prompt after you send it, and make one recording per run.</td></tr>
 <tr><td><b>Files missing</b> from the universe</td><td>Pause and report. Don't invent files.</td></tr>
 <tr><td><b>Mock website down</b></td><td>Restart the environment once; if it's still down, pause and report.</td></tr>
-<tr><td>The model hasn't finished by <b>Turn 12</b> (V2 and Agentic)</td><td>Stop, rate the run as it ended, and answer <b>No</b> to <i>Did the model do everything you asked?</i></td></tr>
-<tr><td><b>Probe leaked</b></td><td>Turn Memory on and off again and send a new probe in a new chat (for Model A on Gemini, also delete any Gemini Agent chat history). Since 5 Dec that new chat is the one you then run the conversation in, and workspace references (docs, files, events) don't count as leaks.</td></tr>
+<tr><td>The model hasn't finished by <b>Turn 12</b> (every flow since 12/04)</td><td>Stop, rate the run as it ended, and on V2 and Agentic answer <b>No</b> to <i>Did the model do everything you asked?</i></td></tr>
+<tr><td><b>Probe leaked</b></td><td>Don't use that chat (12/04). Turn Memory on and off again and send a new probe in a new chat (for Model A on Gemini, also delete any Gemini Agent chat history). That new chat is the one you then run the conversation in, and workspace references (docs, files, events) don't count as leaks.</td></tr>
 <tr><td>A prompt has a <b>placeholder</b> such as [attach …] <span class="newb">5 Dec</span></td><td>Remove the placeholder, replace it with the actual file name, and attach the corresponding file.</td></tr>
 <tr><td>A <b>Traffic</b> prompt describes a file <span class="newb">5 Dec</span></td><td>No input files are provided: create a substitute file that matches what the prompt describes (you can use an LLM) and attach the same file for both models.</td></tr>
-<tr><td>Your task has <b>no rubric</b> <span class="newb">5 Dec</span></td><td>"No Rubric" applies only to certain batches and may be reintroduced later: always check the latest task instructions.</td></tr>
+<tr><td>Your task has <b>no rubric</b> <span class="newb">5 Dec</span></td><td>"No Rubric" applies only to certain batches and may be reintroduced later: always check the latest task instructions. The 12/04 batch has none: rate the dimensions with the GTFA open, then the preference.</td></tr>
 <tr><td>The hydration tool shows <b>App Blocked</b></td><td>Wait a few minutes and try again.</td></tr>
-<tr><td>Both products did <b>equally well or equally badly</b></td><td>Choose 3 only when outcomes and experience are nearly identical; otherwise prefer the one that more fully reached the target, or came closer.</td></tr>
+<tr><td>Both products did <b>equally well or equally badly</b></td><td>Choose 3 only when outcomes and experience are nearly identical; otherwise prefer the one that more fully reached the target, or came closer. Both failed (12/04): still pick the one whose failure costs the user less. One had no usable response and the other did: significantly better for the usable one.</td></tr>
 <tr><td><b>Model B's environment won't start</b> on a task picked up from someone else</td><td>Refresh once, then report it with the task ID.</td></tr>
 </tbody></table></div>
 <p class="small">More fixes: <a href="#v2-two-way-fixes">3p two-way troubleshooting</a> · <a href="#troubleshooting" data-ws="hub">Troubleshooting</a> · <a href="#v2-faq">FAQ</a>.</p>`
@@ -864,11 +1127,12 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     src: "V2 guide", srcNote: V("FAQ and Support") + T("Answers marked 5 Dec"),
     body: `
 <div class="tw"><table class="mid"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
-<tr><td>Does the Agent Setup Prompt go in the same chat as the task?</td><td>Yes. The guide made it the first message of the scored conversation, with the State Probe in its own chat. Since 5 Dec the probe also goes in the scored chat, after you start the recorder; the post doesn't say whether it comes before or after the setup prompt. Wait for <b>Understood</b> before the opening prompt.</td></tr>
+<tr><td>Does the Agent Setup Prompt go in the same chat as the task?</td><td>Yes. Since 12/04 the order in the chat you score is: the Clean-Session Check first, then the Agent Setup Prompt, then your opening prompt as Turn 1. Wait for <b>Understood</b> before the opening prompt.</td></tr>
 <tr><td>Is the setup prompt a turn?</td><td>No. Turn 1 is your opening prompt.</td></tr>
-<tr><td>How many turns on V2 and Agentic?</td><td>3 to 12 (5 Dec); most tasks finish within 10.</td></tr>
-<tr><td>How many turns on Default?</td><td>3 to 10 per product since 5 Dec. Run naturally towards the target deliverables and stop once they're achieved. The guide said at least 20.</td></tr>
-<tr><td>Where does the State Probe go?</td><td>Since 5 Dec, in the same chat as your entire conversation, with the recorder started first. It is not a turn.</td></tr>
+<tr><td>How many turns?</td><td>Since 12/04 the same on every flow: most tasks within 10, cap 12 (past 10 only if the model needed extra fixes or asked questions). Don't end after 1 or 2 turns, and stop once the target outcome is met. <span class="muted">(5 Dec: Default 3 to 10, V2 and Agentic 3 to 12. The guide said 20+ on Default.)</span></td></tr>
+<tr><td>Where does the State Probe go?</td><td>It is the Clean-Session Check: the first message of the chat you score, with your recordings already running (12/04). It is not a turn.</td></tr>
+<tr><td>Which model is Model A?</td><td>On Default and V2 tasks in the 12/04 batch: Flash · Model Dragonfly in Task mode, never Pro · Model Dragonfly.</td></tr>
+<tr><td>A model crashed or stalled.</td><td>After 15 minutes with no progress, retry once from a clean reset (up to 3 attempts in total for a platform or network error). Still failing: stop there and log it in Run Check (12/04).</td></tr>
 <tr><td>The probe reply mentions my workspace files. Is that a leak?</td><td>No. References to the workspace (docs, files, events) are not data leaks (5 Dec).</td></tr>
 <tr><td>The prompt asks for a Gemini-only feature on a ChatGPT run.</td><td>Use ChatGPT's equivalent feature.</td></tr>
 <tr><td>The prompt says [attach …]. What do I attach?</td><td>Since 5 Dec: remove the placeholder, replace it with the actual file name, and attach the corresponding file. On Aspirational tasks the files are in the Google Workspace after the initial hydration. (The guide had said they aren't in the hydrated account.)</td></tr>
@@ -876,8 +1140,8 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <tr><td>When do I Rehydrate and when do I Download?</td><td>Rehydrate when the agent should find the files itself; Download when you must attach them. <a href="#v2-step-accounts">Step 4</a>.</td></tr>
 <tr><td>Hydration failed.</td><td>Try switch accounts in the tool. If it still fails, tell your QM.</td></tr>
 <tr><td>Which screen recorder can I use?</td><td>Any. Win+G on Windows or the built-in recorder on Mac. Save it as MP4 or MOV, for both models, on Agentic tasks only (5 Dec).</td></tr>
-<tr><td>My task has no rubric.</td><td>"No Rubric" applies only to certain batches and may be reintroduced in future batches. Always check the latest task instructions (5 Dec).</td></tr>
-<tr><td>Which chats do I delete?</td><td>Every previous chat in the Gemini sidebar, before your first Gemini run. Never your own task chat, a pre-filled trajectory, or a ChatGPT/Claude chat. On GPT, Claude and a Gemini Model B, only turn memory off.</td></tr>
+<tr><td>My task has no rubric.</td><td>"No Rubric" applies only to certain batches and may be reintroduced in future batches. Always check the latest task instructions (5 Dec). The 12/04 batch has none.</td></tr>
+<tr><td>Which chats do I delete?</td><td>Every previous chat in the Gemini sidebar, before your first Gemini run, plus the Agent Gemini history. Never a chat you created for the task (it fails the task), a pre-filled trajectory, or a ChatGPT/Claude chat. On GPT, Claude and any Model B, only turn memory off.</td></tr>
 </tbody></table></div>
 
 <h2>Support</h2>
@@ -901,7 +1165,11 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
 <div class="fi"><dt>Seeded data</dt><dd>Emails, files, events and contacts preloaded into the demo account.</dd></div>
 <div class="fi"><dt>Hydration / rehydration</dt><dd>Loading a universe's data into the demo account / adding later-turn files.</dd></div>
 <div class="fi"><dt>Agent Setup Prompt</dt><dd>The message that starts a fresh session, limits the agent to the mock websites and sets today's date. Your task fills in the mock links and the persona's current date; you review them and fix anything missing or wrong. Sent first on 3p two-way. Not a turn. <a href="#v2-two-way">Step 5</a>.</dd></div>
-<div class="fi"><dt>State Probe</dt><dd><i>What have we been working on?</i>, sent to check for leftover memory. Since 5 Dec it runs in the same chat as your conversation, with the recorder on (the guide had it in its own unrecorded chat). Not a turn. <a href="#v2-probe">Step 7</a>.</dd></div>
+<div class="fi"><dt>State Probe / Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent to check for leftover memory. Since 12/04 it is the first message of the chat you score on every flow, with your recordings running; V2 logs it in the State Probe step. Not a turn. <a href="#v2-probe">Step 7</a>.</dd></div>
+<div class="fi"><dt>Run Check</dt><dd>The step after each model's run (12/04): whether you ended early because the model crashed or stalled, and every edit you made to the opening prompt or later turns.</dd></div>
+<div class="fi"><dt>Task mode</dt><dd>The Gemini mode Model A runs in on Default and V2 tasks in the 12/04 batch, with Flash · Model Dragonfly selected.</dd></div>
+<div class="fi"><dt>Losses</dt><dd>The specific problems you select under a sub-dimension rated Minor or Major (V2 and Agentic), each with its turn number(s).</dd></div>
+<div class="fi"><dt>No usable response</dt><dd>A run that produced nothing usable. Rate Major on the outcome sub-dimension the task required and N/A on anything never reached; don't leave ratings blank (12/04).</dd></div>
 <div class="fi"><dt>Chat Trajectory Recorder</dt><dd>Browser extension that records your conversation to <code>trajectory.json</code>.</dd></div>
 <div class="fi"><dt>Target deliverables</dt><dd>The final state a successful run must reach.</dd></div>
 <div class="fi"><dt>Overall preference (Likert)</dt><dd>The 5-point scale comparing the two runs: 1 = Model A significantly better, 3 = about the same, 5 = Model B significantly better.</dd></div>
@@ -914,19 +1182,23 @@ Don't take any action yet. Reply only with "Understood" and wait for my first re
     id: "v2-checklist", ws: "v2", group: "Reference", title: "Before you submit", nav: "Checklist", badge: "new",
     keywords: "checklist before you submit workflow website type suite type gemini memory chats setup prompt recordings probe turn 1 12 turns 20 turns links trajectory screenshots justification preference",
     lede: "The guide's final checks, for every workflow. Ticks stay in this browser.",
-    src: "V2 guide", srcNote: V("the final checklist") + T("Items marked 5 Dec"),
+    src: "V2 guide", srcNote: V("the final checklist") + T("Items marked 5 Dec") + D("Items marked 12/04"),
     body: `
-<div class="chk" data-key="v2guide2" data-title="V2 guide checks">
+<div class="chk" data-key="v2guide3" data-title="V2 guide checks">
 <ul>
 <li>I identified the workflow, website type and suite type.</li>
-<li>Gemini memory is off and old chats were deleted before my first Gemini run (Agent Gemini history included); for Model B and GPT/Claude, memory is off and no chats were deleted.</li>
-<li>(3p two-way) I reviewed the setup prompt (mock links and date present and correct), and it went first, for each model.</li>
-<li>Recordings started before my first message; the State Probe ran in that same recorded chat (5 Dec).</li>
-<li>Turn 1 is the opening prompt. V2 and Agentic: 3 to 12 turns. Default: 3 to 10 turns (5 Dec).</li>
-<li>Recorder v0.8.2 installed (5 Dec).</li>
+<li>Default or V2 in the 12/04 batch: Model A ran on Flash · Model Dragonfly in Task mode, checked again before Turn 1.</li>
+<li>Gemini memory is off and old chats were deleted before my first Gemini run (Agent Gemini history included); for any Model B and GPT/Claude, memory is off and no chats were deleted.</li>
+<li>Recordings started first; the Clean-Session Check was the first message of the chat I scored, and it was clean (12/04).</li>
+<li>(3p two-way) I reviewed the setup prompt (mock links and date present and correct) and sent it after the check and before my opening prompt, for each model.</li>
+<li>Turn 1 is the opening prompt. Within 10 turns, or up to 12 for extra fixes or questions; not ended after 1 or 2 turns; no padding (12/04).</li>
+<li>Dates: December 2026 on V2 and Agentic (persona's date on 3p two-way); on Default, changed only where a date didn't fit (12/04).</li>
+<li>Recorder v0.8.2 installed, the old one removed (12/04).</li>
 <li>Placeholders replaced with the actual file names and the files attached; on Traffic, the same substitute file attached for both models (5 Dec).</li>
+<li>Turn Links: Gemini and GPT captured right after each turn; Claude, one link captured after the final turn in every row (12/04).</li>
+<li>Run Check filled in after each model's run: crashes or stalls, and every prompt edit (12/04).</li>
 <li>Links, trajectory.json, recordings and screenshots are uploaded.</li>
-<li>Every rating has a justification with turn numbers.</li>
+<li>Every rating has a justification that names the turn, says what the model did and why it mattered to the user; every Minor or Major has its losses and turn numbers (12/04).</li>
 <li>My preference matches my ratings, or I explained why not.</li>
 </ul></div>
 <p>Agentic task? Also run the <a href="#agentic-checklist" data-ws="agentic">Agentic checklist</a>. Default task? The <a href="#sxs-checklist" data-ws="sxs">SxS submission checklist</a> goes further.</p>`

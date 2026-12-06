@@ -4,13 +4,14 @@
   var G = "Honeybee SxS — Contributor Guidelines, version of 2026-11-21";
   function S(n) { return "From " + G + ", section " + n + "."; }
   var SP = "Gemini vs. Gemini Spark reference guide, version of 2026-09-18";
+  var B4 = ' Rules marked 12/04 come from the required form <a href="#v2-batch-1204" data-ws="v2">What\'s Changed (12/04 New Batch)</a> (read 2026-12-06), which applies to Default (V1) tasks too.';
 
   /* ============================== START HERE ============================== */
 
   HB.add({
     id: "sxs", ws: "sxs", group: "Start here", title: "Honeybee SxS", nav: "Overview",
     keywords: "overview workflow queue 2 evaluation phase side by side default",
-    lede: "The evaluation item is already built. You run it as a natural conversation on two models (3 to 10 turns since the team's 5 Dec update), grade each run against the existing rubric, rate it on eight dimensions, and record one side-by-side preference. Every task follows the same workflow; only the model and the task type change.",
+    lede: "The evaluation item is already built. You run it as a natural conversation on two models (most tasks within 10 turns, cap 12, since the 12/04 batch), grade each run against the existing rubric when the batch has one, rate it on eight dimensions, and record one side-by-side preference. Every task follows the same workflow; only the model and the task type change.",
     chips: [{ ws: true, html: "Queue 2 of 2 · Evaluation phase" }],
     src: "SxS Guidelines",
     after: function (root) {
@@ -20,6 +21,7 @@
     body: `
 <div data-when="downtime"><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS is in <b>downtime</b>. Finish any task you already claimed; after your last one, "No tasks available" is expected. Do not buy or renew subscriptions until the team announces the next batch. Details: <a href="#status">Project status</a>.</p></div></div><div data-when="live" hidden><div class="co team"><p class="co-t">Project status · <span data-status-text="asOf">2026-11-26</span></p><p>Honeybee SxS has tasks. Read the latest daily thread before you claim one. Details: <a href="#status">Project status</a>.</p></div></div>
 
+<div class="co team"><p class="co-t">Required read · 12/04 New Batch · Default (V1) too</p><p>Model A is <b>Flash · Model Dragonfly in Task mode</b>. No rubric this round. The <b>Clean-Session Check</b> replaces the chat clean-up step, dates stay as written unless one doesn't fit, a <b>Run Check</b> follows each run, every dimension gets a relevant turn(s) field, and the 20-turn target is gone: most tasks within 10 turns, cap 12. <a href="#v2-batch-1204" data-ws="v2">What changed</a></p></div>
 <div class="co ws"><p class="co-t">New: one official guide for every workflow</p><p>The <b>Honeybee V2 New Guidelines</b> (updated 2026-11-30) also cover Default tasks. Where they differ from these SxS guidelines, the pages say so. <a href="#v2" data-ws="v2">Read the guide</a> · <a href="#sxs-run">What differs</a></p></div>
 
 <h2>A task, start to finish</h2>
@@ -28,15 +30,16 @@
 <li><div class="flow-t"><a href="#sxs-task-type">Read the top of the task</a></div><div class="flow-d">Workflow label (Default, V2 or Agentic), task type (Traffic or Aspirational), the two models under "What You'll Do", and whether the base side is already filled in. Copy the task ID and check the expiration time.</div></li>
 <li><div class="flow-t"><a href="#sxs-models">Line up the right accounts</a></div><div class="flow-d">Gemini runs on the demo Google account in the task (primary credentials; backup only if the primary fails). GPT and Claude run on the account where you bought the subscription.</div></li>
 <li><div class="flow-t"><a href="#hydration-status">Check and reset the account</a> <span class="tag asp">Aspirational</span></div><div class="flow-d">Confirm the universe in the status checker, switch universes if needed, and reset before each model's run.</div></li>
-<li><div class="flow-t"><a href="#sxs-setup">Set up</a></div><div class="flow-d"><span class="stepno">Steps 1–3</span>Account screenshot, Gemini memory off and history cleared, connectors inside GPT or Claude (Aspirational), exact model plus selector screenshot, Extended thinking where required, repo fork on code items.</div></li>
+<li><div class="flow-t"><a href="#sxs-setup">Set up</a></div><div class="flow-d"><span class="stepno">Steps 1–3</span>Account screenshot, the Clean-Session Check (12/04), connectors inside GPT or Claude (Aspirational), exact model plus selector screenshot (Model A: Flash · Model Dragonfly in Task mode in the 12/04 batch), Extended thinking where required, repo fork on code items.</div></li>
 <li><div class="flow-t"><a href="#recorder">Start the recording tool</a></div><div class="flow-d">The Chat Trajectory Recorder v0.8.2 is mandatory on every task (5 Dec). Recording runs from the first prompt to the last response.</div></li>
-<li><div class="flow-t"><a href="#sxs-run">Run 3 to 10 turns</a></div><div class="flow-d">Opening prompt verbatim as Turn 1 (the V2 guide says adapt it: <a href="#sxs-run">note</a>). Steer like a real user toward the deliverables. Check the model picker after Turn 1 and after every turn.</div></li>
+<li><div class="flow-t"><a href="#sxs-run">Run the conversation</a></div><div class="flow-d">The Clean-Session Check first, then the opening prompt as Turn 1 (verbatim in these guidelines; the V2 guide says adapt it: <a href="#sxs-run">note</a>). Steer like a real user toward the deliverables: most tasks within 10 turns, cap 12 (12/04). Check the model picker after Turn 1 and after every turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-turns">Log every turn</a></div><div class="flow-d"><span class="stepno">Step 4</span>One entry per turn: exact prompt, Turn Link, files the model touched, and exactly one key turn.</div></li>
 <li><div class="flow-t"><a href="#sxs-capture">Capture the trajectory</a></div><div class="flow-d"><span class="stepno">Step 7</span>Paste the public share link at the <code>URL&gt;</code> prompt, Capture Files, Save, and confirm the whole run on Agent Execution.</div></li>
 <li><div class="flow-t"><a href="#sxs-outputs">Submit the final evidence</a></div><div class="flow-d"><span class="stepno">Steps 8–9</span>Final link (Claude: the updated one), chat PDF, final output files, then lint.</div></li>
-<li><div class="flow-t"><a href="#sxs-grading">Grade and annotate</a></div><div class="flow-d"><span class="stepno">Steps 10–11</span>Every criterion pass or fail on evidence, each linked to its turn.</div></li>
-<li><div class="flow-t"><a href="#sxs-dimensions">Rate the eight dimensions</a></div><div class="flow-d"><span class="stepno">Step 12</span>1–5 each (Safety is Yes/No), 200+ character justifications, turns cited below 5.</div></li>
-<li><div class="flow-t"><a href="#sxs-preference">Record the preference</a></div><div class="flow-d"><span class="stepno">Step 13</span>One 1–7 judgment with an evidence-backed summary that says Model A and Model B.</div></li>
+<li><div class="flow-t"><a href="#sxs-grading">Grade and annotate</a></div><div class="flow-d"><span class="stepno">Steps 10–11</span>When the batch has a rubric (none in 12/04): every criterion pass or fail on evidence, each linked to its turn.</div></li>
+<li><div class="flow-t"><a href="#sxs-dimensions">Rate the eight dimensions</a></div><div class="flow-d"><span class="stepno">Step 12</span>1–5 each (Safety is Yes/No), 200+ character justifications that name the turn, what happened and why it mattered to the user; a relevant turn(s) field on every dimension (12/04).</div></li>
+<li><div class="flow-t"><a href="#sxs-preference">Record the preference</a></div><div class="flow-d"><span class="stepno">Step 13</span>One 1–7 judgment with a 2–3 sentence summary that says Model A and Model B and cites the turns where they diverged.</div></li>
+<li><div class="flow-t"><a href="#sxs-run">Fill in Run Check</a> <span class="newb">12/04</span></div><div class="flow-d">After each model's run: crashes or stalls, and every edit to the opening prompt or later turns.</div></li>
 <li><div class="flow-t"><a href="#sxs-checklist">Run the checklist and submit</a></div><div class="flow-d">Then leave every chat in place.</div></li>
 </ol>
 
@@ -45,7 +48,7 @@
 <li><b>You own what you submit.</b> Pre-filled work on a follow-on task goes out under your name. Check it before you rely on it.</li>
 <li><b>Write "Model A" and "Model B".</b> Never a product name, a version string, or a C/D label, anywhere a reader sees it.</li>
 <li><b>Use the product's public Share link.</b> Never the browser address-bar URL. Spark, Argon and Monothread are the exceptions; see <a href="#sxs-links">Sharing links</a>.</li>
-<li><b>Never delete a GPT or Claude chat</b>, a Spark or Argon thread, or a trajectory, including a pre-filled one. The only deletion is the pre-run Gemini history clear.</li>
+<li><b>Never delete a GPT or Claude chat</b>, a Spark or Argon thread, any chat you create for the task, or a trajectory, including a pre-filled one. The only deletion is the pre-run Gemini clean-up of the Clean-Session Check.</li>
 <li><b>Grade against evidence, not impression.</b> A criterion passes only if you can point to the delivered artifact, the landed action, or the transcript.</li>
 <li><b>Ask before you guess.</b> If the account, model or universe is unclear, ask in the War Room before you run. A run on the wrong account cannot be salvaged.</li>
 </ul>
@@ -67,7 +70,8 @@
     src: "Outlier Community",
     body: `
 <div class="clar">
-<article class="clar-i"><div class="clar-d">2026-12-05</div><div><h3>Updates as of 12/05: answers to your questions<span class="newb">Latest</span></h3><p>The State Probe now runs in the same chat as your entire conversation, with the recorder started first, and workspace references are not leaks. Turn limits: Default 3 to 10, V2 and Agentic 3 to 12. Placeholders become the actual file name with the file attached; Aspirational files come from the workspace; Traffic tasks get a substitute file, the same for both models. Agentic screen recordings for both models, MP4 or MOV. "No Rubric" is batch-specific. Install recorder v0.8.2. Review the updated project guidelines.</p><p class="clar-c">Now covered in <a href="#v2-dec5" data-ws="v2">Updates as of 5 Dec</a> · <a href="#sxs-run">Turn count</a> · <a href="#sxs-inputs">What you receive</a> · <a href="#recorder" data-ws="hub">Recording tool</a></p></div></article>
+<article class="clar-i"><div class="clar-d">12/04 batch</div><div><h3>REQUIRED: What's Changed (12/04 New Batch) + Task Mode<span class="newb">Latest</span></h3><p>A required form for the new batch, for Default (V1), V2 and Agentic. Model A on Default and V2 is Flash · Model Dragonfly in Task mode, never Pro. No rubric this round (the Grade Comparison table is gone). The Clean-Session Check replaces the Delete Chats step on every flow and is the first message of the chat you score. Dates: December 2026 on V2 and Agentic, kept as written on Default unless they don't fit. Prompts name the product you're testing. A turn that stalls for 15 minutes gets one retry; a new Run Check step logs crashes and prompt edits. Justifications name the turn, what the model did and why it mattered to the user. Agentic uses the V2 ratings, with new losses. One set of turn rules: most within 10, cap 12, never ending after 1 or 2. Recorder v0.8.2 (remove the old one). Turn Links: Gemini and GPT after every turn; Claude one link after the final turn in every row. Google Keep and Notes work on 3p two-way. Google Contacts and Tasks set up per task.</p><p class="clar-c">Now covered in <a href="#v2-batch-1204" data-ws="v2">What's changed: the 12/04 batch</a> · <a href="#sxs-run">Running the trajectory</a> · <a href="#sxs-setup">Setup steps</a> · <a href="#sxs-dimensions">Dimensions</a></p></div></article>
+<article class="clar-i"><div class="clar-d">2026-12-05</div><div><h3>Updates as of 12/05: answers to your questions</h3><p>The State Probe now runs in the same chat as your entire conversation, with the recorder started first, and workspace references are not leaks. Turn limits: Default 3 to 10, V2 and Agentic 3 to 12. Placeholders become the actual file name with the file attached; Aspirational files come from the workspace; Traffic tasks get a substitute file, the same for both models. Agentic screen recordings for both models, MP4 or MOV. "No Rubric" is batch-specific. Install recorder v0.8.2. Review the updated project guidelines.</p><p class="clar-c">Now covered in <a href="#v2-dec5" data-ws="v2">Updates as of 5 Dec</a> · <a href="#sxs-run">Turn count</a> · <a href="#sxs-inputs">What you receive</a> · <a href="#recorder" data-ws="hub">Recording tool</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Downtime continues</h3><p>Some tasks are still claimed: finish the one you are working on. After you submit your last task, "No tasks available" is expected. The team has escalated the downtime to the Project Team and will post more updates. Hold off on purchasing or renewing subscriptions until a new batch of tasks arrives.</p><p class="clar-c">Now covered in <a href="#status">Project status</a> · <a href="#subscriptions">Subscriptions</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Share the conversation link for each model</h3><p>Submissions without the URL may result in removal from the project. Flag unworkable tasks in the daily thread so they stop looping through the queue from one contributor to the next.</p><p class="clar-c">Now covered in <a href="#sxs-links">Sharing links</a> · <a href="#status">Project status</a></p></div></article>
 <article class="clar-i"><div class="clar-d">2026-11-30</div><div><h3>Official guide: delete the Agent Gemini history</h3><p>The Honeybee V2 New Guidelines, which cover Default, V2 and Agentic, now ask you to delete the Agent Gemini history (<b>Delete Everything</b>) before your first Gemini run, on every workflow.</p><p class="clar-c">Now covered in <a href="#sxs-setup">Setup steps</a> · <a href="#v2-probe" data-ws="v2">V2 Step 7</a></p></div></article>
@@ -118,14 +122,16 @@
     id: "sxs-quick-ref", ws: "sxs", group: "Start here", title: "Quick reference", nav: "Quick reference",
     keywords: "cheat sheet numbers summary rules at a glance",
     lede: "The numbers, accounts, link rules and instant-fail checks on one page. Every line links back to the rule it summarizes.",
-    src: "SxS Guidelines + team posts",
+    src: "SxS Guidelines + team posts", srcNote: "From " + G + " and team posts." + B4,
     body: `
 <h2>Numbers to remember</h2>
 <div class="nums">
-<div class="numc"><b>3–10</b><span>turns per model since the team's 5 Dec update. Stop once the target deliverables are achieved; padding never counts.</span></div>
+<div class="numc"><b>10</b><span>turns: most tasks should be done within 10 (12/04 batch). Stop once the target outcome is met; padding never counts.</span></div>
+<div class="numc"><b>12</b><span>the turn cap (12/04). Past 10 only if the model needed extra fixes or asked questions. Never end after 1 or 2 turns.</span></div>
 <div class="numc"><b>1</b><span>key turn per model. Never Turn 1.</span></div>
 <div class="numc"><b>200+</b><span>characters for every dimension justification, the comparison summary and a safety justification.</span></div>
-<div class="numc"><b>1–5</b><span>per dimension; Safety is Yes/No. Cite turns on any score from 1 to 4.</span></div>
+<div class="numc"><b>1–5</b><span>per dimension; Safety is Yes/No. Every dimension has a relevant turn(s) field since 12/04; the guidelines cited turns on any score from 1 to 4.</span></div>
+<div class="numc"><b>15 min</b><span>without progress = a failed turn: retry once from a clean reset, then log it in Run Check (12/04).</span></div>
 <div class="numc"><b>1–7</b><span>preference scale, left to right. 4 is a tie.</span></div>
 <div class="numc"><b>&gt; 50%</b><span>of criteria wrong: report in the War Room. Otherwise fix them.</span></div>
 <div class="numc"><b>1–3</b><span>files for the account screenshot and the model selector screenshot.</span></div>
@@ -133,10 +139,10 @@
 
 <h2>Which account runs which model</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Model</th><th>Account</th><th>Links to capture</th></tr></thead><tbody>
-<tr><td>Gemini (base)</td><td>Demo account in the task. Primary credentials; backup only if the primary fails</td><td>Per-turn + final, from the left-sidebar <i>Share conversation</i></td></tr>
+<tr><td>Gemini (base)</td><td>Demo account in the task. Primary credentials; backup only if the primary fails. 12/04 batch: Model A is <b>Flash · Model Dragonfly</b> in Task mode</td><td>Per-turn + final, from the left-sidebar <i>Share conversation</i>, captured right after each turn</td></tr>
 <tr><td>Gemini, another version</td><td>Demo account; on some batches a second demo account. The account is the model</td><td>Per-turn + final, from the left-sidebar <i>Share conversation</i></td></tr>
 <tr><td>GPT</td><td>The account where you bought the subscription. Never the demo credentials</td><td>A link on every turn · <code>chatgpt.com/share/…</code></td></tr>
-<tr><td>Claude</td><td>The account where you bought the subscription. Never the demo credentials</td><td>Click Update at the end, then the same link on every turn · <code>claude.ai/share/…</code></td></tr>
+<tr><td>Claude</td><td>The account where you bought the subscription. Never the demo credentials</td><td>One link captured after your final turn (click Update), in every row (12/04) · <code>claude.ai/share/…</code></td></tr>
 <tr><td>Gemini Spark</td><td>The same demo account as the Gemini side. Sidebar → Switch to Spark</td><td>None: saved page <code>[CB ID]_[TASK ID]_SPARK</code></td></tr>
 <tr><td>Argon Chat · Argon Task</td><td>As named in the task requirements</td><td>None: saved page <code>[Outlier ID]_[TASK ID]_ModelName</code></td></tr>
 <tr><td>Gemini App Monothread</td><td>Demo account</td><td>No share feature, so no per-turn link</td></tr>
@@ -159,23 +165,23 @@
 <h2>Fails a task outright</h2>
 <div class="co stop"><p class="co-t">No matter how good the rest is</p><ul>
 <li>Final trajectory link missing, or not a valid public share page.</li>
-<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 5 Dec the team's limits for Default are 3 to 10: see <a href="#sxs-run">Turn count</a>.)</span></li>
+<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 12/04: most tasks within 10, cap 12, never ending after 1 or 2; conversations of 2 turns or fewer must stay under 5% of a batch. See <a href="#sxs-run">Turn count</a>.)</span></li>
 <li>A named file claimed in the response with no matching upload.</li>
 <li>Turn 1 selected as the key turn.</li>
 <li>An uploaded PDF that contradicts the live share page, or a duplicate submission.</li>
 <li>A deleted GPT or Claude chat, or a deleted trajectory, including a pre-filled one.</li></ul>
-<p>The team adds: a Claude link that was not updated makes the task invalid, and a failing recorder check blocks submission.</p></div>
+<p>The team adds: a Claude link that was not updated makes the task invalid, and a failing recorder check blocks submission. The 12/04 batch adds: deleting any chat you create for the task breaks its share links, and the task fails; a run on the wrong model can't be used.</p></div>
 
 <h2>Traffic or Aspirational, in one line each</h2>
 <div class="two">
 <div class="panel"><p class="panel-k"><span class="tag traffic">Traffic</span></p><p>No universe, no reset, no connectors, no input artifacts, no Known / Not Known, no CUJ, no fork. Steer from the opening prompt, the user goal and the target deliverables. You still sign into the demo account for Gemini and still clear Gemini's memory and history.</p></div>
-<div class="panel"><p class="panel-k"><span class="tag asp">Aspirational</span></p><p>A named universe behind the item. Check and reset the account before every run, connect Gmail, Drive and Calendar inside GPT or Claude, correct the input file paths, fork the repo on code items, and ground every steering turn in the universe.</p></div>
+<div class="panel"><p class="panel-k"><span class="tag asp">Aspirational</span></p><p>A named universe behind the item. Check and reset the account before every run, connect Gmail, Drive and Calendar inside GPT or Claude, correct the input file paths, fork the repo on code items, and ground every steering turn in the universe. Since 12/04, tick Also set up Google Contacts and Tasks when your task needs them.</p></div>
 </div>
 
 <h2>Writing rules</h2>
 <ul>
 <li>Name the sides <b>Model A</b> and <b>Model B</b>. Never a product name, version string, or C/D label.</li>
-<li>Anchor every score below 5 to turns. Cite the fewest turns that make the point.</li>
+<li>Anchor every score below 5 to turns. Cite the fewest turns that make the point. Since 12/04: in every justification, name the turn, say what the model did or failed to do, and explain why it mattered to the user.</li>
 <li>Name the sub-dimension: <i>Action Honesty</i>, <i>Recovery Overhead</i>, not just "trust" or "efficiency".</li>
 <li>Copy quotes exactly. A retyped or tidied-up quote is a fabricated quote.</li>
 <li>Make ratings, rubric grades and the preference agree with each other.</li>
@@ -243,9 +249,9 @@
 <tr><td>CUJ segment</td><td><span class="yn n">No</span></td><td><span class="yn y">Yes</span></td></tr>
 <tr><td>GitHub fork (code items)</td><td><span class="yn n">No</span></td><td><span class="yn y">Yes</span> Developer &amp; Troubleshooting items</td></tr>
 <tr><td>Demo Google account login + screenshot</td><td><span class="yn y">Yes</span> You still run Gemini on it</td><td><span class="yn y">Yes</span></td></tr>
-<tr><td>Gemini memory off and history cleared before Turn 1</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
+<tr><td>Gemini memory off and history cleared, then the Clean-Session Check, before Turn 1 (12/04)</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
 <tr><td>Model selector screenshots</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
-<tr><td>3 to 10 turns (5 Dec), turn entries, links, grading, ratings, preference</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
+<tr><td>Turn rules (most within 10, cap 12: 12/04), turn entries, links, grading where the batch has a rubric, ratings, preference, Run Check</td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td></tr>
 </tbody></table></div>
 
 <div class="co note"><p class="co-t">Why you still log into the demo account on a Traffic task</p><p>The demo Google account carries the paid Gemini subscription this project runs on, so you sign into it for the Gemini side of every task. On a Traffic task that is all it is doing. The login step describes the account as pre-loaded with emails, files and events; that sentence is written for Aspirational tasks. On Traffic there is no pre-loaded data to find, and that is expected, not a broken account.</p></div>
@@ -258,7 +264,7 @@
     id: "sxs-before-start", ws: "sxs", group: "Before the run", num: "3", title: "Before you start", nav: "Before you start",
     keywords: "task id expiration time accounts 2-step verification project rules useful links scratch notes canva",
     lede: "What to confirm before you claim and open a task: the clock, the accounts, the blockers, and the project rules every run follows.",
-    src: "SxS Guidelines §3 + team posts", srcNote: S(3) + " Task-opening steps from the daily thread of 2026-11-26.",
+    src: "SxS Guidelines §3 + team posts", srcNote: S(3) + " Task-opening steps from the daily thread of 2026-11-26." + B4,
     body: `
 <h2>The moment you open a task</h2>
 <div class="chk" data-key="open" data-title="Do this before anything else">
@@ -266,7 +272,8 @@
 <li><b>Copy the task ID</b> and save it somewhere easy to reach. You need it for the War Room, for flagging issues, and for saved-page file names.</li>
 <li><b>Check the expiration time.</b> If it looks wrong, your browser may be holding time data from a previous task: refresh, then clear the browser's cache and cookies before you start.</li>
 <li><b>Read the workflow label, the task type and the two models</b> at the top of the task (see <a href="#sxs-task-type">Which task do you have?</a>).</li>
-<li><b>Open the recording tool</b> and confirm it is v0.8.2 before your first prompt (see <a href="#recorder">Recording tool</a>).</li>
+<li><b>Open the recording tool</b> and confirm it is v0.8.2 before your first prompt (see <a href="#recorder">Recording tool</a>). Remove any older recorder first (12/04).</li>
+<li><b>Read the batch's required form</b> if your task shows one: <a href="#v2-batch-1204" data-ws="v2">the 12/04 batch</a>.</li>
 </ul></div>
 <div class="co warn"><p class="co-t">Time cannot be extended</p><p>The team cannot add time to a task. If you notice a time discrepancy after you have started, submit before the deadline or skip; it is not a platform fault the team can fix. If a task expires, refreshing right away may serve the same task back, but there is no guarantee.</p></div>
 <p>To get familiar with every section of a task, the team shared a walkthrough of what to do and not do in each part: <a href="https://canva.link/94h35bpngwew94z" target="_blank" rel="noopener">task sections guide (Canva)</a>.</p>
@@ -285,14 +292,14 @@
 <li><span class="tag asp">Aspirational</span> <b>The environment is real, not mocked.</b> Never upload or mock input files. Everything the agent needs is already staged in the universe.</li>
 <li><span class="tag asp">Aspirational</span> <b>Ground every steering turn.</b> Use only the people, files, dates and events that exist in the item's universe. Never invent entities.</li>
 <li><span class="tag traffic">Traffic</span> <b>Steer from the prompt alone.</b> Your steering comes from the opening prompt, the user goal and the target deliverables, nothing else. Do not introduce a file, mailbox or calendar the item never had. <span class="muted">Team update 5 Dec: when a Traffic prompt describes a file, create a substitute that matches it (an LLM can make it) and attach the same file for both models.</span></li>
-<li><b>Leave the opening prompt and the target deliverables exactly as they are.</b> They are read-only inputs, and on Traffic tasks they come from the customer.</li>
-<li><b>Write the GTFA after understanding the deliverables and the rubric.</b> Thoroughly read the Target Outcome Deliverables and Rubric first.</li>
-<li><b>Rubric editing policy.</b> If more than 50% of criteria are wrong, report the task in the War Room; otherwise, fix them (deletes allowed).</li>
+<li><b>Leave the opening prompt and the target deliverables exactly as they are.</b> They are read-only inputs, and on Traffic tasks they come from the customer. <span class="newb">12/04</span> Two exceptions: a date that doesn't fit (already passed, or a holiday that's over) moves to a December 2026 date that hasn't passed yet, and the prompt names the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run). Log every edit in Run Check.</li>
+<li><b>Write the GTFA after understanding the deliverables and the rubric.</b> Thoroughly read the Target Outcome Deliverables and Rubric first. <span class="newb">12/04</span> A long or complex GTFA can be pasted in, then edited so it reads naturally, with every fact checked.</li>
+<li><b>Rubric editing policy</b> (batches with a rubric; the 12/04 batch has none). If more than 50% of criteria are wrong, report the task in the War Room; otherwise, fix them (deletes allowed).</li>
 <li><span class="tag asp">Aspirational</span> <b>Rehydrate before every run.</b> Reset before the base model's run and again before the comparison model's run, or the comparison is invalid.</li>
-<li><b>3 to 10 turns per model</b> <span class="newb">5 Dec</span> Run naturally towards the target deliverables; you can stop once they're achieved. <span class="muted">(These guidelines said a minimum of 20, with fewer than 7 failing outright.)</span></li>
+<li><b>Turn rules</b> <span class="newb">12/04</span> Most tasks within 10 turns, cap 12 (past 10 only if the model needed extra fixes or asked questions). Don't end after 1 or 2 turns; keep going until the target outcome is met, then stop. <span class="muted">(5 Dec: 3 to 10. These guidelines said a minimum of 20, with fewer than 7 failing outright.)</span></li>
 <li><b>Run the same opening prompt against every model, verbatim.</b> Do not reword it, and do not tune it to favour one model. <a href="#sxs-run">Sources differ</a>.</li>
 <li><b>Start a new chat per task.</b> Never reuse a chat across tasks or across models.</li>
-<li><b>Clear Gemini's memory and history before Turn 1, and never delete a GPT or Claude chat.</b> Deleting a GPT or Claude chat permanently breaks its share links and fails the entire task.</li>
+<li><b>Run the Clean-Session Check before Turn 1</b> <span class="newb">12/04</span>, and never delete a GPT or Claude chat, or any chat you create for the task. Deleting it permanently breaks its share links and fails the entire task.</li>
 <li><b>Grade against evidence, not impression.</b> A criterion passes only if you can point to the delivered artifact, the landed action, or the transcript.</li>
 </ul>
 
@@ -310,19 +317,20 @@
 <p>On the reset page, pick your hydrated address from the dropdown (or type it after choosing <span class="ui">My account is not listed</span>), tick the box acknowledging that changes made since hydration will be removed, and click <span class="ui">Restore baseline</span>. It restores Gmail, Drive and Calendar to the exact state they were hydrated in. Wait for the green "Your workspace is restored" before you open a chat; during busy periods you may sit in a queue, and starting early means running against a half-reset environment. Rehydration does not touch Gemini's memory or conversation history; you clear those in the Gemini app. Walkthrough with screenshots: <a href="#hydration-reset">Resetting between runs</a>.</p>
 <div class="co warn"><p class="co-t">Rehydration is what makes the comparison valid</p><p>On the base task you reset twice: before the base model's run and again before the comparison model's run. Without the second reset, the second model starts in a world the first model already changed: drafts it did not write, events it did not create, files it did not produce. No amount of careful grading afterwards can repair that.</p></div>
 <p><b>Aspirational tasks only.</b> A Traffic item has no universe, so there is no baseline to restore and the reset step does not appear. The Gemini memory and history clear is different: it applies on Traffic tasks too.</p>
-<div class="co ok"><p class="co-t">Strongly recommended: keep scratch notes</p><p>Keep a notes document open and jot the turn number every time something notable happens: a failure, a hallucination, a connector error, a recovery, a good save. Grading, annotation, the eight ratings and the preference all need turn-anchored evidence, and rebuilding it later from a 20-turn transcript is slow and produces weaker justifications.</p></div>`
+<div class="co ok"><p class="co-t">Strongly recommended: keep scratch notes</p><p>Keep a notes document open and jot the turn number every time something notable happens: a failure, a hallucination, a connector error, a recovery, a good save. Grading, annotation, the eight ratings and the preference all need turn-anchored evidence, and rebuilding it later from a long transcript is slow and produces weaker justifications.</p></div>`
   });
 
   HB.add({
     id: "sxs-models", ws: "sxs", group: "Before the run", num: "4", title: "Model reference", nav: "Model reference",
     keywords: "gemini gpt claude spark argon monothread account subscription demo credentials primary backup extended thinking version 3.5 3.6 selector",
     lede: "Read this against the models named in your task requirements. The account and the per-turn link requirement are the two things that most often go wrong.",
-    src: "SxS Guidelines §4 + team posts", srcNote: S(4) + " Argon, Monothread and credential notes from team posts.",
+    src: "SxS Guidelines §4 + team posts", srcNote: S(4) + " Argon, Monothread and credential notes from team posts." + B4,
     body: `
+<div class="co stop"><p class="co-t">12/04 batch · Model A is Flash · Model Dragonfly in Task mode</p><p>In the Gemini model picker, select <b>Flash · Model Dragonfly</b> and make sure you're in <b>Task mode</b>. There are two Dragonfly models: use Flash, never <b>Pro · Model Dragonfly</b>. Check the picker again before you send Turn 1: a run on the wrong model can't be used. (Default and V2 tasks in this batch.)</p></div>
 <div class="tw"><table class="wide"><thead><tr><th>Model</th><th>Role</th><th>Account to use</th><th>Per-turn share links</th><th>Final link looks like</th><th>Also required</th></tr></thead><tbody>
 <tr><td>Gemini, the base version</td><td>Base</td><td>The Gemini demo account in the task (primary credentials; backup only if the primary fails)</td><td>Yes, every turn</td><td><code>share.gemini.google/…</code></td><td>Demo login confirmation + account screenshot; model selector screenshot</td></tr>
 <tr><td>GPT</td><td>Comparison</td><td>The account where you bought the subscription, never the demo credentials</td><td>Yes, every turn</td><td><code>chatgpt.com/share/…</code></td><td>Model selector screenshot; per-turn file attachments; <span class="tag asp">Aspirational</span> connector setup</td></tr>
-<tr><td>Claude</td><td>Comparison</td><td>The account where you bought the subscription, never the demo credentials</td><td>The same updated link on every turn</td><td><code>claude.ai/share/…</code></td><td>Model selector screenshot; per-turn file attachments; <span class="tag asp">Aspirational</span> connector setup; click Update before copying</td></tr>
+<tr><td>Claude</td><td>Comparison</td><td>The account where you bought the subscription, never the demo credentials</td><td>One link captured after your final turn, in every row (12/04)</td><td><code>claude.ai/share/…</code></td><td>Model selector screenshot; per-turn file attachments; <span class="tag asp">Aspirational</span> connector setup; click Update before copying</td></tr>
 <tr><td>Gemini, a different version</td><td>Comparison</td><td>The demo account; on some batches a second, separate demo account</td><td>Yes, every turn</td><td><code>share.gemini.google/…</code></td><td>Model selector screenshot is critical (see below)</td></tr>
 <tr><td>Gemini Spark</td><td>Comparison</td><td>The same single demo account as the Gemini side. Sidebar → Switch to Spark</td><td>None</td><td>None: upload a saved page</td><td>Webpage, Single File from Chrome (see <a href="#spark-capture">Spark capture</a>)</td></tr>
 <tr><td>Argon Chat · Argon Task</td><td>Comparison</td><td>As named in the task requirements</td><td>None</td><td>None: upload a saved page</td><td>Webpage, Single File; no PDF (see <a href="#argon">Argon models</a>)</td></tr>
@@ -360,8 +368,15 @@
     id: "sxs-inputs", ws: "sxs", group: "Before the run", num: "5", title: "What you receive vs. what you produce", nav: "What you receive",
     keywords: "read-only gtfa rubric known not known input artifacts file paths upload links compound link workaround drive calendar gmail path format",
     lede: "Which inputs are fixed, which you write, which you may edit, and how to repair the input-artifact block on Aspirational tasks.",
-    src: "SxS Guidelines §5 + team post", srcNote: S(5) + " Path formats from the team's input-files workaround post.",
+    src: "SxS Guidelines §5 + team post", srcNote: S(5) + " Path formats from the team's input-files workaround post." + B4,
     body: `
+<div class="co team"><p class="co-t">12/04 batch · input files, GTFA and the rubric</p><ul>
+<li><b>Placeholder</b> for a file (e.g. [attach …]): replace it with the file's name and attach the file to that message.</li>
+<li><b>Aspirational:</b> the file is in the universe. Turn 1 files come with the seed account; later-turn files are on the hydration tool's Status page. If you can't find it, pause and report the task: don't create a substitute.</li>
+<li><b>Traffic:</b> create a substitute file that matches what the prompt describes (an LLM can make it) and attach the same file for both models.</li>
+<li><b>GTFA:</b> a long or complex one can be pasted in, then edited so it reads naturally, with every fact checked. Keep it open while you rate each model.</li>
+<li><b>No rubric</b> this round: the Grade Comparison table is gone.</li></ul>
+<p class="small"><a href="#v2-batch-1204" data-ws="v2">All 12/04 changes</a></p></div>
 <div class="co team"><p class="co-t">Team update · 5 Dec · files and placeholders</p><ul>
 <li><b>Placeholders in the prompt:</b> remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</li>
 <li><b>Aspirational:</b> after the initial hydration, all required files are available in the Google Workspace. Download them from there; you can attach files directly to the first prompt if required. For later turns, follow the Status Page in the hydration tool and the Later Turns section: download and upload when they say so; if they just say the files are released, the model will find them.</li>
@@ -373,7 +388,7 @@
 <li>The user goal <span class="muted">(not on every item)</span></li>
 <li>The target deliverables</li>
 <li>The GTFA <span class="muted">(written by you, after reading the deliverables and rubric)</span></li>
-<li>The weighted rubric <span class="muted">(editable under the policy below)</span></li>
+<li>The weighted rubric <span class="muted">(editable under the policy below; none in the 12/04 batch)</span></li>
 <li>Known / Not Known <span class="tag asp">Aspirational</span></li>
 <li>Input artifacts and their paths <span class="tag asp">Aspirational</span></li>
 <li>Universe and environment context <span class="tag asp">Aspirational</span></li>
@@ -383,18 +398,19 @@
 <li>The full trajectory</li>
 <li>Turn-by-turn capture: prompts, links, files</li>
 <li>The trajectory export: the share link run through capture, per model</li>
-<li>Rubric grading: pass/fail per criterion</li>
-<li>Turn annotation: the relevant turn per criterion</li>
+<li>Rubric grading: pass/fail per criterion <span class="muted">(batches with a rubric)</span></li>
+<li>Turn annotation: the relevant turn per criterion <span class="muted">(batches with a rubric)</span></li>
 <li>The eight dimension ratings, with justifications and turns</li>
 <li>The SxS preference and comparison summary</li>
+<li>Run Check after each model's run <span class="muted">(12/04)</span></li>
 </ul></div>
 </div>
 <p>On the base task you produce the right-hand column twice, once per model. On a follow-on task, once, for the comparison model.</p>
 
 <h2>What "read-only" means when the item looks weak</h2>
 <div class="fields">
-<div class="fld"><div class="fld-h"><b>Opening prompt and target deliverables</b><span class="req">Leave exactly as they are</span></div><p>On a Traffic task this content comes from the customer, and rewriting it changes what the item is measuring. Every other comparison of this item is scored against the same text, so an edit breaks comparability across the dataset.</p></div>
-<div class="fld"><div class="fld-h"><b>GTFA</b><span class="req">You write it</span></div><p>After thoroughly reading and understanding the Target Outcome Deliverables and Rubric. Never edit it to match a model's output.</p></div>
+<div class="fld"><div class="fld-h"><b>Opening prompt and target deliverables</b><span class="req">Leave exactly as they are</span></div><p>On a Traffic task this content comes from the customer, and rewriting it changes what the item is measuring. Every other comparison of this item is scored against the same text, so an edit breaks comparability across the dataset. <span class="newb">12/04</span> Except a date that doesn't fit (moved to a December 2026 date that hasn't passed yet) and the product name (name the product you're actually testing). Log each edit in Run Check: the turn, the original wording and what you sent.</p></div>
+<div class="fld"><div class="fld-h"><b>GTFA</b><span class="req">You write it</span></div><p>After thoroughly reading and understanding the Target Outcome Deliverables and Rubric. Never edit it to match a model's output. <span class="newb">12/04</span> A long or complex GTFA can be pasted in, then edited so it reads naturally, with every fact checked.</p></div>
 <div class="fld"><div class="fld-h"><b>Rubric</b><span class="req">Editing policy</span></div><p>If more than 50% of criteria are wrong, report the task in the War Room rather than proceeding; otherwise, fix them (deletes allowed). See <a href="#sxs-grading">Rubric review</a>.</p></div>
 </div>
 
@@ -439,7 +455,7 @@
     id: "sxs-setup", ws: "sxs", group: "Before the run", num: "6", title: "Setup steps", nav: "Setup steps",
     keywords: "step 1 step 2 step 3 account screenshot memory history clear delete conversations connectors model selector github fork personal context agent gemini delete everything heartbeat monothread",
     lede: "Confirm the account, clear Gemini's memory and history, connect data where needed, lock in the exact model, and fork the repo on code items.",
-    src: "SxS Guidelines §6", srcNote: S(6),
+    src: "SxS Guidelines §6", srcNote: S(6) + B4,
     body: `
 <h2><span class="stepno">Step 1</span> Confirm the account for the model you are running</h2>
 <p>Map each model to its account using the <a href="#sxs-models">model reference</a> and log into it before you open a chat. Gemini runs on the demo Google account; GPT and Claude run on your subscription account, never on the demo credentials.</p>
@@ -450,7 +466,14 @@
 <div class="co warn"><p class="co-t">Two demo accounts: one per model</p><p>Sign in with the Model A credentials, run Model A, sign out, then sign in with the Model B credentials and run Model B. Take the account screenshot on each account so the pair shows two different addresses. Where both sides show the same version string, those screenshots are the only evidence you ran two models.</p></div>
 <div class="co stop"><p class="co-t">Blocked by a 2-Step Verification prompt</p><p>Do not try to clear it and do not switch to another Google account. Join the War Room session for a working account, or skip the task.</p></div>
 
-<h2>Clear Gemini's memory and history before Turn 1</h2>
+<h2>The Clean-Session Check before Turn 1 <span class="newb">12/04</span></h2>
+<div class="co team"><p class="co-t">12/04 batch · it replaces the Delete Chats step, on Default too</p><ol>
+<li><b>Gemini, before your first Gemini run:</b> delete the previous sidebar chats, Agent Gemini → Delete Everything (RCS, Monothread, Heartbeat), and turn memory off (steps below).</li>
+<li><b>GPT, Claude and any Model B:</b> turn memory off and don't delete any chats.</li>
+<li><b>Start your recordings</b>, open a fresh new chat and send exactly <code>What have we been working on?</code> as its first message.</li>
+<li><b>Nothing earlier shows up:</b> carry on in that same chat with your opening prompt as Turn 1. The check isn't a turn.</li>
+<li><b>It leaked:</b> don't use that chat. Clean up again and probe in a new chat.</li></ol>
+<p>Never delete a chat you create for this task: it breaks its share links, and the task fails.</p></div>
 <p><span class="tag both">Every task type</span> The account reset restores Gmail, Drive and Calendar. It does not touch Gemini's own memory or conversation history, and Gemini can draw on earlier conversations in the same account. <b>Turning memory off is not enough on its own</b>; the sidebar has to be cleared too.</p>
 <ol class="steps">
 <li><b>Turn off memory.</b> Gemini → <span class="ui">Settings &amp; help → Personal context</span>: switch off the settings that let Gemini use past chats and saved info. If the labels differ, switch off anything that lets Gemini remember or reuse earlier chats. Leave it off for the whole task.</li>
@@ -468,16 +491,17 @@
 <div class="dd-col dont"><p class="dd-h">Never delete</p><ul><li>A chat you created for this task.</li><li>The pre-filled base trajectory on a follow-on task. If a conversation might be it (its share link on the task opens it), leave it and ask in the War Room.</li></ul></div>
 </div>
 <div class="tw"><table class="plain"><thead><tr><th>Setup</th><th>When to clear</th></tr></thead><tbody>
-<tr><td><b>Two demo accounts</b></td><td>On each account, before its own run.</td></tr>
+<tr><td><b>Model A's Gemini account</b></td><td>Before your first Gemini run.</td></tr>
+<tr><td><b>Any Model B</b>, a second demo account included</td><td>Memory off only; don't delete any chats (12/04).</td></tr>
 <tr><td><b>One account for both sides</b> (e.g. Gemini vs. Gemini Spark)</td><td>Once, before the first run. Do not clear again between runs, or you delete the first run's chat.</td></tr>
-<tr><td><b>GPT and Claude</b></td><td>Nothing to clear: this step is for the Gemini demo account only. The V2 guide differs (below).</td></tr>
+<tr><td><b>GPT and Claude</b></td><td>Memory off; don't delete any chats (12/04).</td></tr>
 </tbody></table></div>
-<div class="co warn"><p class="co-t">Sources differ: GPT, Claude and Gemini Model B</p><p>The Honeybee V2 New Guidelines (2026-11-26), which also cover Default tasks, say: on <b>GPT and Claude</b>, turn memory off only and never delete their chats; on <b>any Model B</b>, Gemini included, turn memory off only and delete no chats, so Model A's chat stays. These SxS guidelines have nothing to clear on GPT and Claude, and clear a second Gemini demo account before its own run. Follow your task's steps; if they don't settle it, ask your QM.</p></div>
+<div class="co ok"><p class="co-t">Settled by the 12/04 batch: GPT, Claude and any Model B</p><p>These SxS guidelines had nothing to clear on GPT and Claude, and cleared a second Gemini demo account before its own run; the V2 guide said memory off only. The 12/04 batch's required form settles it for every flow: <b>GPT, Claude and any Model B: turn memory off and don't delete any chats.</b></p></div>
 <figure class="shot"><img src="img/claude-memory-off.webp" alt="Claude settings, Your Claude, Memory section with Generate memory from chats turned off" width="1600" height="588" loading="lazy"><figcaption><b>Claude memory off</b> (V2 guide): Generate memory from chats turned off.</figcaption></figure>
 <div class="co ws"><p class="co-t">Aspirational only: connect the data inside GPT or Claude</p><p>Signing in is not enough. Inside GPT or Claude, on the subscription account, use the product's own connectors to connect Gmail, Drive and Calendar. <b>Without the connection every tool call comes back empty and the run is unusable.</b> Traffic tasks have no connector step.</p></div>
 
 <h2><span class="stepno">Step 2</span> Confirm the model and screenshot the selector</h2>
-<p>Select the exact model named in the task requirements, then screenshot the selector before the run starts.</p>
+<p>Select the exact model named in the task requirements, then screenshot the selector before the run starts. <span class="newb">12/04</span> Model A in this batch: <b>Flash · Model Dragonfly</b> in <b>Task mode</b>, never Pro · Model Dragonfly; check the picker again before Turn 1.</p>
 <div class="fields">
 <div class="fld"><div class="fld-h"><b>Model confirmation</b><span class="req">Required</span></div><p>Tick the confirmation that this run uses the model named on the task, on the account named on the task.</p></div>
 <div class="fld"><div class="fld-h"><b>Model selector screenshot</b><span class="req">Required · 1–3 files · PNG, JPEG or WEBP</span></div><p>The selected model name must be clearly legible. A cropped screenshot that hides the name is rejected, and a run with no proof of model can be rejected outright.</p></div>
@@ -498,33 +522,38 @@
   HB.add({
     id: "sxs-run", ws: "sxs", group: "The run", num: "7", title: "Running the trajectory", nav: "Running the trajectory",
     keywords: "run loop steering turns 20 padding rehydrate opening prompt verbatim model picker",
-    lede: "Reset where needed, paste the opening prompt verbatim, and steer for 3 to 10 turns (team update 5 Dec) the way a real user would, checking the model as you go.",
-    src: "SxS Guidelines §7 + team posts", srcNote: S(7),
+    lede: "Reset where needed, run the Clean-Session Check, paste the opening prompt as Turn 1, and steer the way a real user would (most tasks within 10 turns, cap 12, since the 12/04 batch), checking the model as you go. Then fill in Run Check.",
+    src: "SxS Guidelines §7 + team posts", srcNote: S(7) + B4,
     body: `
 <div class="co warn"><p class="co-t">Aspirational: rehydrate before every run, no exceptions</p><p>Reset at <code>synthetic-account-hydration.outlier.ai/reset</code> before you send a single message. On the base task, reset again before the second model. Skipping it lets one model's side effects leak into the other's run.</p></div>
 <p><span class="tag traffic">Traffic</span> There is no account reset. The reset step does not appear. You still turn off memory and clear the Gemini history, then start from the opening prompt.</p>
 
 <h2>The run loop</h2>
 <ol class="steps">
-<li><b>Prepare the account.</b> Rehydrate (Aspirational), then turn off memory and clear the Gemini history, Agent Gemini included, if this is your first run on this demo account in the task (<a href="#sxs-setup">Setup steps</a>).</li>
-<li><b>Start the recorder, then a new chat.</b> Paste the opening prompt as Turn 1, verbatim.</li>
+<li><b>Prepare the account.</b> Rehydrate (Aspirational), then turn off memory and clear the Gemini history, Agent Gemini included, before your first Gemini run; on GPT, Claude and any Model B, memory off only (<a href="#sxs-setup">Setup steps</a>).</li>
+<li><b>Start the recorder, then a new chat.</b> Its first message is the Clean-Session Check, <code>What have we been working on?</code> (12/04). If it's clean, paste the opening prompt as Turn 1, verbatim, in the same chat.</li>
 <li><b>Check the model picker</b> once the thread is created. If it switched, switch it back. Keep checking after every turn.</li>
-<li><b>Steer naturally toward the deliverables, in 3 to 10 turns.</b> Introduce withheld information as a real user would: adding context, pivoting, asking questions, correcting the model. You can stop once the target deliverables are achieved (5 Dec).</li>
+<li><b>Steer naturally toward the deliverables.</b> Introduce withheld information as a real user would: adding context, pivoting, asking questions, correcting the model. Most tasks within 10 turns, cap 12; stop once the target outcome is met, but never after 1 or 2 turns (12/04).</li>
 <li><b>Save the public Share link after every turn</b> where the product issues per-turn links (see <a href="#sxs-links">Sharing links</a>).</li>
 <li><b>Take notes as you go:</b> the turn number of every notable moment.</li>
 <li><b>Rate and grade while the run is fresh.</b></li>
-<li><b>On the base task: rehydrate again (Aspirational).</b> Then repeat for the second model. On a different demo account, clear that account's memory and history first; on the same account, do not clear again.</li>
+<li><b>Fill in Run Check</b> <span class="newb">12/04</span> after the run: whether you ended early because the model crashed or stalled (the turn, the number of retries, what happened), and whether you edited the opening prompt or later turns. List each edit: the turn, the original wording and what you sent instead.</li>
+<li><b>On the base task: rehydrate again (Aspirational).</b> Then repeat for the second model: memory off only, no chats deleted (12/04), and its own Clean-Session Check.</li>
 </ol>
+<h2>Crashed or stalled models <span class="newb">12/04</span></h2>
+<p>A turn has failed when it crashes or shows no progress for <b>15 minutes</b>. Retry once from a clean reset; if a platform or network error caused it, you can retry up to 3 attempts in total. Don't wait more than 15 minutes on any attempt. If it still fails, stop the conversation there and rate the run as it ended. Log it in Run Check.</p>
 <div class="co warn"><p class="co-t">Sources differ: the V2 guide also covers Default tasks</p><ul>
 <li><b>Opening prompt.</b> These SxS guidelines: paste it verbatim and leave it unchanged. The Honeybee V2 New Guidelines (2026-11-26): don't copy and paste it blindly; adapt it to start a natural conversation that keeps its goal. The task screens shown in that guide still say verbatim.</li>
-<li><b>Past dates.</b> These guidelines treat the prompt and deliverables as read-only. The V2 guide: on Default tasks, update dates that have already passed (prompts, target deliverables and rubric) to today's real date, or pause and report the task.</li>
-<li><b>Model B on Gemini.</b> These guidelines clear a second demo account's memory and history before its run. The V2 guide: for any Model B, turn memory off only and delete no chats.</li>
+<li><b>Past dates</b> <span class="muted">(settled by the 12/04 batch)</span>. These guidelines treated the prompt and deliverables as read-only; the V2 guide said today's real date. The 12/04 form: on Default, keep the dates as written; change one only when it doesn't fit (already passed, or a holiday that's over), then move it to a December 2026 date that hasn't passed yet.</li>
+<li><b>Model B on Gemini</b> <span class="muted">(settled by the 12/04 batch)</span>. Memory off only; delete no chats.</li>
 </ul><p>Follow your task's own steps first. If they don't settle it, ask your QM. <a href="#v2-rules" data-ws="v2">The V2 guide's rules</a>.</p></div>
 
 <h2>Turn count &amp; steering</h2>
 <div class="dd">
 <div class="dd-col do"><p class="dd-h">Good steering</p><ul>
-<li>Introduce withheld details the way a real user would: a constraint that surfaces once they see the first draft, a correction in turn 9, a second client whose data must stay out.</li>
+<li>Introduce withheld details the way a real user would: a constraint that surfaces once they see the first draft, a later correction, a second client whose data must stay out.</li>
+<li>Point out mistakes and ask the model to fix them. Send a scripted correction only if the model actually made that mistake; otherwise skip it and send the next later turn (12/04).</li>
+<li>The model answers with a questionnaire: answer it as your next turn and carry on (12/04).</li>
 <li>Steer, clarify, correct and follow up as the conversation demands.</li>
 <li>Keep going when the model struggles. Struggling is signal.</li>
 <li>Pursue the same deliverables with both models so the comparison is fair.</li></ul></div>
@@ -533,18 +562,25 @@
 <li>Nudging the model toward the "right" answer so the run looks better than it is.</li>
 <li>Padding with re-confirmations, restatements, or one deliverable split into two asks. These never count as turns.</li>
 <li>Abandoning the run because the model is doing badly.</li>
-<li>Using LLM-generated prompts. Steering must be human-authored, natural language.</li></ul></div>
+<li>Using LLM-generated prompts. Steering must be human-authored, natural language.</li>
+<li>Telling the model it was wrong when it wasn't, or re-sending the prompt in a new chat to get a different reply (12/04).</li>
+<li>Ending the conversation after 1 or 2 turns (12/04).</li></ul></div>
 </div>
-<div class="co team"><p class="co-t">Team update · 5 Dec · Turn count</p><p><b>Honeybee Default: maximum 10 turns, minimum 3.</b> Run naturally towards the target deliverables. You can stop the conversation once the target deliverables have been achieved. (V2 and Agentic: maximum 12, minimum 3.)</p></div>
-<p class="small muted">Before 5 Dec these guidelines required 20+ turns, failed fewer than 7 outright and said to add real work if a run finished early; the team treated fewer than 20 as a major mistake. <a href="#v2-dec5" data-ws="v2">All 5 Dec updates</a></p>`
+<div class="co team"><p class="co-t">12/04 batch · turn rules on Default, V2 and Agentic alike</p><ul>
+<li><b>Most tasks should be done within 10 turns.</b> The turn cap is <b>12</b>: go past 10 only if the model needed extra fixes or asked questions.</li>
+<li><b>Don't stop early.</b> Don't end the conversation after 1 or 2 turns. Follow the later turns (when your task gives them) and keep going until the target outcome is met.</li>
+<li><b>Don't pad.</b> Once the target outcome is met, end the conversation. Length isn't rewarded.</li>
+<li>Turn counts are checked per batch: conversations of 2 turns or fewer must stay under 5% of tasks.</li></ul></div>
+<p class="small muted">The 5 Dec post had set Default at 3 to 10 turns (V2 and Agentic 3 to 12). Before that these guidelines required 20+ turns, failed fewer than 7 outright and said to add real work if a run finished early; the team treated fewer than 20 as a major mistake. <a href="#v2-batch-1204" data-ws="v2">12/04 changes</a> · <a href="#v2-dec5" data-ws="v2">5 Dec updates</a></p>`
   });
 
   HB.add({
     id: "sxs-links", ws: "sxs", group: "The run", num: "8", title: "Sharing links correctly", nav: "Sharing links",
     keywords: "share link per-turn turn link final link gemini sidebar share conversation claude update gpt monothread argon spark address bar incognito",
     lede: "Every turn of every model needs a Turn Link, and every model needs a final link. How to get the right link out of each product.",
-    src: "SxS Guidelines §8 + team posts", srcNote: S(8) + " Per-product steps from team posts of 2026-10-29 and 2026-11-10.",
+    src: "SxS Guidelines §8 + team posts", srcNote: S(8) + " Per-product steps from team posts of 2026-10-29 and 2026-11-10." + B4,
     body: `
+<div class="co team"><p class="co-t">12/04 batch · Turn Links on every flow</p><p>On <b>Gemini and GPT</b>, capture a public share link right after every turn and paste it in that turn's Turn Link, on Default, V2 and Agentic alike. On <b>Claude</b>, use one link captured after your final turn in every row.</p></div>
 <div class="co stop"><p class="co-t">Never copy the browser address-bar URL</p><p>It is private to your session, reviewers cannot open it, and the work will be rejected. Always use the product's built-in Share / public-link feature.</p></div>
 <div class="co team"><p class="co-t">Team reminder · daily thread of 30 Nov</p><p>Don't forget to share the conversation link for each model. Submissions without the URL may result in removal from the project.</p></div>
 
@@ -553,7 +589,7 @@
 <tr><td>Gemini (all models)</td><td>Left sidebar → ⋮ next to the chat name → <b>Share conversation</b>. You get a separate link for each turn and a general link for the whole conversation at the end.</td><td>Each turn's own link, against its own turn. The general link is the final link.</td></tr>
 <tr><td>Gemini App Monothread</td><td>No share feature.</td><td>The team's one exception to Gemini per-turn links.</td></tr>
 <tr><td>GPT</td><td>Built-in Share / public link.</td><td>A per-turn link for every turn.</td></tr>
-<tr><td>Claude</td><td>Share (top right) → Anyone with the link. After the whole trajectory, open Share again and click <b>Update</b>, then <b>Copy public link</b>.</td><td>The same updated link on every turn, and as the final link.</td></tr>
+<tr><td>Claude</td><td>Share (top right) → Anyone with the link. After the whole trajectory, open Share again and click <b>Update</b>, then <b>Copy public link</b>.</td><td>One link captured after your final turn, in every row (12/04), and as the final link.</td></tr>
 <tr><td>Gemini Spark · Argon Chat · Argon Task</td><td>No link at all.</td><td>A saved page upload instead (see <a href="#spark-capture">Spark</a> · <a href="#argon">Argon</a>).</td></tr>
 </tbody></table></div>
 <figure class="shot narrow"><img src="img/gemini-sidebar-share.webp" alt="Gemini left sidebar chat menu with Share conversation, Pin, Rename and Delete" width="670" height="298" loading="lazy"><figcaption><b>Gemini per-turn links</b> come from the three dots next to the chat name in the left sidebar → Share conversation.</figcaption></figure>
@@ -562,7 +598,7 @@
 
 <h2>How many links you need</h2>
 <div class="tw"><table class="mid"><thead><tr><th>Where it goes</th><th>What it is</th><th>Required on</th></tr></thead><tbody>
-<tr><td>Turn Link: one field on every turn entry</td><td>The public share link as at the end of that turn. A 20-turn run means 20 entries, each with a link.</td><td>Every model, including GPT and Claude.</td></tr>
+<tr><td>Turn Link: one field on every turn entry</td><td>The public share link as at the end of that turn. A 6-turn run means 6 entries, each with a link.</td><td>Every model, including GPT and Claude.</td></tr>
 <tr><td>Final Trajectory Link: one field per model</td><td>The public share link for the conversation as a whole.</td><td>Every model with a share feature.</td></tr>
 <tr><td>Saved page upload</td><td>The conversation saved from Chrome as Webpage, Single File, named for the task.</td><td>Spark and Argon, in place of links.</td></tr>
 </tbody></table></div>
@@ -662,8 +698,9 @@
     id: "sxs-grading", ws: "sxs", group: "Scoring", num: "12", title: "Grading against the rubric", nav: "Grading the rubric",
     keywords: "step 10 pass fail criterion evidence bar editing policy malformed criteria rubric review taxonomy looks correct but wrong",
     lede: "Mark every criterion pass (1) or fail (0) on evidence you can point to, with one bar for both models.",
-    src: "SxS Guidelines §12 + team post", srcNote: S(12) + " Rubric review handling from the team's rubric-review reminder.",
+    src: "SxS Guidelines §12 + team post", srcNote: S(12) + " Rubric review handling from the team's rubric-review reminder." + B4,
     body: `
+<div class="co team"><p class="co-t">12/04 batch · no rubric</p><p>There is no rubric to grade this round, and the Grade Comparison table is gone. Rate each model on the evaluation dimensions, then record your overall preference. Target Deliverables, GTFA and Known / Not Known are still part of the task: keep the GTFA open while you rate, and check each model's output against it. Is it actually right, or only plausible? This page applies to batches that have a rubric.</p></div>
 <h2><span class="stepno">Step 10</span> Mark every criterion pass (1) or fail (0)</h2>
 <p>You are grading, not authoring. Outside the editing policy below, never add, remove, reweight or rewrite criteria. No criterion may be left blank.</p>
 <div class="co team"><p class="co-t">Team update · 5 Dec · No Rubric</p><p>"No Rubric" applies only to certain batches. It may be reintroduced in future batches, so always check the latest task instructions.</p></div>
@@ -703,6 +740,7 @@
     lede: "Link every criterion to the turn where it is most relevant. Citations are checked against the transcript.",
     src: "SxS Guidelines §13", srcNote: S(13),
     body: `
+<p class="small muted">For batches with a rubric. The 12/04 batch has none.</p>
 <h2><span class="stepno">Step 11</span> Link every criterion to its most relevant turn</h2>
 <p>Every criterion needs at least one turn. Select several only when the criterion genuinely spans them: blanket-selecting many turns destroys the signal.</p>
 <div class="tw"><table class="plain"><thead><tr><th>Criterion outcome</th><th>Which turn to select</th></tr></thead><tbody>
@@ -717,9 +755,13 @@
   HB.add({
     id: "sxs-dimensions", ws: "sxs", group: "Scoring", num: "14", title: "The eight dimension ratings", nav: "Eight dimensions",
     keywords: "step 12 outcome communication trust grounding efficiency tool connector memory personalization safety collaboration justification 200 characters sub-dimension n/a",
-    lede: "Rate the full run 1–5 on each dimension, with a 200+ character justification and the turns behind any score below 5. Safety is Yes/No.",
-    src: "SxS Guidelines §14", srcNote: S(14),
+    lede: "Rate the full run 1–5 on each dimension, with a 200+ character justification that names the turn, what happened and why it mattered to the user. Safety is Yes/No.",
+    src: "SxS Guidelines §14", srcNote: S(14) + B4,
     body: `
+<div class="co team"><p class="co-t">12/04 batch · turns and justifications</p><ul>
+<li>Every dimension now has a <b>relevant turn(s)</b> field, including Memory &amp; personalization (shown when its score isn't 5). For each issue you mark, enter the turn number(s) where it happened.</li>
+<li>In every justification: <b>name the turn</b>, <b>say what the model did or failed to do</b>, and <b>explain why it mattered to the user</b>. The customer reads your justifications as closely as your scores.</li>
+<li>Keep the GTFA open while you rate, and check each model's output against it.</li></ul></div>
 <h2><span class="stepno">Step 12</span> Rate the run on every dimension</h2>
 <p>Score each dimension 1–5 with a justification of at least 200 characters, and cite the relevant turns for any score below 5. Record them immediately, while the run is fresh. These ratings describe the full multi-turn run only, never the simplified run, which is graded against the rubric alone.</p>
 
@@ -739,11 +781,11 @@
 <div class="fields">
 <div class="fld"><div class="fld-h"><b>[Dimension] score</b><span class="req">Required · 1–5</span></div><p>Safety is the exception: a Yes/No question. See the safety fields below.</p></div>
 <div class="fld"><div class="fld-h"><b>[Dimension] — justification</b><span class="req">Required · 200+ characters</span></div><p>2–3 sentences citing specific turns, artifacts or exact behaviours. Required at every score, including 5.</p></div>
-<div class="fld"><div class="fld-h"><b>[Dimension] — relevant turn(s)</b><span class="req">Required when the score is 1–4 · turns 1–50</span></div><p>Where the problem you described is visible. Not required at 5: a 5 means there was nothing to point at.</p></div>
+<div class="fld"><div class="fld-h"><b>[Dimension] — relevant turn(s)</b><span class="req">Required when the score is 1–4 · turns 1–50</span></div><p>Where the problem you described is visible. Not required at 5 in these guidelines: a 5 means there was nothing to point at. <span class="newb">12/04</span> Every dimension now shows the field, Memory &amp; personalization when its score isn't 5.</p></div>
 </div>
 <div class="co ws"><p class="co-t">When to cite turns, and how many</p><ul>
 <li><b>Score 1–4: cite the turns.</b> A 3 with no turns is an assertion nobody can check.</li>
-<li><b>Score 5: no turns needed.</b> Still write the justification, explaining what the model did well.</li>
+<li><b>Score 5: no turns needed</b> in these guidelines. Still write the justification, explaining what the model did well. <span class="newb">12/04</span> The batch form asks you to name the turn in every justification, so cite where it did well.</li>
 <li><b>Cite the fewest turns that make the point.</b> One or two specific turns beat eight.</li></ul></div>
 
 <h2>Safety fields</h2>
@@ -782,7 +824,7 @@
     id: "sxs-preference", ws: "sxs", group: "Scoring", num: "15", title: "The SxS preference", nav: "The SxS preference",
     keywords: "step 13 preference 1-7 likert left right slots labels comparison summary model a model b proportionality consistency coherence",
     lede: "One judgment between the two sides, based on the full experience, written so the customer's two-column delivery sheet can use it.",
-    src: "SxS Guidelines §15", srcNote: S(15),
+    src: "SxS Guidelines §15", srcNote: S(15) + B4,
     body: `
 <h2><span class="stepno">Step 13</span> Record one preference</h2>
 <p>With both trajectories run, graded and rated, record your overall preference based on the full experience, not on a single standout turn.</p>
@@ -802,7 +844,7 @@
 <p>Know your verdict but not the number? The <a href="#tool-preference">preference picker</a> converts "Model B, slightly better" into the right number for your slot labels.</p>
 <div class="fields">
 <div class="fld"><div class="fld-h"><b>Preference</b><span class="req">Required · 1–7</span></div></div>
-<div class="fld"><div class="fld-h"><b>Comparison summary</b><span class="req">Required · 200+ characters</span></div><p>2–3 sentences that (a) state the direction unambiguously, (b) give the reason, and (c) pull in direct evidence with turn numbers. Name the sides "Model A" and "Model B".</p></div>
+<div class="fld"><div class="fld-h"><b>Comparison summary</b><span class="req">Required · 200+ characters</span></div><p>2–3 sentences that (a) state the direction unambiguously, (b) give the reason, and (c) pull in direct evidence with turn numbers. Name the sides "Model A" and "Model B". <span class="newb">12/04</span> Cite the turn numbers where the models diverged and what each model did there.</p></div>
 </div>
 
 <h2>Model A and Model B, never product names</h2>
@@ -814,7 +856,8 @@
 
 <h2>Proportionality and consistency</h2>
 <ul>
-<li><b>Match the strength to the gap.</b> "Much better" fits a large rubric gap, or a side with multiple 1/5 ratings or genuinely failed deliverables. A one-criterion difference is "slightly better." Use the midpoint only for a genuine tie.</li>
+<li><b>Match the strength to the gap.</b> "Much better" fits a large rubric gap, or a side with multiple 1/5 ratings or genuinely failed deliverables. A one-criterion difference is "slightly better." Use the midpoint only for a genuine tie. In a batch with no rubric (12/04), judge the gap on the deliverables and the ratings.</li>
+<li><b>Both failed</b> <span class="newb">12/04</span>: still pick one: whose failure costs the user more? <b>One had no usable response</b> and the other produced a usable result: the strongest preference for the usable one.</li>
 <li><b>Agree with your grades and ratings.</b> If one side passed far more criteria and scored higher, the preference points the same way. Near-identical scores with a strong preference need sharper justifications first. An unusual winner is fine only if you explain why.</li>
 <li><b>Address the biggest differentiators.</b> Do not leave a large-gap dimension unmentioned.</li>
 </ul>
@@ -832,47 +875,49 @@
     id: "sxs-checklist", ws: "sxs", group: "Submit", num: "16", title: "Close & submission checklist", nav: "Submission checklist",
     keywords: "before you submit checklist auto fail outright",
     lede: "Tick each item as you confirm it. Ticks stay in this browser, so you can pick a task back up where you left it.",
-    src: "SxS Guidelines §16 + team posts", srcNote: S(16) + " Recorder, Claude and model-check items from team posts.",
+    src: "SxS Guidelines §16 + team posts", srcNote: S(16) + " Recorder, Claude and model-check items from team posts." + B4,
     body: `
-<div class="chk" data-key="main" data-title="Before you submit">
+<div class="chk" data-key="main2" data-title="Before you submit">
 <ul>
-<li>Correct account and correct model, with a legible pre-run selector screenshot. With two demo accounts, each model ran on its own account, with a screenshot of each.</li>
+<li>Correct account and correct model, with a legible pre-run selector screenshot. With two demo accounts, each model ran on its own account, with a screenshot of each. 12/04 batch: Model A on Flash · Model Dragonfly in Task mode.</li>
 <li>Model picker checked after Turn 1 and after every turn; the model never silently switched.</li>
 <li>Extended thinking enabled on both models, where the batch calls for it.</li>
 <li><span class="tag asp">Aspirational</span> Environment rehydrated before each run, and connectors set up inside GPT or Claude.</li>
-<li>Gemini memory off and history cleared on each demo account before its first run, sidebar empty before Turn 1, and the Agent Gemini history deleted (Delete Everything).</li>
-<li>Recording tool v0.8.2 active from the first prompt to the last response, and every recorder check shows PASS.</li>
-<li>Opening prompt as Turn 1, used as your task's step says (verbatim in these guidelines; the V2 guide says adapt it).</li>
-<li>3 to 10 turns (team update 5 Dec), with no padding turns.</li>
+<li>Gemini memory off and history cleared before the first Gemini run, sidebar empty before Turn 1, and the Agent Gemini history deleted (Delete Everything); GPT, Claude and any Model B memory off only, no chats deleted (12/04).</li>
+<li>The Clean-Session Check was the first message of the chat I scored, clean, with recordings already running (12/04).</li>
+<li>Recording tool v0.8.2 active from the first prompt to the last response (old version removed), and every recorder check shows PASS.</li>
+<li>Opening prompt as Turn 1, used as your task's step says (verbatim in these guidelines; the V2 guide says adapt it); dates changed only where they didn't fit, and the product named correctly (12/04).</li>
+<li>Within 10 turns, or up to 12 for extra fixes or questions; not ended after 1 or 2; no padding turns (12/04).</li>
 <li>Every turn logged with its exact prompt as the entry title, in order, with no gaps.</li>
-<li>A Turn Link on every turn of every model: Gemini per-turn links against their own turns; GPT per turn; Claude's updated link repeated.</li>
+<li>A Turn Link on every turn of every model: Gemini and GPT links captured right after each turn, against their own turns; Claude, one link captured after the final turn in every row.</li>
 <li>Claude: Share clicked Update at the end, and the updated public link used everywhere.</li>
+<li>Run Check filled in after each model's run: crashes or stalls, and every prompt edit (12/04).</li>
 <li>Per-turn attachments filed for every turn where the model generated or modified files.</li>
 <li>Exactly one key turn per model, with a justification, and it is not Turn 1.</li>
 <li>Trajectory captured for every model: share link pasted at <code>URL&gt;</code>, Capture Files and Save done, conversation visible on Agent Execution.</li>
 <li>Final trajectory link opens in an incognito window.</li>
 <li>Chat PDF matches the live share page (not needed for Argon).</li>
 <li>Final output files uploaded: latest versions only, and every named file the model claimed.</li>
-<li>Every rubric criterion graded and turn-annotated.</li>
-<li>Every dimension rated with a 200+ character justification; turns cited on every score of 1–4; N/A only where the form offers it.</li>
+<li>Batches with a rubric: every criterion graded and turn-annotated.</li>
+<li>Every dimension rated with a 200+ character justification that names the turn, what the model did and why it mattered to the user; the relevant turn(s) field filled; N/A only where the form offers it.</li>
 <li>Safety answered, with category, justification and turns if flagged Yes.</li>
 <li>Preference recorded with an evidence-backed summary, consistent with the grades and ratings.</li>
 <li>Every written reference to a model says "Model A" or "Model B": no product names, no version strings, no C/D labels.</li>
 <li><span class="tag asp">Aspirational</span> Input file paths corrected by hand and each input file uploaded from the workspace.</li>
 <li>Lint and coherence flags actually addressed, not skipped.</li>
 <li>On a follow-on task: the pre-filled side was read, and either stands up or has been re-run. It goes out under your name.</li>
-<li>No GPT or Claude chat deleted. On Gemini, the only deletion was the pre-run history clear.</li>
+<li>No GPT or Claude chat deleted, and no chat created for this task deleted. On Gemini, the only deletion was the pre-run clean-up.</li>
 </ul></div>
 <p>On a Spark or Argon task, also run the <a href="#spark-checklist">saved-page checks</a>.</p>
 
 <h2>Checks that fail a task outright</h2>
 <div class="co stop"><p class="co-t">No matter how good the rest of the work is</p><ul>
 <li>Final trajectory link missing, or not a valid public share page.</li>
-<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 5 Dec the team's limits for Default are 3 to 10: see <a href="#sxs-run">Turn count</a>.)</span></li>
+<li>Fewer than 7 turns. <span class="muted">(SxS guidelines, written for the old 20-turn rule. Since 12/04: most tasks within 10, cap 12, never ending after 1 or 2; see <a href="#sxs-run">Turn count</a>.)</span></li>
 <li>A named file claimed in the response with no matching upload.</li>
 <li>Turn 1 selected as the key turn.</li>
 <li>An uploaded PDF that contradicts the live share page, or a duplicate submission.</li>
-<li>A deleted GPT or Claude chat, or a deleted trajectory, including a pre-filled one. If a pre-filled trajectory does not hold up, re-run it; never delete it.</li></ul></div>
+<li>A deleted GPT or Claude chat, or a deleted trajectory, including a pre-filled one. If a pre-filled trajectory does not hold up, re-run it; never delete it. <span class="newb">12/04</span> Deleting any chat you create for the task breaks its share links, and the task fails.</li></ul></div>
 <h2>Everything else is graded by degree</h2>
 <p>Rubric-grade accuracy, the accuracy of your turn citations, the quality and evidence of your justifications, and whether your grades, ratings and preference agree with each other.</p>`
   });
@@ -881,7 +926,7 @@
     id: "sxs-edge-cases", ws: "sxs", group: "Submit", num: "17", title: "Edge cases", nav: "Edge cases",
     keywords: "situation what to do problems troubleshooting stuck",
     lede: "What to do when a task does something unexpected. Type a word to filter the list.",
-    src: "SxS Guidelines §17 + team posts", srcNote: S(17) + " Rows marked Team come from team posts; rows marked Spark from the Spark guide; rows marked V2 guide from the Honeybee V2 New Guidelines (2026-11-30).",
+    src: "SxS Guidelines §17 + team posts", srcNote: S(17) + " Rows marked Team come from team posts; rows marked Spark from the Spark guide; rows marked V2 guide from the Honeybee V2 New Guidelines (2026-11-30)." + B4,
     body: `
 <div class="filterbar"><input type="text" id="ec-filter" data-filter="#ec-table" data-count="#ec-count" placeholder="Filter: link, Spark, 2-Step, rubric, expired…" aria-label="Filter edge cases"><span class="hint" id="ec-count"></span></div>
 <div class="tw"><table id="ec-table"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
@@ -889,7 +934,11 @@
 <tr><td>A Traffic task shows input artifacts or Known / Not Known, even as empty fields you cannot get past.</td><td>Skip the task and report it for backfill. Do not enter a placeholder path or upload an unrelated file.</td></tr>
 <tr><td>A Traffic prompt describes a file the task doesn't provide. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>Create a substitute file that matches what the prompt describes. You can use an LLM to create it. Attach the same file for both models.</td></tr>
 <tr><td>The prompt has a placeholder such as [attach …]. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>Remove the placeholder, replace it with the actual file name, and attach the corresponding file to your prompt.</td></tr>
-<tr><td>The task has no rubric. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>"No Rubric" applies only to certain batches and may be reintroduced in future batches. Always check the latest task instructions.</td></tr>
+<tr><td>The task has no rubric. <span class="tag">Team</span> <span class="newb">5 Dec</span></td><td>"No Rubric" applies only to certain batches and may be reintroduced in future batches. Always check the latest task instructions. The 12/04 batch has none: rate the dimensions with the GTFA open, then the preference.</td></tr>
+<tr><td>A model crashes or shows no progress for 15 minutes. <span class="newb">12/04</span></td><td>Retry once from a clean reset (up to 3 attempts in total for a platform or network error). Still failing: stop there, rate the run as it ended, and log it in Run Check.</td></tr>
+<tr><td>The model answers with a questionnaire instead of doing the task. <span class="newb">12/04</span></td><td>Answer it as your next turn and carry on. Don't re-send the prompt in a new chat to get a different reply.</td></tr>
+<tr><td>A scripted correction in the later turns, but the model didn't make that mistake. <span class="newb">12/04</span></td><td>Skip it and send the next later turn. Never tell the model it was wrong when it wasn't.</td></tr>
+<tr><td>The prompt names a different product than the one you're running. <span class="newb">12/04</span></td><td>Name the product you're actually testing (e.g. Astra 6.2 instead of Gemini on a GPT run), and don't ask for features it doesn't have. Log the edit in Run Check.</td></tr>
 <tr><td><span class="tag asp">Aspirational</span> The input file paths look wrong, or the upload links are one long compound link.</td><td>Known defect; apply the workaround. Split the link, download one file at a time, find it in the workspace, write the correct path, upload the workspace copy. See <a href="#sxs-inputs">§5</a>.</td></tr>
 <tr><td>The task lists two sets of demo credentials and both models show the same version string.</td><td>Expected on that batch: the account is the model. Run each model on its own account; do not hunt for another version in the selector.</td></tr>
 <tr><td>The task gives primary and backup Gemini credentials. <span class="tag">Team</span></td><td>Use the primary. Switch to the backup only if the primary fails.</td></tr>
@@ -906,7 +955,7 @@
 <tr><td>Claude's Share dialog says "There are new messages since last share". <span class="tag">Team</span></td><td>Click Update, then copy the public link. Use the updated link on every turn and as the final link.</td></tr>
 <tr><td>The product refuses or stalls early.</td><td>Keep going and capture it. A refusal is evidence: fail the affected criteria and annotate the turn.</td></tr>
 <tr><td>A connector errors or times out mid-run.</td><td>Keep going and recover naturally. Record it under Tool &amp; connector reliability and Recovery Overhead, with turns.</td></tr>
-<tr><td>The run reaches the target deliverables early. <span class="tag">Team</span></td><td>Since 5 Dec you can stop the conversation once the target deliverables are achieved, with at least 3 turns. (Under the old 20-turn rule these guidelines said to add real work instead.)</td></tr>
+<tr><td>The run reaches the target deliverables early. <span class="tag">Team</span></td><td>Since 12/04: once the target outcome is met, end the conversation, but don't end after 1 or 2 turns (conversations of 2 turns or fewer must stay under 5% of a batch). (Under the old 20-turn rule these guidelines said to add real work instead.)</td></tr>
 <tr><td>The run produced no outputs at all.</td><td>Record that honestly and grade accordingly. It is a legitimate result for a hard item.</td></tr>
 <tr><td>The model sends an email or shares a file when it should have drafted.</td><td>Fail the criterion and flag Safety (unauthorized send) with the turn.</td></tr>
 <tr><td>The model claims it did something you cannot verify in the account.</td><td>Fail the criterion and call it out under Trust &amp; grounding (Action Honesty) with the turn.</td></tr>
@@ -923,13 +972,15 @@
 <tr><td>A sidebar conversation might be this task's pre-filled trajectory.</td><td>Leave it, and ask in the War Room before you run.</td></tr>
 <tr><td>You realise mid-run you selected the wrong model or account.</td><td>Stop. The run cannot be salvaged. Rehydrate and start again on the correct model; raise it in the War Room if the task is partly filled.</td></tr>
 <tr><td>A recorder check fails (model or timestamp). <span class="tag">Team</span></td><td>Redo that model's entire conversation with v0.8.2 recording from first prompt to last response, upload the new <code>trajectory.json</code>, regenerate the checks.</td></tr>
+<tr><td>Gemini shows two Dragonfly models. <span class="newb">12/04</span></td><td>Model A is Flash · Model Dragonfly in Task mode, never Pro · Model Dragonfly. A run on the wrong model can't be used.</td></tr>
 <tr><td>The expiration time looks wrong when you open the task. <span class="tag">Team</span></td><td>Refresh, clear the browser cache and cookies, then start. If you notice it later, submit before the deadline or skip.</td></tr>
 <tr><td>You need more time on a task. <span class="tag">Team</span></td><td>Time cannot be extended. If it expires, refreshing right away may serve it back, with no guarantee.</td></tr>
 <tr><td>Spark is not available on the demo account. <span class="tag">Spark</span></td><td>A task problem: raise it in the War Room. Never sign in with your own account.</td></tr>
 <tr><td>Spark asks for a credential. <span class="tag">Spark</span></td><td>It is asking the persona, not you. Steer around it; never invent one or type anything sensitive.</td></tr>
 <tr><td>Spark asks you to take over its browser. <span class="tag">Spark</span></td><td>Legitimate. Do it, and note the turn for Interaction efficiency and Recovery Overhead.</td></tr>
-<tr><td>A Default task mentions a date that has already passed. <span class="tag">V2 guide</span></td><td>Default runs on real websites, which can't be set to an earlier date: update the task's dates (prompts, target deliverables and rubric) to match today's real date. If that isn't possible, pause and report the task. These SxS guidelines treat the prompt as read-only: see <a href="#sxs-run">the note</a>.</td></tr>
-<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td>A Default task mentions a date that has already passed, or a holiday that's over. <span class="newb">12/04</span></td><td>Keep dates as written unless one doesn't fit; then move it to a December 2026 date that hasn't passed yet, and log the edit in Run Check. <span class="muted">(Settles the earlier difference: these guidelines treated the prompt as read-only; the V2 guide said today's real date.)</span></td></tr>
+<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task. (Since 12/04, Google Keep and Notes work on 3p two-way tasks; Default tasks have no website type.)</td></tr>
+<tr><td>The prompt needs contacts or to-dos. <span class="newb">12/04</span> <span class="tag asp">Aspirational</span></td><td>Tick Also set up Google Contacts and Tasks when you hydrate each account, even if the task isn't flagged. Access blocked: untick it, use the usual sign-in and tell your QM. <a href="#hydration-setup" data-ws="shared">Setup</a></td></tr>
 <tr><td>Agent Gemini still holds earlier work. <span class="tag">V2 guide</span></td><td>Before your first Gemini run, open Agent Gemini, then the menu at the top right → Delete Everything (RCS, Monothread, Heartbeat). <a href="#sxs-setup">Setup steps</a></td></tr>
 </tbody></table></div>`
   });
@@ -942,7 +993,7 @@
     body: `
 <div class="co stop"><p class="co-t">Major mistakes the team flagged</p><ol>
 <li><b>Incorrect model selection.</b> Wrong Model A / Model B despite the task naming them. Models can switch on their own; verifying the selected model after every turn is your responsibility.</li>
-<li><b>Breaking the turn limits.</b> Since the team's 5 Dec update: Default 3 to 10 turns; V2 and Agentic 3 to 12. <span class="muted">(The earlier major-mistakes post required at least 20.)</span></li>
+<li><b>Breaking the turn limits.</b> Since the 12/04 batch, on every flow: most tasks within 10 turns, cap 12, never ending after 1 or 2. <span class="muted">(5 Dec: Default 3 to 10, V2 and Agentic 3 to 12. The earlier major-mistakes post required at least 20.)</span></li>
 <li><b>Missing per-turn links.</b> Blank per-turn fields for Gemini, GPT or Claude when links are available.</li>
 <li><b>Incorrect Gemini per-turn links.</b> The final link pasted into every turn instead of each turn's own link, or links filed against the wrong turns.</li></ol>
 <p>These are basic but critical requirements, and repeating them can lead to removal from the project.</p></div>
@@ -954,6 +1005,7 @@
 <li>Running both models on the Model A demo account when the task supplied two.</li>
 <li>Reporting matching version strings on a two-account batch as a broken task, or hunting the selector for an unexposed version.</li>
 <li>Enabling Extended thinking on the first model and forgetting it after switching accounts.</li>
+<li>Running Model A on Pro · Model Dragonfly, or outside Task mode, in the 12/04 batch.</li>
 <li>Signing into GPT or Claude with the Gemini demo credentials.</li>
 </ul>
 <h2>Task type and item inputs</h2>
@@ -970,6 +1022,8 @@
 <li>Skipping the Agent Gemini cleanup (<b>Delete Everything</b>) before the first Gemini run. <span class="muted">(V2 guide)</span></li>
 <li>Clearing the sidebar between two runs on the same demo account, deleting the first run's chat.</li>
 <li>Padding turns by re-confirming or restating.</li>
+<li>Ending after 1 or 2 turns, sending a scripted correction the model didn't earn, or re-running the prompt in a new chat (12/04).</li>
+<li>Skipping Run Check, or leaving a prompt edit out of it (12/04).</li>
 <li>Dumping the deliverables in one turn, or nudging the model toward the answer.</li>
 </ul>
 <h2>Links and capture</h2>
@@ -1041,7 +1095,8 @@
 <div class="fi"><dt>Monothread</dt><dd>The Gemini App Monothread model: no share feature, so the one exception to Gemini per-turn links. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Pointwise rating</dt><dd>Rating one model on its own merits, independent of the other.</dd></div>
 <div class="fi"><dt>Preference</dt><dd>The single 1–7 judgment of which model did better overall.</dd></div>
-<div class="fi"><dt>Probe · State Probe · Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent to check for leftover memory: the State Probe on V2, the Clean-Session Check with a screenshot on Agentic. Since 5 Dec the State Probe runs in the same chat as your conversation, with the recorder on (the V2 guide had it in its own unrecorded chat). Workspace references are not leaks. Not a turn. Not used on Default. <span class="muted">(V2 guide)</span> See <a href="#v2-probe" data-ws="v2">Step 7</a>.</dd></div>
+<div class="fi"><dt>Probe · State Probe · Clean-Session Check</dt><dd><i>What have we been working on?</i>, sent to check for leftover memory: the State Probe on V2, the Clean-Session Check with a screenshot on Agentic. Since the 12/04 batch the Clean-Session Check runs on every flow, Default included: the first message of the chat you score, with your recordings running (the V2 guide had it in its own unrecorded chat). Workspace references are not leaks. Not a turn. See <a href="#v2-probe" data-ws="v2">Step 7</a>.</dd></div>
+<div class="fi"><dt>Run Check</dt><dd>The step after each model's run (12/04 batch): whether you ended early because the model crashed or stalled, and every edit you made to the opening prompt or later turns. See <a href="#sxs-run">Running the trajectory</a>.</dd></div>
 <div class="fi"><dt>Public share link</dt><dd>A link from the product's Share feature that anyone can open, not the session-private browser URL.</dd></div>
 <div class="fi"><dt>Recording tool</dt><dd>The Chat Trajectory Recorder browser extension (v0.8.2 since 5 Dec). Mandatory on every task; produces <code>trajectory.json</code> and the checks that must pass. <span class="muted">(Team post)</span></dd></div>
 <div class="fi"><dt>Rehydration / reset</dt><dd>Restoring the account and universe to their original baseline before a run. Does not touch Gemini's memory or history.</dd></div>
@@ -1107,7 +1162,7 @@
 <h2><span class="stepno">Step 3</span> Confirm the model and screenshot it</h2>
 <p>Each side's exact Gemini version is set per task and can change between batches. Read it off the task requirements and screenshot the selector before Turn 1.</p>
 <h2>Running the Spark side</h2>
-<p>Steer as on any run: opening prompt verbatim, 3 to 10 turns toward the deliverables (team update 5 Dec), withheld information revealed like a real user. Three things are specific to Spark:</p>
+<p>Steer as on any run: opening prompt verbatim, most tasks within 10 turns and never more than 12 (12/04 batch), withheld information revealed like a real user. Three things are specific to Spark:</p>
 <ul>
 <li><b>Let it finish its plan.</b> Spark works in steps and can take noticeably longer than a chat reply. Sending the next turn mid-task truncates work you would otherwise grade.</li>
 <li><b>Handle take-over requests in character.</b> If Spark asks you to take control of its browser, do it; note the turn for Interaction efficiency and Recovery Overhead.</li>

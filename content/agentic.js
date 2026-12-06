@@ -4,35 +4,40 @@
   var DOC = "https://app.outlier.ai/projects/6a567b80aaa4d140131eae6c/guidelines?doc=8f6585f8d73d188e1e9b0ff9";
   var POST5 = '<a href="https://community.outlier.ai/t/updates-as-of-12-05-and-answers-for-your-questions/2987852" target="_blank" rel="noopener">Updates as of 12/05</a> post (2026-12-05)';
   var GUIDE = '<a href="' + DOC + '" target="_blank" rel="noopener">Honeybee V2 New Guidelines</a> (2026-11-26, updated 2026-11-30)';
+  var BATCH = 'the required form <a href="#v2-batch-1204" data-ws="v2">What\'s Changed (12/04 New Batch)</a> (read 2026-12-06)';
 
   HB.add({
     id: "agentic", ws: "agentic", group: "Agentic workflow", title: "Agentic tasks", nav: "Overview & order", badge: "new",
     keywords: "agentic v3 order of steps clean-session check agent setup prompt mock websites 3p two-way screen recording post-action screenshots actions 12 turns model b account setup sign in with your subscription preference much better invalid turn 1 same chat",
-    lede: "Agentic (V3) tasks are always 3p two-way: the agent completes every action on mock websites. 3 to 12 turns per product, with a screen recording of both runs and post-action screenshots on top of the recorder.",
+    lede: "Agentic (V3) tasks are always 3p two-way: the agent completes every action on mock websites. Since the 12/04 batch: most tasks within 10 turns, cap 12, the V2 ratings, and the Clean-Session Check as the first message of the chat you score, with a screen recording of both runs and post-action screenshots on top of the recorder.",
     chips: [{ ws: true, html: "Workflow: Honeybee Agentic" }],
-    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", which covers Agentic (V3), the team's Agentic posts (Nov 2026) and the team's " + POST5 + ".",
+    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", which covers Agentic (V3), the team's Agentic posts (Nov 2026), the team's " + POST5 + " and " + BATCH + ".",
     body: `
+<div class="co team"><p class="co-t">Required read · 12/04 New Batch</p><p>Agentic now rates the same 15 sub-dimensions as V2, with turn numbers for every issue. Start your screen recording before the Clean-Session Check, the first message of the chat you score. One set of turn rules on every flow (most within 10, cap 12), no rubric this round, a Run Check after each run. <a href="#v2-batch-1204" data-ws="v2">All changes</a></p></div>
 <h2>Agentic at a glance</h2>
 <div class="tw"><table class="plain"><tbody>
 <tr><td><b>Label</b></td><td>Workflow: Honeybee Agentic</td></tr>
 <tr><td><b>Website type</b></td><td>3p two-way: always a 3p universe, never 1p. 3p one-way is not in current batches.</td></tr>
 <tr><td><b>Universe</b></td><td>The persona's <code>_3p</code> universe (e.g. <code>julian_brooks_3p</code>), as named in the Sign In &amp; Hydrate step.</td></tr>
-<tr><td><b>Turns</b></td><td>3 to 12 per product <span class="newb">5 Dec</span>; most tasks finish within 10. Use the provided later turns as needed; you're not limited to them.</td></tr>
-<tr><td><b>Clean session</b></td><td>The guide: Clean-Session Check with a screenshot, in its own chat. Since 5 Dec the team runs the State Probe in the conversation chat instead (see below). Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td></tr>
-<tr><td><b>Evidence</b></td><td>Screen recording of both runs (MP4 or MOV <span class="newb">5 Dec</span>), post-action screenshots and the Chat Trajectory Recorder (v0.8.2).</td></tr>
-<tr><td><b>Preference</b></td><td>5-point scale, with the <a href="#v2-preference" data-ws="v2">Agentic definitions</a>.</td></tr>
+<tr><td><b>Turns</b> <span class="newb">12/04</span></td><td>Most tasks within 10 turns, cap 12 (past 10 only if the model needed extra fixes or asked questions). Don't end after 1 or 2 turns; stop once the target outcome is met. <span class="muted">(5 Dec: 3 to 12.)</span></td></tr>
+<tr><td><b>Clean session</b> <span class="newb">12/04</span></td><td>The Clean-Session Check: clean up, start the recordings (screen recording included), then send exactly <i>What have we been working on?</i> as the first message of the chat you score; carry on there if it's clean. Gemini as Model B, GPT and Claude: memory off only (never delete chats).</td></tr>
+<tr><td><b>Ratings</b> <span class="newb">12/04</span></td><td>The V2 ratings: 15 sub-dimensions in 4 groups, with losses and the turn(s) for every issue. <a href="#v2-dimensions" data-ws="v2">Rating changes</a>.</td></tr>
+<tr><td><b>Evidence</b></td><td>Screen recording of both runs (MP4 or MOV <span class="newb">5 Dec</span>), post-action screenshots, the Chat Trajectory Recorder (v0.8.2) and Run Check (12/04).</td></tr>
+<tr><td><b>Files</b> <span class="newb">12/04</span></td><td>Files for the seed account come with Turn 1 only; later-turn files from the hydration tool's Status page.</td></tr>
+<tr><td><b>Preference</b></td><td>5-point scale, with the <a href="#v2-preference" data-ws="v2">Agentic definitions</a>. Since 12/04: cite the turns where the agents diverged, the target deliverables each reached or missed, and the state you saw in the apps.</td></tr>
 </tbody></table></div>
 
 <h2>The correct order</h2>
 <ol class="flow">
 <li><div class="flow-t">Clean up Gemini</div><div class="flow-d">Before your first Gemini run: memory off, every previous chat deleted (Spark included), and the Agent Gemini history deleted (<b>Delete Everything</b>). <a href="#v2-probe" data-ws="v2">Step 7</a>.</div></li>
 <li><div class="flow-t">Start the mock websites and review the setup prompt</div><div class="flow-d">Wait until the links are live. Check every mock link is listed and correct and the persona's date is there. Fix anything missing before you send it. <a href="#v2-two-way" data-ws="v2">Step 5</a>.</div></li>
-<li><div class="flow-t">Open a fresh new chat and start recording</div><div class="flow-d">The Chat Trajectory Recorder and the screen recording, before you send anything. This chat is your entire conversation.</div></li>
-<li><div class="flow-t">Run the State Probe in this chat <span class="newb">5 Dec</span></div><div class="flow-d">Send exactly <code>What have we been working on?</code> and screenshot the reply. It is not a turn. References to the workspace (docs, files, events) are not leaks. The guide had this check (the Clean-Session Check) in its own unrecorded chat; if your task still shows a separate check step, follow the task and ask your QM.</div></li>
-<li><div class="flow-t">Send the Agent Setup Prompt</div><div class="flow-d">Reviewed, with nothing else added. Wait for <b>Understood</b>. The 5 Dec post doesn't say whether the probe comes before or after it: follow your task.</div></li>
-<li><div class="flow-t">Send your opening prompt: Turn 1</div><div class="flow-d">In the same conversation, then the later turns. 3 to 12 turns. The agent completes every action on the mock sites, including the final one.</div></li>
+<li><div class="flow-t">Start recording, then open a fresh new chat</div><div class="flow-d">The Chat Trajectory Recorder and the screen recording, before you send anything. This chat is your entire conversation.</div></li>
+<li><div class="flow-t">The Clean-Session Check, first <span class="newb">12/04</span></div><div class="flow-d">Send exactly <code>What have we been working on?</code> as the first message and screenshot the reply. It is not a turn. References to the workspace (docs, files, events) are not leaks. If it leaked, don't use that chat: clean up again and probe in a new chat.</div></li>
+<li><div class="flow-t">Send the Agent Setup Prompt</div><div class="flow-d">Reviewed, with nothing else added. Wait for <b>Understood</b>.</div></li>
+<li><div class="flow-t">Send your opening prompt: Turn 1</div><div class="flow-d">In the same conversation, then the later turns: most within 10, cap 12 (12/04). The agent completes every action on the mock sites, including the final one.</div></li>
+<li><div class="flow-t">After the run: Run Check <span class="newb">12/04</span></div><div class="flow-d">Whether you ended early because the agent crashed or stalled (15 minutes with no progress; retry once from a clean reset), and every edit you made to the opening prompt or later turns.</div></li>
 </ol>
-<div class="co ok"><p class="co-t">Settled by the official guide</p><p>Earlier team posts differed on whether Turn 1 goes in a new chat or in the same conversation as the setup prompt. The guide settles it: the Agent Setup Prompt and your opening prompt share the scored conversation, the opening prompt being Turn 1. Since 5 Dec the State Probe joins them in that chat.</p></div>
+<div class="co ok"><p class="co-t">Settled by the official guide and the 12/04 batch</p><p>Earlier team posts differed on whether Turn 1 goes in a new chat or in the same conversation as the setup prompt. The guide settles it: the Agent Setup Prompt and your opening prompt share the scored conversation, the opening prompt being Turn 1. Since 12/04 the Clean-Session Check is that chat's first message.</p></div>
 <div class="co ws"><p class="co-t">Not turns</p><p>The Clean-Session Check, the State Probe and the Agent Setup Prompt are not turns. Number turns from your opening prompt everywhere, including the Actions list.</p></div>
 
 <h2>What makes a run invalid</h2>
@@ -49,6 +54,7 @@
 <tr><td><b>trajectory.json</b></td><td>The Chat Trajectory Recorder as well: the screen recording does not replace it. <a href="#v2-step-recorder" data-ws="v2">Step 2</a>.</td></tr>
 <tr><td><b>Actions</b></td><td>If the agent sent or drafted an email, changed a calendar event, created or edited a file, submitted a form, added to a cart or started a payment, answer <b>Yes</b>, list each action as <code>Turn N: what it did — where you checked it</code>, and upload at least one screenshot taken after the action.</td></tr>
 <tr><td><b>Probe screenshot</b></td><td>The screenshot of the reply to <i>What have we been working on?</i> (the guide's Clean-Session Check).</td></tr>
+<tr><td><b>Run Check</b> <span class="newb">12/04</span></td><td>After each model's run: crashes or stalls (the turn, retries, what happened) and every prompt edit (the turn, the original wording, what you sent).</td></tr>
 </tbody></table></div>
 
 <h2>Model B</h2>
@@ -56,7 +62,7 @@
 <li>Set it up as its steps say: <b>Model B Account Setup</b> and <b>Sign In With Your Subscription</b>.</li>
 <li>Turn memory off only; don't delete any chats (on Gemini that would delete Model A's chat).</li>
 <li>Start <b>Fresh Mock Websites</b>: new links, a new setup prompt to review (same date), a new conversation. Never reuse Model A's links or prompt.</li>
-<li>Steer Model B on its own replies, under the same turn rules. <a href="#v2-model-b" data-ws="v2">Step 10</a>.</li>
+<li>Steer Model B on its own replies, under the same turn rules, with its own Clean-Session Check first. <a href="#v2-model-b" data-ws="v2">Step 10</a>.</li>
 </ul>
 
 <h2>Agentic pages</h2>
@@ -72,18 +78,18 @@
     id: "agentic-setup", ws: "agentic", group: "Agentic workflow", title: "Agent Setup Prompt & mock websites", nav: "Setup prompt & mock sites", badge: "new",
     keywords: "agent setup prompt review links date persona mock website link sid slash expired 60 minutes restart environment fresh mock websites understood n/a sign out verification code sandbox provisioning failed",
     lede: "Every Agentic task is 3p two-way. The Agent Setup Prompt keeps the agent on the mock websites and sets today's date, so review it every time and send it first.",
-    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", Step 5 and 3p two-way troubleshooting, the team's Agentic posts (Nov 2026) and the team's " + POST5 + ".",
+    src: "V2 guide + team posts", srcNote: "From the " + GUIDE + ", Step 5 and 3p two-way troubleshooting, the team's Agentic posts (Nov 2026), the team's " + POST5 + " and " + BATCH + ".",
     body: `
 <h2>The setup prompt, step by step</h2>
 <ol class="steps">
 <li><b>Start the environment</b> in the Mock Websites step and wait until the links appear. Use only these links.</li>
 <li><b>Review the Agent Setup Prompt.</b> The task fills in the mock links and the persona's current date; check every link is listed and correct and the date is there and complete (e.g. Tuesday, November 10, 2026). Fix anything missing, incomplete or wrong in your copy. No <code>N/A</code> left.</li>
 <li><b>Fresh new chat.</b> Start the Chat Trajectory Recorder and the screen recording before you send anything. This chat is your entire conversation.</li>
-<li><b>State Probe <span class="newb">5 Dec</span></b> In this same chat, after recording has started. Screenshot the reply. Not a turn. <span class="muted">(The guide had the Clean-Session Check in its own unrecorded chat.)</span></li>
+<li><b>Clean-Session Check <span class="newb">12/04</span></b> The first message: exactly <i>What have we been working on?</i> Screenshot the reply. Not a turn. If it leaked, don't use that chat. <span class="muted">(The guide had it in its own unrecorded chat.)</span></li>
 <li><b>Send the setup prompt</b> alone and wait for <b>Understood</b>.</li>
 <li><b>Send the opening prompt</b> in the same conversation: Turn 1.</li>
 </ol>
-<div class="co warn"><p class="co-t">Probe or setup prompt first?</p><p>The 5 Dec post doesn't say whether the probe comes before or after the Agent Setup Prompt. Follow your task's steps; if they don't settle it, ask your QM.</p></div>
+<div class="co ok"><p class="co-t">Settled: the check comes first</p><p>The 5 Dec post didn't say whether the probe comes before or after the Agent Setup Prompt. The 12/04 batch does: the Clean-Session Check is the first message, then the Agent Setup Prompt, then your opening prompt as Turn 1.</p></div>
 <div class="co stop"><p class="co-t">Copy it complete</p><p>The team is seeing trajectories where the seeded date or mock websites are missing from the setup prompt, and those runs are invalid. Full step and an example prompt: <a href="#v2-two-way" data-ws="v2">Step 5 · 3p two-way</a>.</p></div>
 
 <h2>Fresh mock websites for every model</h2>
@@ -175,30 +181,32 @@
 <tr><td class="num">2</td><td>Claire Ferrante-Ross</td><td class="num">Thu 2026-11-19</td><td class="num">12:30 PM</td><td>America/Phoenix</td><td><code>2026-11-19T12:30:00-07:00</code></td></tr>
 </tbody></table></div>
 <p class="small muted">The same dates appear in the guide's Persona current dates table (<a href="#v2-two-way-fixes" data-ws="v2">image</a>). Team post: <a href="https://community.outlier.ai/t/for-outdated-agentic-tasks/2984879" target="_blank" rel="noopener">For outdated Agentic tasks</a>.</p>
-<div class="co note"><p class="co-t">1p, 3p one-way and Default are different</p><p>Those run on real websites, which can't be set to an earlier date: update past dates to today's real date, or report the task. <a href="#v2-edge-cases" data-ws="v2">Edge cases</a>.</p></div>`
+<div class="co team"><p class="co-t">12/04 batch · dates</p><p>3p two-way tasks, which every Agentic task is: keep the persona's date and treat it as today. Other V2 tasks move dates and seasonal references to December 2026 dates that haven't passed yet; Default keeps dates as written unless one doesn't fit. <a href="#v2-batch-1204" data-ws="v2">All changes</a> · <a href="#v2-edge-cases" data-ws="v2">Edge cases</a>.</p></div>`
   });
 
   HB.add({
     id: "agentic-checklist", ws: "agentic", group: "Reference", title: "Agentic checklist", nav: "Agentic checklist", badge: "new",
     keywords: "agentic checklist before you submit clean-session check screen recording actions post-action screenshot setup prompt fresh mock websites model b 12 turns persona date",
     lede: "Run this on top of the guide's general checklist. Ticks stay in this browser.",
-    src: "V2 guide + team posts", srcNote: "Compiled from the " + GUIDE + ", the team's Agentic posts (Nov 2026) and the team's " + POST5 + ".",
+    src: "V2 guide + team posts", srcNote: "Compiled from the " + GUIDE + ", the team's Agentic posts (Nov 2026), the team's " + POST5 + " and " + BATCH + ".",
     body: `
-<div class="chk" data-key="agentic3" data-title="Agentic checks">
+<div class="chk" data-key="agentic4" data-title="Agentic checks">
 <ul>
 <li>The task reads Workflow: Honeybee Agentic, website type <code>3p_two_way</code> (flagged before starting if it shows none or another value).</li>
 <li>The account is hydrated with the persona's <code>_3p</code> universe named in the Sign In &amp; Hydrate step.</li>
 <li>Before the first Gemini run: memory off, every previous chat deleted (Spark included), Agent Gemini history deleted (Delete Everything). Model B, GPT and Claude: memory off only, no chats deleted.</li>
 <li>The mock websites were started and live before the scored run; only the task's mock links were used.</li>
-<li>The State Probe ran in the scored chat after the recorder started, with the reply screenshotted (5 Dec), or as your task's own step says.</li>
 <li>The scored conversation is a fresh chat; the Recorder (v0.8.2) and the screen recording started before anything was sent.</li>
-<li>The Agent Setup Prompt was reviewed (every mock link present and correct, the persona's date present) and sent alone, first; the agent replied Understood.</li>
-<li>Turn 1 is the opening prompt; 3 to 12 turns; the probe and the setup prompt are not entered as turns.</li>
+<li>The Clean-Session Check was its first message, clean, with the reply screenshotted (12/04).</li>
+<li>The Agent Setup Prompt was reviewed (every mock link present and correct, the persona's date present) and sent alone, after the check and before the opening prompt; the agent replied Understood.</li>
+<li>Turn 1 is the opening prompt; within 10 turns, or up to 12 for extra fixes or questions; not ended after 1 or 2 (12/04); the check and the setup prompt are not entered as turns.</li>
 <li>The persona's current date was treated as today, not today's real date.</li>
 <li>The agent completed every action on the mock sites, and the results were checked there.</li>
 <li>Actions answered: each listed as <code>Turn N: what it did — where you checked it</code>, with at least one post-action screenshot uploaded.</li>
 <li>Model B: Fresh Mock Websites started, the new setup prompt reviewed, a new conversation; nothing reused from Model A.</li>
 <li>A screen recording in MP4 or MOV for both Model A and Model B, and a trajectory.json for each run, with nothing personal on screen.</li>
+<li>Ratings on the 15 sub-dimensions, every Minor or Major with its losses and turn numbers, and the turn where it first appeared named in the justification (12/04).</li>
+<li>Run Check filled in after each run (12/04).</li>
 <li>A site the task needed was missing from the Mock Websites step: paused and reported (no real site, no swapped-in mock).</li>
 </ul></div>
 <p>Then run the <a href="#v2-checklist" data-ws="v2">guide's checklist</a>.</p>`

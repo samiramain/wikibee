@@ -217,7 +217,7 @@
   }
 
   /* ------------------------------------------------------------------ engines */
-  var eng = { sample: null, tools: false, maxBytes: 0, ready: null, done: false };
+  var eng = { sample: null, tools: false, maxBytes: 0, images: null, ready: null, done: false };
   function inClaude() { return !!(window.claude && typeof window.claude.use === "function"); }
   function detect() {
     if (eng.ready) return eng.ready;
@@ -229,7 +229,7 @@
         if (!s) { resolve(eng); return; }
         eng.sample = s;
         var lim = typeof s.limits === "function" ? Promise.resolve().then(function () { return s.limits(); }).catch(function () { return null; }) : Promise.resolve(null);
-        lim.then(function (l) { eng.tools = !!(l && l.tools); eng.maxBytes = l && typeof l.maxPromptBytes === "number" ? l.maxPromptBytes : 0; resolve(eng); });
+        lim.then(function (l) { eng.tools = !!(l && l.tools); eng.maxBytes = l && typeof l.maxPromptBytes === "number" ? l.maxPromptBytes : 0; eng.images = l && l.images && l.images.maxCount ? l.images : null; resolve(eng); });
       }, function () { resolve(eng); });
     });
     return eng.ready;
@@ -242,8 +242,8 @@
   function kind() { return eng.sample ? "claude" : (getKey() ? "api" : "none"); }
   function engineLabel(purpose) {
     var k = kind();
-    if (k === "claude") return purpose === "deep" ? "Claude in this page · Opus 5.5 · high effort" : "Claude in this page · your Claude plan";
-    if (k === "api") return purpose === "deep" ? "Anthropic API · Opus 5.5 · max effort · 1M context" : "Anthropic API · Opus 5.5";
+    if (k === "claude") return purpose === "deep" ? "Claude in this page · Opus 5.5 only · highest effort" : "Claude in this page · your Claude plan";
+    if (k === "api") return purpose === "deep" ? "Anthropic API · Opus 5.5 only · max effort · 1M context" : "Anthropic API · Opus 5.5";
     return "No AI engine";
   }
   function parseJSON(t) {
@@ -255,17 +255,41 @@
     if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { /* none */ } }
     return undefined;
   }
+  /* QC calls (deep review, reading in parts, verification) run on Opus 5.5 only, at the highest effort each engine accepts. */
+  var QC = { deep: 1, read: 1, verify: 1 };
   function runSample(o) {
     var input = [{ role: "user", content: o.system }].concat(o.turns);
     var opt = { cache: false };
     if (o.onText) opt.onText = o.onText;
     if (o.signal) opt.signal = o.signal;
-    if (o.purpose === "deep") { opt.model = MODEL; opt.modelTier = "complex"; opt.effort = "high"; }
-    else if (o.purpose === "read") { opt.model = MODEL; opt.modelTier = "complex"; opt.effort = "medium"; }
+    if (QC[o.purpose]) { opt.model = MODEL; opt.modelTier = "complex"; opt.effort = "high"; }
     else opt.modelTier = "default";
     if (o.tools && o.tools.length && eng.tools) opt.tools = o.tools;
+    if (o.images && o.images.length && eng.images) opt.images = o.images.slice(0, eng.images.maxCount);
+    if (QC[o.purpose]) {
+      /* The plain call reports which model answered (the JSON call doesn't), so anything but Opus 5.5 is set aside. */
+      return eng.sample(input, opt).then(function (r) {
+        if (r.modelApplied !== MODEL) throw { code: "not_opus", message: "Answered by " + (r.modelApplied || "the " + (r.modelTierApplied || "fallback") + " tier"), text: r.text };
+        if (r.truncated) throw { code: "invalid_json", message: "The reply was cut short.", text: r.text };
+        var res = { text: r.text, truncated: false, engine: "claude", model: r.modelApplied };
+        if (o.json) {
+          var d = parseJSON(r.text);
+          if (d === undefined) throw { code: "invalid_json", message: "The reply held no JSON.", text: r.text };
+          res.data = d;
+        }
+        return res;
+      });
+    }
     if (o.json) return eng.sample.json(input, opt).then(function (d) { return { data: d, engine: "claude" }; });
     return eng.sample(input, opt).then(function (r) { return { text: r.text, truncated: r.truncated, engine: "claude" }; });
+  }
+  function blobB64(b) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { var u = String(fr.result || ""); res(u.slice(u.indexOf(",") + 1)); };
+      fr.onerror = function () { rej(fr.error); };
+      fr.readAsDataURL(b);
+    });
   }
   var sdkP = null;
   function sdk() {
@@ -285,18 +309,27 @@
     return out;
   }
   function runApi(o) {
+    var qc = !!QC[o.purpose], imgs = (o.images || []).slice(0, 100);
     return sdk().then(null, function () { throw { code: "sdk_unavailable", message: "The Anthropic SDK could not be loaded." }; }).then(function (Anthropic) {
-      var client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true });
-      var stream = client.beta.messages.stream({
+      return Promise.all(imgs.map(blobB64)).then(function (b64) { return { Anthropic: Anthropic, b64: b64 }; });
+    }).then(function (x) {
+      var Anthropic = x.Anthropic, client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true });
+      var messages = mergeTurns(o.turns);
+      if (x.b64.length) {
+        var last = messages[messages.length - 1];
+        last.content = x.b64.map(function (d, i) { return { type: "image", source: { type: "base64", media_type: imgs[i].type || "image/jpeg", data: d } }; })
+          .concat([{ type: "text", text: last.content }]);
+      }
+      var params = {
         model: MODEL,
-        max_tokens: o.purpose === "deep" ? 128000 : o.purpose === "read" ? 64000 : 16000,
+        max_tokens: qc ? 128000 : 16000,
         thinking: { type: "adaptive" },
-        output_config: { effort: o.purpose === "deep" ? "max" : o.purpose === "read" ? "high" : "medium" },
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        output_config: { effort: qc ? "max" : "medium" },
         system: [{ type: "text", text: o.system, cache_control: { type: "ephemeral" } }],
-        messages: mergeTurns(o.turns)
-      });
+        messages: messages
+      };
+      if (!qc) { params.betas = ["server-side-fallback-2026-07-01"]; params.fallbacks = "default"; }   // the QC never falls back to another model
+      var stream = client.beta.messages.stream(params);
       if (o.signal) {
         if (o.signal.aborted) stream.abort();
         else o.signal.addEventListener("abort", function () { stream.abort(); }, { once: true });
@@ -305,6 +338,7 @@
       stream.on("text", function (delta) { acc += delta; if (o.onText) { try { o.onText({ text: acc, delta: delta }); } catch (e) { /* UI only */ } } });
       return stream.finalMessage().then(function (msg) {
         if (msg.stop_reason === "refusal") throw { code: "refused", message: "Claude declined this request." };
+        if (qc && String(msg.model || MODEL).indexOf(MODEL) !== 0) throw { code: "not_opus", message: "Answered by " + msg.model };
         var text = (msg.content || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join("");
         var res = { text: text, truncated: msg.stop_reason === "max_tokens", engine: "api" };
         if (o.json) {
@@ -355,6 +389,7 @@
     connection: "Couldn't reach the Anthropic API. Check your connection, then try again.",
     invalid_request: "The request was rejected as invalid. Try sending less material.",
     no_engine: "No AI engine is set up here. Open the Claude copy, or add an API key in the AI settings.",
+    not_opus: "Opus 5.5 didn't answer this call (Claude used another model, or this Claude app couldn't confirm the model), so the result was set aside: the QC accepts only Opus 5.5. Try again later, in an up-to-date browser or app, or use the API option.",
     upstream_error: "Something went wrong on the way. Try again."
   };
   function errorText(e) { return ERR[(e && e.code) || "upstream_error"] || ERR.upstream_error; }
@@ -486,13 +521,13 @@
       if (k === "claude") {
         html = '<div class="aie-row"><span class="aie-dot on"></span><b>' + esc(engineLabel(purpose)) + '</b></div>' +
           '<p class="aie-p">Uses your own Claude plan. The first ' + (purpose === "deep" ? "run" : "question") + ' asks you to allow it.' +
-          (purpose === "deep" ? " Opus 5.5 runs here at the highest effort this page can request (high). One call carries about 250,000 characters, so longer files are read in parts first. Max effort and the full 1M-token window need the API option on the website version." : "") + "</p>";
+          (purpose === "deep" ? " Every call runs on Opus 5.5 at the highest effort a page can request here (high: Claude pages can't ask for more), and a reply from any other model is set aside. One call carries about 250,000 characters, so longer files are read in parts first. Max effort and the full 1M-token window need the API option on the website version." : "") + "</p>";
       } else if (inClaude() && !eng.done) {
         html = '<div class="aie-row"><span class="aie-dot"></span><b>Connecting to Claude…</b></div>';
       } else {
         var has = !!getKey();
         html = '<div class="aie-row"><span class="aie-dot' + (has ? " on" : " off") + '"></span><b>' + esc(has ? engineLabel(purpose) : "AI needs Claude") + "</b></div>" +
-          '<p class="aie-p">' + (has ? "Your API key is set for this browser" + (keyRemembered() ? " (remembered on this device)" : " (until you close the tab)") + ". Calls are billed to your Anthropic Console account." + (purpose === "deep" ? " Opus 5.5 reads up to its 1M-token window in each pass, so a large task can use several hundred thousand tokens per pass." : "") :
+          '<p class="aie-p">' + (has ? "Your API key is set for this browser" + (keyRemembered() ? " (remembered on this device)" : " (until you close the tab)") + ". Calls are billed to your Anthropic Console account." + (purpose === "deep" ? " Every call runs on Opus 5.5 at max effort, with no fallback to another model, and reads up to its 1M-token window in each pass, so a large task can use several hundred thousand tokens per pass." : "") :
             'Two ways: open the <a href="' + CLAUDE_COPY + '" target="_blank" rel="noopener">Claude copy of WikiBee</a>, which uses your Claude plan, or add an Anthropic API key here.') + "</p>" +
           '<details class="aie-key"' + (has ? "" : "") + '><summary>' + (has ? "Change or remove the API key" : "Use an Anthropic API key") + "</summary>" +
           '<p class="aie-p">The key stays in this browser and goes only to api.anthropic.com. Anyone using this browser profile could use it, so don\'t do this on a shared computer.</p>' +
@@ -521,6 +556,7 @@
     detect: detect, kind: kind, engineLabel: engineLabel, run: run, errorText: errorText, fatal: fatal, parseJSON: parseJSON,
     readFiles: readFiles, bytes: bytes, engineCard: engineCard,
     maxPromptBytes: function () { return eng.maxBytes || 262144; },
+    imageLimits: function () { return eng.images; },
     tools: function () { return !!eng.tools; }
   };
 })();

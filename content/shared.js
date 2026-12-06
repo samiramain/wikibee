@@ -71,6 +71,7 @@
 <li>Select the correct universe.</li>
 </ol>
 <figure class="shot narrow"><img src="img/hyd-switch-universes.webp" alt="Setup page section reading Already set up? Switch universes" width="690" height="178" loading="lazy"><figcaption><b>Switch universes</b> sits at the bottom of the setup page.</figcaption></figure>
+<p class="small">Switch universes (or Restore your Google account) is also how you turn Google Contacts and Tasks on or off later (12/04): you sign in with Google again. <a href="#hydration-setup">Setup</a>.</p>
 
 <h2>Mid-hydration tasks: select your task</h2>
 <div class="co team"><p class="co-t">Team update · Nov 2026 · match your prompt</p><p>On the status page, under <b>Later turns</b>, find <b>Which task are you working on?</b> and pick the option whose prompt matches your opening prompt. Use <b>Show full prompt</b> if the preview is cut off.</p></div>
@@ -83,6 +84,7 @@
 <tr><td>you to attach them</td><td><b>Download</b> the files and upload them into the chat yourself.</td></tr>
 </tbody></table></div>
 <p>Input Context says which files each turn needs. On mid-hydration universes, pick your task first (above).</p>
+<div class="co team"><p class="co-t">12/04 batch · seed files and later-turn files</p><p>Files for the seed account come with Turn 1 only. When a later turn needs a file, open this Status page, pick your task by its opening prompt, and get the files that turn needs. On Aspirational tasks, if you can't find a file, pause and report the task: don't create a substitute.</p></div>
 <div class="co team"><p class="co-t">Team update · 5 Dec · input files</p><p>After the initial hydration, all required files are available in the Google Workspace: download them from there, and attach files directly to the first prompt if required. For later turns, follow this Status Page and the Later Turns section. If they tell you to download a file and upload it to the chat, do so. If they just say the files are released, the model will be able to locate them: no need to attach.</p></div>
 <figure class="shot"><img src="img/hyd-status-later-turns.webp" alt="The hydration tool's Status page: turns 4 to 10 are left; release turns 5, 6 and 9 into the account and download the files for turns 4, 7, 8 and 10; the workspace is ready; Turn 2 items are released" width="1261" height="799" loading="lazy"><figcaption><b>The Status page on a V2 task:</b> which turns to <i>Release</i>, and which to download and attach. Demo address blacked out.</figcaption></figure>
 <p class="small">The guide's video on rehydrating V2 tasks is in the required pre-task step of V2 tasks and in the Honeybee Outlier Community channel. <a href="#v2-step-accounts" data-ws="v2">V2 Step 4</a>.</p>
@@ -95,7 +97,7 @@
     id: "hydration-setup", ws: "shared", group: "Account Hydration", title: "First-time setup", nav: "First-time setup",
     keywords: "create gmail address naming convention setup continue with google unverified app advanced permissions select all progress",
     lede: "Create one fresh Gmail address for the whole project and hydrate it. Budget about ten minutes, most of it waiting.",
-    src: "Account Hydration §2–3", srcNote: "From the " + AH + ", sections 2–3. Underscore tip from the team's new-CB FAQ.",
+    src: "Account Hydration §2–3", srcNote: "From the " + AH + ", sections 2–3. Underscore tip from the team's new-CB FAQ. The Google Contacts and Tasks section is from the required form <a href='#v2-batch-1204' data-ws='v2'>What's Changed (12/04 New Batch)</a> (read 2026-12-06).",
     body: `
 <h2>Before you begin</h2>
 <h3>Create a fresh Gmail address, once</h3>
@@ -109,6 +111,10 @@
 <h2><span class="stepno">Step 1</span> Open the setup page and enter your details</h2>
 <p>Go to <code>synthetic-account-hydration.outlier.ai/setup</code>, choose your universe in <span class="ui">Task workspace</span>, type your fresh Gmail address, and click <span class="ui">Continue with Google</span>.</p>
 <figure class="shot"><img src="img/hyd-setup-page.webp" alt="Set up your Google account page with Task workspace dropdown, Gmail account field and Continue with Google button" width="1600" height="770" loading="lazy"><figcaption><b>Type the exact address.</b> Google asks you to confirm this precise account next; a typo makes the flow fail rather than hydrate the wrong inbox. Address blacked out.</figcaption></figure>
+<h3>Google Contacts and Tasks <span class="newb">12/04</span> <span class="tag asp">Aspirational</span></h3>
+<p>Google Contacts and Google Tasks are now set up per task. The task's <b>Google Contacts &amp; Tasks</b> step says whether your task needs them. If it does, tick <b>Also set up Google Contacts and Tasks</b> before you click <b>Continue with Google</b>, on every account you hydrate for the task (Model A, Model B, and the backup if you use it), before you run either model. If the opening prompt or a later turn needs contacts or to-dos and the task isn't flagged, tick it anyway.</p>
+<figure class="shot"><img src="img/hyd-contacts-tasks.webp" alt="The setup page with the Also set up Google Contacts and Tasks checkbox above Continue with Google, and its note about a separate Google sign-in" width="1430" height="1200" loading="lazy"><figcaption><b>Also set up Google Contacts and Tasks.</b> It uses a separate Google sign-in that your Gmail address must be approved for.</figcaption></figure>
+<div class="co warn"><p class="co-t">Access blocked</p><p>Google shows "Access blocked" when your address isn't approved for that sign-in yet. Go back, untick the box, continue with the usual sign-in and tell your QM. You can change it later from <b>Switch universes</b> or <b>Restore your Google account</b>; either way you sign in with Google again.</p></div>
 <h2><span class="stepno">Step 2</span> Click through "Google hasn't verified this app"</h2>
 <p>The hydrator is an internal tool, not a published Google app, so a red warning may appear. Click <span class="ui">Advanced</span> (bottom left), then <span class="ui">Go to outlier.ai (unsafe)</span>.</p>
 <div class="shots2">
@@ -224,7 +230,9 @@
 <tr><td>Hydration failed. <span class="tag">V2 guide</span></td><td>Try switch accounts in the tool. If it still fails, tell your QM.</td></tr>
 <tr><td>The hydration tool shows App Blocked. <span class="tag">V2 guide</span></td><td>Wait a few minutes and try again.</td></tr>
 <tr><td>Files the task needs are missing from the universe. <span class="tag">V2 guide</span></td><td>Pause and tell your QM. Don't invent files.</td></tr>
-<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task.</td></tr>
+<tr><td>The prompt depends on Google Keep or Google Chat. <span class="tag">V2 guide</span></td><td>These can't be hydrated. Pause and report the task. Since 12/04, Google Keep and Google Notes work on 3p two-way tasks: carry on there.</td></tr>
+<tr><td>"Access blocked" after ticking Also set up Google Contacts and Tasks. <span class="newb">12/04</span></td><td>Your Gmail address isn't approved for that separate sign-in yet. Go back, untick the box, continue with the usual sign-in and tell your QM. <a href="#hydration-setup">More</a></td></tr>
+<tr><td>A later turn needs a file you can't find. <span class="newb">12/04</span></td><td>Seed files come with Turn 1 only; later-turn files are on the Status page (pick your task by its opening prompt). Still missing on Aspirational: pause and report, don't create a substitute. <a href="#hydration-status">More</a></td></tr>
 <tr><td>A V2 turn needs files that aren't in the account yet. <span class="tag">V2 guide</span></td><td>Status page: Rehydrate when the agent should find them; Download when you must attach them. <a href="#hydration-status">More</a></td></tr>
 </tbody></table></div>`
   });
